@@ -34,3 +34,10 @@ go ahead
 ---
 
 retry
+
+---
+
+op whoami                                                                                                                                              2s
+URL:        https://my.1password.com/
+Email:      c.kieslich@gmail.com
+User ID:    UWXT4HZHIFC4BNF2PSEWP4EYVU
