@@ -518,6 +518,33 @@ describe("Hevy MCP Server Mocked Integration Tests", () => {
 		});
 	});
 
+	it("returns the body-measurement progress picture through tools/list and tools/call", async () => {
+		if (!client) throw new Error("Client not initialized");
+
+		const { tools } = await client.listTools();
+		const tool = tools.find(({ name }) => name === "get-body-measurement");
+		expect(JSON.stringify(tool?.outputSchema)).toContain('"picture_url"');
+
+		getApiScope().get("/v1/body_measurements/2025-03-25").reply(200, {
+			date: "2025-03-25",
+			weight_kg: 80.5,
+			picture_url: "https://example.test/progress.jpg",
+		});
+
+		const result = await callTool(client, "get-body-measurement", {
+			date: "2025-03-25",
+		});
+
+		expect(result.isError).toBeFalsy();
+		expect(result.structuredContent).toEqual({
+			body_measurement: {
+				date: "2025-03-25",
+				weight_kg: 80.5,
+				picture_url: "https://example.test/progress.jpg",
+			},
+		});
+	});
+
 	it("lists all Hevy resources through MCP transport", async () => {
 		if (!client) throw new Error("Client not initialized");
 

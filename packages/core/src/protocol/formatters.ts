@@ -19,6 +19,7 @@ import type {
 	FormattedRoutineSet,
 	FormattedWorkout,
 	FormattedWorkoutExercise,
+	FormattedWorkoutMedia,
 	FormattedWorkoutSet,
 	FormattedWorkoutSummary,
 } from "./output-schemas.js";
@@ -57,6 +58,17 @@ export function projectWorkout(workout: Workout): FormattedWorkout {
 	if (workout.end_time != null) result.end_time = workout.end_time;
 	if (workout.created_at != null) result.created_at = workout.created_at;
 	if (workout.updated_at != null) result.updated_at = workout.updated_at;
+	if (workout.media?.length) {
+		result.media = workout.media.map((media) => {
+			const projected: FormattedWorkoutMedia = {
+				type: media.type,
+				url: media.url,
+			};
+			if (media.thumbnail_url != null)
+				projected.thumbnail_url = media.thumbnail_url;
+			return projected;
+		});
+	}
 	if (workout.exercises) {
 		result.exercises = workout.exercises.map((exercise) => {
 			const projected: FormattedWorkoutExercise = {};
@@ -267,5 +279,7 @@ export function normalizeBodyMeasurement(
 		result.left_calf_cm = measurement.left_calf;
 	if (measurement.right_calf != null)
 		result.right_calf_cm = measurement.right_calf;
+	if (measurement.picture_url != null)
+		result.picture_url = measurement.picture_url;
 	return result;
 }
