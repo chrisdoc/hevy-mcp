@@ -46,16 +46,9 @@
       "metadata": "/0/metadata.json",
       "transcript": "/0/full.jsonl",
       "content_hash": "/0/content_hash.txt",
-      "prompt": "/0/prompt.txt"
+      "prompt": ""
     }
   ],
-  "token_usage": {
-    "input_tokens": 43844,
-    "cache_creation_tokens": 0,
-    "cache_read_tokens": 2498845,
-    "output_tokens": 15627,
-    "api_call_count": 40
-  },
   "redaction": {
     "replacements": 0,
     "layers": {
