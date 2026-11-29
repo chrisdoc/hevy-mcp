@@ -1,0 +1,73 @@
+{
+  "cli_version": "0.12.2",
+  "checkpoint_id": "01M8MDAMTVJKPHC9YHQ840TJ25",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 7,
+  "files_touched": [
+    ".changeset/chore-update-dependencies.md",
+    "nx.json",
+    "package.json",
+    "packages/core/src/tools/typed-registration.test.ts",
+    "packages/hevy-client/src/generated/client/schemas/exerciseHistoryEntrySchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/exerciseTemplateSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/getV1BodyMeasurementsDateSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/getV1BodyMeasurementsSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/getV1ExerciseHistoryExercisetemplateidSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/getV1ExerciseTemplatesExercisetemplateidSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/getV1ExerciseTemplatesSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/getV1RoutineFoldersFolderidSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/getV1RoutineFoldersSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/getV1RoutinesRoutineidSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/getV1RoutinesSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/getV1WorkoutsEventsSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/getV1WorkoutsSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/getV1WorkoutsWorkoutidSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/postRoutinesRequestBodySchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/postRoutinesRequestExerciseSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/postRoutinesRequestSetSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/postV1WorkoutsWorkoutidImagesSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/postWorkoutsRequestExerciseSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/postWorkoutsRequestSetSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/putRoutinesRequestBodySchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/putRoutinesRequestExerciseSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/putRoutinesRequestSetSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/putV1BodyMeasurementsDateImageSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/putV1BodyMeasurementsDateSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/putV1RoutinesRoutineidSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/putV1WorkoutsWorkoutidSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/routineSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/setSchema.ts",
+    "packages/hevy-client/src/generated/client/schemas/workoutSchema.ts",
+    "pnpm-lock.yaml"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 43844,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 2498845,
+    "output_tokens": 15627,
+    "api_call_count": 40
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

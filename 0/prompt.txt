@@ -1,0 +1,97 @@
+why is committing running tests that take forever
+
+…/hevy-mcp  main [$+?]
+❯ git commit -m"chore: update dependencies"
+╭─────────────────────────────────────────╮
+│ 🥊 lefthook  v2.2.2   hook:  pre-commit │
+╰─────────────────────────────────────────╯
+sync hooks: ❌
+│  Skipping hook sync: could not replace the hook: can't rename prepare-commit-msg to prepare-commit-msg.old - file already exists
+│  jactionlint (skip) no matching staged files
+┃  oxfmt ❯
+npm notice run npx
+npm notice run 'oxfmt' --write packages/cli/package.json packages/node/package.json packages/worker/package.json
+Finished in 37ms on 3 files using 12 threads.
+
+│  oxlint (skip) no files for inspection
+⠙ waiting: tests
+
+---
+
+yes add the fix
+
+---
+
+Link this commit to session context?
+  [Y]es / [n]o / [a]lways (remember my choice): y
+╭─────────────────────────────────────────────────╮
+│ 🥊 lefthook  v2.2.2   hook:  prepare-commit-msg │
+╰─────────────────────────────────────────────────╯
+sync hooks: ❌
+│  Skipping hook sync: could not replace the hook: can't rename prepare-commit-msg to prepare-commit-msg.old - file already exists
+┃  entire ❯
+
+---
+
+yes
+
+---
+
+…/hevy-mcp  main [$!?⇡]
+❯ git push                                                                                                                     9s
+[entire] Pushing 2 checkpoint ref(s) to origin...... done
+╭───────────────────────────────────────╮
+│ 🥊 lefthook  v2.2.2   hook:  pre-push │
+╰───────────────────────────────────────╯
+sync hooks: ❌
+│  Skipping hook sync: could not replace the hook: can't rename pre-push to pre-push.old - file already exists
+⠇ waiting: control-plane.sh
+
+---
+
+it takes forever
+
+---
+
+Tests  11 passed (11)
+   Start at  20:37:48
+   Duration  4.60s (tests 99%, import 1%)
+
+
+—————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————————
+
+ NX   Ran target pre-push for project repository and 22 task(s) they depend on (34s)
+
+   ✖  2/23 failed
+   ✔  20/23 succeeded [0 read from cache]
+   ⏭  1/23 skipped
+
+ Hint: Try "nx view-logs" to get structured, searchable errors logs in your browser.
+
+  Run duration:      33.8s
+  Cache:             0/20 hit (0%)
+  Critical path:     17.0s (1 task)
+  Recoverable time:  16.8s (50% of the run)
+
+  Recommendation: Drastically reduce your run duration by sharing a cache across your team and CI → https://cloud.nx.app/connect/Go2jgcF82W.
+
+exit status 1
+┃  entire.sh ❯
+
+  ────────────────────────────────────
+summary: (done in 40.64 seconds)
+✔️ entire.sh (0.17 seconds)
+🥊 control-plane.sh (34.28 seconds)
+error: failed to push some refs to 'github.com:chrisdoc/hevy-mcp.git'
+
+---
+
+do both
+
+---
+
+it is still failing to pish
+
+---
+
+do it for me
