@@ -1,0 +1,21 @@
+why is committing running tests that take forever
+
+…/hevy-mcp  main [$+?]
+❯ git commit -m"chore: update dependencies"
+╭─────────────────────────────────────────╮
+│ 🥊 lefthook  v2.2.2   hook:  pre-commit │
+╰─────────────────────────────────────────╯
+sync hooks: ❌
+│  Skipping hook sync: could not replace the hook: can't rename prepare-commit-msg to prepare-commit-msg.old - file already exists
+│  jactionlint (skip) no matching staged files
+┃  oxfmt ❯
+npm notice run npx
+npm notice run 'oxfmt' --write packages/cli/package.json packages/node/package.json packages/worker/package.json
+Finished in 37ms on 3 files using 12 threads.
+
+│  oxlint (skip) no files for inspection
+⠙ waiting: tests
+
+---
+
+yes add the fix
