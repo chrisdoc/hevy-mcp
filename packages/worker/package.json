@@ -14,7 +14,7 @@
 		"check:types": "tsc --noEmit -p tsconfig.json"
 	},
 	"dependencies": {
-		"@cloudflare/workers-oauth-provider": "^1.2.4",
+		"@cloudflare/workers-oauth-provider": "^1.4.0",
 		"@modelcontextprotocol/server": "2.4.0",
 		"effect": "^4.1.2",
 		"zod": "^4.6.7"
