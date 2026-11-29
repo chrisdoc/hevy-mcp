@@ -1,0 +1,9 @@
+hevy team created a new docs website that host they openapi spec of the API, help me update my script to fetch the api spec from https://developers.hevy.com/docs
+
+---
+
+Also refresh spec
+
+---
+
+Commit and open PR
