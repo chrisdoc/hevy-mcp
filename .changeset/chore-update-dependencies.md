@@ -1,7 +1,9 @@
 ---
 "@chrisdoc/hevy-cli": patch
-"hevy-mcp": patch
+"@hevy-mcp/core": patch
+"@hevy-mcp/hevy-client": patch
 "@hevy-mcp/worker": patch
+"hevy-mcp": patch
 ---
 
 chore: update dependencies
