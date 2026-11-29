@@ -1,6 +1,7 @@
 import { Predicate } from "effect";
 import type {
 	BodyMeasurement,
+	PutBodyMeasurement,
 	PostRoutinesRequestBody,
 	PostRoutinesRequestExercise,
 	PostRoutinesRequestSet,
@@ -72,9 +73,10 @@ export type WorkoutMetadataPatchInput = {
 	readonly is_private?: boolean;
 };
 
-export type MeasurementKey = Exclude<keyof BodyMeasurement, "date">;
+/** Writable measurement fields; read-only fields such as picture_url are excluded. */
+export type MeasurementKey = keyof PutBodyMeasurement;
 export type MeasurementFields = {
-	readonly [Key in MeasurementKey]?: BodyMeasurement[Key];
+	readonly [Key in MeasurementKey]?: PutBodyMeasurement[Key];
 };
 
 export type RoutineCreatePayload = NonNullable<
@@ -410,7 +412,7 @@ export function buildWorkoutUpdatePayload(
 	return payload;
 }
 
-export type MeasurementPayload = Omit<BodyMeasurement, "date">;
+export type MeasurementPayload = PutBodyMeasurement;
 
 export const measurementKeys = [
 	"weight_kg",

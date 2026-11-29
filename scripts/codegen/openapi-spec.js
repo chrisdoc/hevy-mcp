@@ -169,7 +169,15 @@ function fixRoutineRestSecondsType(schemas) {
 	}
 }
 
+/** OpenAPI `paths` must be a path map, never null or an array. */
+function isPathMap(value) {
+	return isObjectLike(value) && !Array.isArray(value);
+}
+
 export function validateOpenAPISpec(spec) {
+	if (!isPathMap(spec?.paths)) {
+		throw new Error("OpenAPI spec paths must be an object keyed by path");
+	}
 	const restSeconds =
 		spec.components?.schemas?.Routine?.properties?.exercises?.items?.properties
 			?.rest_seconds;
@@ -456,7 +464,7 @@ async function fetchSpecFromHevy() {
 	}
 
 	const spec = await response.json();
-	if (!isObjectLike(spec) || !isString(spec.openapi) || !spec.paths) {
+	if (!isObjectLike(spec) || !isString(spec.openapi) || !isPathMap(spec.paths)) {
 		throw new Error(`Response from ${HEVY_OPENAPI_URL} is not an OpenAPI document`);
 	}
 	return spec;

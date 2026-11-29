@@ -1,5 +1,4 @@
 import type {
-	BodyMeasurement,
 	CreateCustomExerciseRequestBody,
 	GetV1BodyMeasurementsQuery,
 	GetV1BodyMeasurementsStatus200,
@@ -25,6 +24,7 @@ import type {
 	PostRoutineFolderRequestBody,
 	PostRoutinesRequestBody,
 	PostWorkoutsRequestBody,
+	PostV1BodyMeasurementsBody,
 	PostV1BodyMeasurementsStatus201,
 	PostV1ExerciseTemplatesStatus200,
 	PostV1RoutineFoldersStatus201,
@@ -118,7 +118,7 @@ export interface HevyClient {
 		options?: HevyRequestOptions,
 	): Promise<GetV1BodyMeasurementsDateStatus200>;
 	createBodyMeasurement(
-		data: BodyMeasurement,
+		data: PostV1BodyMeasurementsBody,
 		options?: HevyRequestOptions,
 	): Promise<PostV1BodyMeasurementsStatus201>;
 	updateBodyMeasurement(
