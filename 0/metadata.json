@@ -1,0 +1,47 @@
+{
+  "cli_version": "0.12.2",
+  "checkpoint_id": "01M8MBHDY6YZW253XFV75V4MB8",
+  "session_id": "cc92327a-937b-4aff-90ae-c916eda2265c",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-29T19:12:07.745444Z",
+  "branch": "chore/openapi-developers-portal",
+  "checkpoints_count": 4,
+  "files_touched": [
+    ".changeset/hevy-developer-portal-openapi.md",
+    "packages/core/src/protocol/formatters.test.ts",
+    "packages/core/src/protocol/formatters.ts",
+    "packages/core/src/protocol/output-schemas.ts",
+    "tests/integration/mocked/get-workout-count-events-mocked.integration.test.ts",
+    "tests/integration/mocked/hevy-mcp.mocked.integration.test.ts"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "1a399ae7b7c3",
+  "checkpoint_transcript_start": 419,
+  "transcript_lines_at_start": 419,
+  "compact_transcript_start": 63,
+  "token_usage": {
+    "input_tokens": 72,
+    "cache_creation_tokens": 40553,
+    "cache_read_tokens": 5492226,
+    "output_tokens": 11861,
+    "api_call_count": 30
+  },
+  "redaction": {
+    "replacements": 86,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 81,
+      "key_context": 7,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 6
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "cli_version": "0.12.2",
+  "checkpoint_id": "01M8MBHDY6YZW253XFV75V4MB8",
+  "strategy": "manual-commit",
+  "branch": "chore/openapi-developers-portal",
+  "checkpoints_count": 4,
+  "files_touched": [
+    ".changeset/hevy-developer-portal-openapi.md",
+    "packages/core/src/protocol/formatters.test.ts",
+    "packages/core/src/protocol/formatters.ts",
+    "packages/core/src/protocol/output-schemas.ts",
+    "tests/integration/mocked/get-workout-count-events-mocked.integration.test.ts",
+    "tests/integration/mocked/hevy-mcp.mocked.integration.test.ts"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 72,
+    "cache_creation_tokens": 40553,
+    "cache_read_tokens": 5492226,
+    "output_tokens": 11861,
+    "api_call_count": 30
+  },
+  "redaction": {
+    "replacements": 86,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 81,
+      "key_context": 7,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
