@@ -27,6 +27,12 @@ export const formattedWorkoutExerciseSchema = z.object({
 	sets: z.array(formattedWorkoutSetSchema).optional(),
 });
 
+export const formattedWorkoutMediaSchema = z.object({
+	type: z.string(),
+	url: z.string(),
+	thumbnail_url: z.string().optional(),
+});
+
 export const formattedWorkoutSchema = z.object({
 	id: z.string().optional(),
 	routine_id: z.string().optional(),
@@ -37,6 +43,7 @@ export const formattedWorkoutSchema = z.object({
 	created_at: z.string().optional(),
 	updated_at: z.string().optional(),
 	duration: z.string(),
+	media: z.array(formattedWorkoutMediaSchema).optional(),
 	exercises: z.array(formattedWorkoutExerciseSchema).optional(),
 });
 
@@ -149,6 +156,7 @@ export const formattedBodyMeasurementSchema = z.object({
 	right_thigh_cm: optionalNumber,
 	left_calf_cm: optionalNumber,
 	right_calf_cm: optionalNumber,
+	picture_url: z.string().optional(),
 });
 export const scanSchema = z.object({
 	pages: z.record(z.string(), z.number().int().nonnegative()),
@@ -180,6 +188,7 @@ export type FormattedWorkoutSet = z.infer<typeof formattedWorkoutSetSchema>;
 export type FormattedWorkoutExercise = z.infer<
 	typeof formattedWorkoutExerciseSchema
 >;
+export type FormattedWorkoutMedia = z.infer<typeof formattedWorkoutMediaSchema>;
 export type FormattedWorkout = z.infer<typeof formattedWorkoutSchema>;
 export type FormattedRoutineSet = z.infer<typeof formattedRoutineSetSchema>;
 export type FormattedRoutineExercise = z.infer<

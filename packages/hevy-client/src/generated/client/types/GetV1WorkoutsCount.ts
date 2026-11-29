@@ -3,15 +3,6 @@
  * Do not edit manually.
  */
 
-export type GetV1WorkoutsCountHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type GetV1WorkoutsCountStatus200 = {
   /**
    * @description The total number of workouts
@@ -25,7 +16,7 @@ export type GetV1WorkoutsCountOptions = {
   body?: never;
   path?: never;
   query?: never;
-  headers: GetV1WorkoutsCountHeaders;
+  headers?: never;
 };
 
 export type GetV1WorkoutsCountResponses = {

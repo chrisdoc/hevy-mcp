@@ -26,15 +26,6 @@ export type GetV1WorkoutsEventsQuery = {
   since?: string;
 };
 
-export type GetV1WorkoutsEventsHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type GetV1WorkoutsEventsStatus200 = PaginatedWorkoutEvents;
 
 export type GetV1WorkoutsEventsStatus500 = unknown;
@@ -43,7 +34,7 @@ export type GetV1WorkoutsEventsOptions = {
   body?: never;
   path?: never;
   query?: GetV1WorkoutsEventsQuery;
-  headers: GetV1WorkoutsEventsHeaders;
+  headers?: never;
 };
 
 export type GetV1WorkoutsEventsResponses = {

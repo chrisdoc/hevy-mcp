@@ -23,6 +23,10 @@ export function getV1WorkoutsWorkoutid<ThrowOnError extends boolean = true>(
     request({
       method: "GET",
       url: "/v1/workouts/{workoutId}",
+      security: [
+        { type: "apiKey", name: "api-key", in: "header" },
+        { type: "http", scheme: "bearer" },
+      ],
       ...config,
       throwOnError: config.throwOnError ?? true,
     }) as Promise<RequestResult<GetV1WorkoutsWorkoutidResponses, ThrowOnError>>,

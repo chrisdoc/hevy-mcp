@@ -198,4 +198,15 @@ describe("OpenAPI compatibility fixes", () => {
 			/field is missing from the OpenAPI spec/,
 		);
 	});
+
+	it("rejects a paths value that is not a path map", () => {
+		const fixed = fixOpenAPISpec(
+			upstreamSpec({ type: "string", example: "60" }),
+		);
+		for (const paths of [[], null, undefined]) {
+			expect(() => validateOpenAPISpec({ ...fixed, paths })).toThrow(
+				/paths must be an object keyed by path/,
+			);
+		}
+	});
 });

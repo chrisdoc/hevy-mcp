@@ -7,8 +7,6 @@ import * as z from "zod";
 import { postWorkoutsRequestBodySchema } from "./postWorkoutsRequestBodySchema";
 import { workoutSchema } from "./workoutSchema";
 
-export const postV1WorkoutsHeaderApiKeySchema = z.uuid();
-
 export const postV1WorkoutsStatus201Schema = z.object({
   workout: z
     .array(workoutSchema)
@@ -25,7 +23,3 @@ export const postV1WorkoutsResponseSchema = postV1WorkoutsStatus201Schema;
 export const postV1WorkoutsErrorSchema = postV1WorkoutsStatus400Schema;
 
 export const postV1WorkoutsBodySchema = postWorkoutsRequestBodySchema;
-
-export const postV1WorkoutsHeadersSchema = z.object({
-  "api-key": z.uuid(),
-});

@@ -16,15 +16,6 @@ export type PutV1BodyMeasurementsDatePath = {
   date: string;
 };
 
-export type PutV1BodyMeasurementsDateHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type PutV1BodyMeasurementsDateStatus200 = unknown;
 
 export type PutV1BodyMeasurementsDateStatus400 = {
@@ -41,7 +32,7 @@ export type PutV1BodyMeasurementsDateOptions = {
   body: PutV1BodyMeasurementsDateBody;
   path: PutV1BodyMeasurementsDatePath;
   query?: never;
-  headers: PutV1BodyMeasurementsDateHeaders;
+  headers?: never;
 };
 
 export type PutV1BodyMeasurementsDateResponses = {

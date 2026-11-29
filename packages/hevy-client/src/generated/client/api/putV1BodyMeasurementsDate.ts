@@ -25,6 +25,10 @@ export function putV1BodyMeasurementsDate<ThrowOnError extends boolean = true>(
     request({
       method: "PUT",
       url: "/v1/body_measurements/{date}",
+      security: [
+        { type: "apiKey", name: "api-key", in: "header" },
+        { type: "http", scheme: "bearer" },
+      ],
       contentType: { request: "application/json" },
       ...config,
       throwOnError: config.throwOnError ?? true,

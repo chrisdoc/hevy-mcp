@@ -1310,6 +1310,35 @@ describe("@hevy-mcp/hevy-client", () => {
 		expect(fetchMock).toHaveBeenCalledTimes(22);
 	});
 
+	it("never sends the read-only picture_url when creating a measurement", async () => {
+		const fetchMock = vi
+			.fn<typeof fetch>()
+			.mockImplementation(() => Promise.resolve(response({}, 201)));
+		const client = createHevyClient({
+			apiKey: "secret-key",
+			fetch: fetchMock,
+		});
+		const fetched = {
+			date: "2025-01-01",
+			weight_kg: 80,
+			picture_url: "https://example.test/progress.jpg",
+		};
+
+		await client.createBodyMeasurement(fetched);
+		await client.createBodyMeasurement({ date: "2025-01-02", weight_kg: 81 });
+
+		const bodies = fetchMock.mock.calls.map(([, init]) => {
+			const body = init?.body;
+			if (typeof body !== "string") throw new Error("Expected a JSON body");
+			return JSON.parse(body) as unknown;
+		});
+		expect(bodies).toEqual([
+			{ date: "2025-01-01", weight_kg: 80 },
+			{ date: "2025-01-02", weight_kg: 81 },
+		]);
+		expect(fetched).toHaveProperty("picture_url");
+	});
+
 	it("unwraps the routine envelope returned by createRoutine", async () => {
 		const client = createHevyClient({
 			apiKey: "secret-key",

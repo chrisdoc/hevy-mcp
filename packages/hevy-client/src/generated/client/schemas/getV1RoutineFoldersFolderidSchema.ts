@@ -6,8 +6,6 @@
 import * as z from "zod";
 import { routineFolderSchema } from "./routineFolderSchema";
 
-export const getV1RoutineFoldersFolderidHeaderApiKeySchema = z.uuid();
-
 export const getV1RoutineFoldersFolderidPathFolderIdSchema = z
   .string()
   .describe("The id of the routine folder");
@@ -24,8 +22,4 @@ export const getV1RoutineFoldersFolderidErrorSchema =
 
 export const getV1RoutineFoldersFolderidPathSchema = z.object({
   folderId: z.string().describe("The id of the routine folder"),
-});
-
-export const getV1RoutineFoldersFolderidHeadersSchema = z.object({
-  "api-key": z.uuid(),
 });

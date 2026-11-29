@@ -13,15 +13,6 @@ export type GetV1ExerciseTemplatesExercisetemplateidPath = {
   exerciseTemplateId: string;
 };
 
-export type GetV1ExerciseTemplatesExercisetemplateidHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type GetV1ExerciseTemplatesExercisetemplateidStatus200 =
   ExerciseTemplate;
 
@@ -31,7 +22,7 @@ export type GetV1ExerciseTemplatesExercisetemplateidOptions = {
   body?: never;
   path: GetV1ExerciseTemplatesExercisetemplateidPath;
   query?: never;
-  headers: GetV1ExerciseTemplatesExercisetemplateidHeaders;
+  headers?: never;
 };
 
 export type GetV1ExerciseTemplatesExercisetemplateidResponses = {

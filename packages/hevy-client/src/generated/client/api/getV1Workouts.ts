@@ -15,7 +15,7 @@ import { client, withUnwrap } from "../../.kubb/client";
  * {@link /v1/workouts}
  */
 export function getV1Workouts<ThrowOnError extends boolean = true>(
-  options: Options<GetV1WorkoutsOptions, ThrowOnError>,
+  options: Options<GetV1WorkoutsOptions, ThrowOnError> = {},
 ): Unwrappable<RequestResult<GetV1WorkoutsResponses, ThrowOnError>> {
   const { client: request = client, ...config } = options;
 
@@ -23,6 +23,10 @@ export function getV1Workouts<ThrowOnError extends boolean = true>(
     request({
       method: "GET",
       url: "/v1/workouts",
+      security: [
+        { type: "apiKey", name: "api-key", in: "header" },
+        { type: "http", scheme: "bearer" },
+      ],
       ...config,
       throwOnError: config.throwOnError ?? true,
     }) as Promise<RequestResult<GetV1WorkoutsResponses, ThrowOnError>>,

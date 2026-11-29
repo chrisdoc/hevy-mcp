@@ -43,6 +43,36 @@ describe("snake_case response projections", () => {
 		});
 	});
 
+	it("projects workout media and omits an empty media list", () => {
+		const base = {
+			id: "workout-1",
+			start_time: "2025-01-01T10:00:00Z",
+			end_time: "2025-01-01T11:00:00Z",
+		} satisfies Workout;
+
+		expect(
+			projectWorkout({
+				...base,
+				media: [
+					{ type: "image", url: "https://example.test/a.jpg" },
+					{
+						type: "video",
+						url: "https://example.test/b.mp4",
+						thumbnail_url: "https://example.test/b.jpg",
+					},
+				],
+			}).media,
+		).toEqual([
+			{ type: "image", url: "https://example.test/a.jpg" },
+			{
+				type: "video",
+				url: "https://example.test/b.mp4",
+				thumbnail_url: "https://example.test/b.jpg",
+			},
+		]);
+		expect(projectWorkout({ ...base, media: [] })).not.toHaveProperty("media");
+	});
+
 	it("projects routines and preserves rep-range semantics", () => {
 		const result = projectRoutine({
 			id: "routine-1",
@@ -86,6 +116,18 @@ describe("snake_case response projections", () => {
 		expect(
 			normalizeBodyMeasurement({ date: "2025-01-01", weight_kg: 80 }),
 		).toEqual({ date: "2025-01-01", weight_kg: 80 });
+		expect(
+			normalizeBodyMeasurement({
+				date: "2025-01-01",
+				picture_url: "https://example.test/progress.jpg",
+			}),
+		).toEqual({
+			date: "2025-01-01",
+			picture_url: "https://example.test/progress.jpg",
+		});
+		expect(
+			normalizeBodyMeasurement({ date: "2025-01-01", picture_url: null }),
+		).toEqual({ date: "2025-01-01" });
 		expect(projectRoutineFolder({ id: 1, title: "Strength" })).toEqual({
 			id: 1,
 			title: "Strength",

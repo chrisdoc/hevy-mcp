@@ -6,8 +6,6 @@
 import * as z from "zod";
 import { bodyMeasurementSchema } from "./bodyMeasurementSchema";
 
-export const postV1BodyMeasurementsHeaderApiKeySchema = z.uuid();
-
 export const postV1BodyMeasurementsStatus201Schema = z.unknown();
 
 export const postV1BodyMeasurementsStatus400Schema = z.object({
@@ -26,8 +24,6 @@ export const postV1BodyMeasurementsErrorSchema = z.union([
   postV1BodyMeasurementsStatus409Schema,
 ]);
 
-export const postV1BodyMeasurementsBodySchema = bodyMeasurementSchema;
-
-export const postV1BodyMeasurementsHeadersSchema = z.object({
-  "api-key": z.uuid(),
+export const postV1BodyMeasurementsBodySchema = bodyMeasurementSchema.omit({
+  picture_url: true,
 });

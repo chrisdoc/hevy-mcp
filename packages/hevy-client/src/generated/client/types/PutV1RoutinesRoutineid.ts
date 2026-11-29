@@ -14,15 +14,6 @@ export type PutV1RoutinesRoutineidPath = {
   routineId: string;
 };
 
-export type PutV1RoutinesRoutineidHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type PutV1RoutinesRoutineidStatus200 = {
   routine?: Routine;
 };
@@ -49,7 +40,7 @@ export type PutV1RoutinesRoutineidOptions = {
   body: PutV1RoutinesRoutineidBody;
   path: PutV1RoutinesRoutineidPath;
   query?: never;
-  headers: PutV1RoutinesRoutineidHeaders;
+  headers?: never;
 };
 
 export type PutV1RoutinesRoutineidResponses = {

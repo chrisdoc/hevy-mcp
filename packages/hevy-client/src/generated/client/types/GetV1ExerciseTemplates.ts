@@ -21,15 +21,6 @@ export type GetV1ExerciseTemplatesQuery = {
   pageSize?: number;
 };
 
-export type GetV1ExerciseTemplatesHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type GetV1ExerciseTemplatesStatus200 = {
   /**
    * @description Current page number
@@ -52,7 +43,7 @@ export type GetV1ExerciseTemplatesOptions = {
   body?: never;
   path?: never;
   query?: GetV1ExerciseTemplatesQuery;
-  headers: GetV1ExerciseTemplatesHeaders;
+  headers?: never;
 };
 
 export type GetV1ExerciseTemplatesResponses = {

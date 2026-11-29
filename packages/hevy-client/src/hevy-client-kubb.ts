@@ -11,7 +11,10 @@ const isString = <T>(value: T): value is T & string =>
 import type { RequestConfig, ResponseConfig } from "./fetch.ts";
 import * as api from "./generated/client/api/index.js";
 import type { HevyClient } from "./hevy-client-contract.js";
-import type { Routine } from "./generated/client/types/index.js";
+import type {
+	PostV1BodyMeasurementsBody,
+	Routine,
+} from "./generated/client/types/index.js";
 import {
 	HEVY_REQUEST_ABORTED_ERROR_CODE,
 	HEVY_DEADLINE_EXCEEDED_ERROR_CODE,
@@ -1397,22 +1400,32 @@ export function createNativeClient(
 	return client;
 }
 
+/**
+ * Drop read-only fields so a measurement copied from a GET response never
+ * sends picture_url, which the create endpoint does not accept.
+ */
+function withoutReadOnlyMeasurementFields(
+	body: PostV1BodyMeasurementsBody,
+): PostV1BodyMeasurementsBody {
+	if (!("picture_url" in body)) return body;
+	const { picture_url: _readOnly, ...writable } = body;
+	return writable;
+}
+
 export function createClient(
 	apiKey: string,
 	baseUrl = "https://api.hevyapp.com",
 	options: HevyClientOptions = {},
 ) {
-	const headers = { "api-key": apiKey };
 	const client = createNativeClient(apiKey, baseUrl, options);
 	// Kubb only calls this native transport and reads the result's data/status;
 	// its richer ClientInstance methods and request/response metadata are unused.
 	// Keep this compatibility assertion at the transport seam, never on inputs.
 	type GeneratedClient = NonNullable<
-		Parameters<typeof api.getV1UserInfo>[0]["client"]
+		NonNullable<Parameters<typeof api.getV1UserInfo>[0]>["client"]
 	>;
 	const generatedClient = client as KubbClient & GeneratedClient;
 	const configure = (options: HevyRequestOptions | undefined) => ({
-		headers,
 		...requestOptions(options, client),
 		client: generatedClient,
 	});
@@ -1509,7 +1522,10 @@ export function createClient(
 			),
 		createBodyMeasurement: (body, options) =>
 			request(options, (config) =>
-				api.postV1BodyMeasurements({ ...config, body }),
+				api.postV1BodyMeasurements({
+					...config,
+					body: withoutReadOnlyMeasurementFields(body),
+				}),
 			),
 		updateBodyMeasurement: (date, body, options) =>
 			request(options, (config) =>

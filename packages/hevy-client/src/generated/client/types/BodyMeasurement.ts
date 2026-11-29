@@ -96,4 +96,10 @@ export type BodyMeasurement = {
    * @type number | undefined
    */
   right_calf?: number | null;
+  /**
+   * @description URL of the progress picture. Upload one with PUT /v1/body_measurements/{date}/image.
+   * @example https://d2l9nsnmtah87f.cloudfront.net/profile-images/username-0b9f4d6e-6a0f-4c8e-9f5d-2a1b3c4d5e6f.jpg
+   * @type string | undefined
+   */
+  readonly picture_url?: string | null;
 };

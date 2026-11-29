@@ -6,8 +6,6 @@
 import * as z from "zod";
 import { bodyMeasurementSchema } from "./bodyMeasurementSchema";
 
-export const getV1BodyMeasurementsDateHeaderApiKeySchema = z.uuid();
-
 export const getV1BodyMeasurementsDatePathDateSchema = z.iso
   .date()
   .describe("The date of the body measurement (YYYY-MM-DD)")
@@ -30,8 +28,4 @@ export const getV1BodyMeasurementsDatePathSchema = z.object({
     .date()
     .describe("The date of the body measurement (YYYY-MM-DD)")
     .meta({ examples: ["2024-01-15"] }),
-});
-
-export const getV1BodyMeasurementsDateHeadersSchema = z.object({
-  "api-key": z.uuid(),
 });

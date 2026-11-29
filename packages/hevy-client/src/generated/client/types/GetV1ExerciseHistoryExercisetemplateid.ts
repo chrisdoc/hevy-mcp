@@ -30,15 +30,6 @@ export type GetV1ExerciseHistoryExercisetemplateidQuery = {
   end_date?: string;
 };
 
-export type GetV1ExerciseHistoryExercisetemplateidHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type GetV1ExerciseHistoryExercisetemplateidStatus200 = {
   exercise_history?: ExerciseHistoryEntry[];
 };
@@ -49,7 +40,7 @@ export type GetV1ExerciseHistoryExercisetemplateidOptions = {
   body?: never;
   path: GetV1ExerciseHistoryExercisetemplateidPath;
   query?: GetV1ExerciseHistoryExercisetemplateidQuery;
-  headers: GetV1ExerciseHistoryExercisetemplateidHeaders;
+  headers?: never;
 };
 
 export type GetV1ExerciseHistoryExercisetemplateidResponses = {

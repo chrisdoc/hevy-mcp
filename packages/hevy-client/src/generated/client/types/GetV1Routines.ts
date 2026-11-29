@@ -21,15 +21,6 @@ export type GetV1RoutinesQuery = {
   pageSize?: number;
 };
 
-export type GetV1RoutinesHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type GetV1RoutinesStatus200 = {
   /**
    * @description Current page number
@@ -52,7 +43,7 @@ export type GetV1RoutinesOptions = {
   body?: never;
   path?: never;
   query?: GetV1RoutinesQuery;
-  headers: GetV1RoutinesHeaders;
+  headers?: never;
 };
 
 export type GetV1RoutinesResponses = {

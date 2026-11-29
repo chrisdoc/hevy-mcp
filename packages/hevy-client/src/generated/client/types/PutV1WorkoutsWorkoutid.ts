@@ -14,15 +14,6 @@ export type PutV1WorkoutsWorkoutidPath = {
   workoutId: string;
 };
 
-export type PutV1WorkoutsWorkoutidHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type PutV1WorkoutsWorkoutidStatus200 = Workout;
 
 export type PutV1WorkoutsWorkoutidStatus400 = {
@@ -39,7 +30,7 @@ export type PutV1WorkoutsWorkoutidOptions = {
   body: PutV1WorkoutsWorkoutidBody;
   path: PutV1WorkoutsWorkoutidPath;
   query?: never;
-  headers: PutV1WorkoutsWorkoutidHeaders;
+  headers?: never;
 };
 
 export type PutV1WorkoutsWorkoutidResponses = {

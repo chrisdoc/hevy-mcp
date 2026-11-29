@@ -5,15 +5,6 @@
 
 import type { UserInfoResponse } from "./UserInfoResponse";
 
-export type GetV1UserInfoHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type GetV1UserInfoStatus200 = UserInfoResponse;
 
 export type GetV1UserInfoStatus404 = unknown;
@@ -22,7 +13,7 @@ export type GetV1UserInfoOptions = {
   body?: never;
   path?: never;
   query?: never;
-  headers: GetV1UserInfoHeaders;
+  headers?: never;
 };
 
 export type GetV1UserInfoResponses = {

@@ -347,7 +347,8 @@ export const bodyMeasurementFieldsSchema = {
 	left_calf: zNullableNumber,
 	right_calf: zNullableNumber,
 } as const satisfies {
-	[K in Exclude<keyof BodyMeasurement, "date">]: z.ZodTypeAny;
+	// picture_url is read-only; upload it through the image endpoint instead.
+	[K in Exclude<keyof BodyMeasurement, "date" | "picture_url">]: z.ZodTypeAny;
 };
 
 export const createBodyMeasurementInputSchema = z.strictObject({

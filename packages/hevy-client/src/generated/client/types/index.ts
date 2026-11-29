@@ -7,7 +7,6 @@ export type { Exercise } from "./Exercise";
 export type { ExerciseHistoryEntry } from "./ExerciseHistoryEntry";
 export type { ExerciseTemplate } from "./ExerciseTemplate";
 export type {
-  GetV1BodyMeasurementsHeaders,
   GetV1BodyMeasurementsOptions,
   GetV1BodyMeasurementsQuery,
   GetV1BodyMeasurementsResponse,
@@ -16,7 +15,6 @@ export type {
   GetV1BodyMeasurementsStatus400,
 } from "./GetV1BodyMeasurements";
 export type {
-  GetV1BodyMeasurementsDateHeaders,
   GetV1BodyMeasurementsDateOptions,
   GetV1BodyMeasurementsDatePath,
   GetV1BodyMeasurementsDateResponse,
@@ -25,7 +23,6 @@ export type {
   GetV1BodyMeasurementsDateStatus404,
 } from "./GetV1BodyMeasurementsDate";
 export type {
-  GetV1ExerciseHistoryExercisetemplateidHeaders,
   GetV1ExerciseHistoryExercisetemplateidOptions,
   GetV1ExerciseHistoryExercisetemplateidPath,
   GetV1ExerciseHistoryExercisetemplateidQuery,
@@ -35,7 +32,6 @@ export type {
   GetV1ExerciseHistoryExercisetemplateidStatus400,
 } from "./GetV1ExerciseHistoryExercisetemplateid";
 export type {
-  GetV1ExerciseTemplatesHeaders,
   GetV1ExerciseTemplatesOptions,
   GetV1ExerciseTemplatesQuery,
   GetV1ExerciseTemplatesResponse,
@@ -44,7 +40,6 @@ export type {
   GetV1ExerciseTemplatesStatus400,
 } from "./GetV1ExerciseTemplates";
 export type {
-  GetV1ExerciseTemplatesExercisetemplateidHeaders,
   GetV1ExerciseTemplatesExercisetemplateidOptions,
   GetV1ExerciseTemplatesExercisetemplateidPath,
   GetV1ExerciseTemplatesExercisetemplateidResponse,
@@ -53,7 +48,6 @@ export type {
   GetV1ExerciseTemplatesExercisetemplateidStatus404,
 } from "./GetV1ExerciseTemplatesExercisetemplateid";
 export type {
-  GetV1RoutineFoldersHeaders,
   GetV1RoutineFoldersOptions,
   GetV1RoutineFoldersQuery,
   GetV1RoutineFoldersResponse,
@@ -62,7 +56,6 @@ export type {
   GetV1RoutineFoldersStatus400,
 } from "./GetV1RoutineFolders";
 export type {
-  GetV1RoutineFoldersFolderidHeaders,
   GetV1RoutineFoldersFolderidOptions,
   GetV1RoutineFoldersFolderidPath,
   GetV1RoutineFoldersFolderidResponse,
@@ -71,7 +64,6 @@ export type {
   GetV1RoutineFoldersFolderidStatus404,
 } from "./GetV1RoutineFoldersFolderid";
 export type {
-  GetV1RoutinesHeaders,
   GetV1RoutinesOptions,
   GetV1RoutinesQuery,
   GetV1RoutinesResponse,
@@ -80,7 +72,6 @@ export type {
   GetV1RoutinesStatus400,
 } from "./GetV1Routines";
 export type {
-  GetV1RoutinesRoutineidHeaders,
   GetV1RoutinesRoutineidOptions,
   GetV1RoutinesRoutineidPath,
   GetV1RoutinesRoutineidResponse,
@@ -89,7 +80,6 @@ export type {
   GetV1RoutinesRoutineidStatus400,
 } from "./GetV1RoutinesRoutineid";
 export type {
-  GetV1UserInfoHeaders,
   GetV1UserInfoOptions,
   GetV1UserInfoResponse,
   GetV1UserInfoResponses,
@@ -97,7 +87,6 @@ export type {
   GetV1UserInfoStatus404,
 } from "./GetV1UserInfo";
 export type {
-  GetV1WorkoutsHeaders,
   GetV1WorkoutsOptions,
   GetV1WorkoutsQuery,
   GetV1WorkoutsResponse,
@@ -106,14 +95,12 @@ export type {
   GetV1WorkoutsStatus400,
 } from "./GetV1Workouts";
 export type {
-  GetV1WorkoutsCountHeaders,
   GetV1WorkoutsCountOptions,
   GetV1WorkoutsCountResponse,
   GetV1WorkoutsCountResponses,
   GetV1WorkoutsCountStatus200,
 } from "./GetV1WorkoutsCount";
 export type {
-  GetV1WorkoutsEventsHeaders,
   GetV1WorkoutsEventsOptions,
   GetV1WorkoutsEventsQuery,
   GetV1WorkoutsEventsResponse,
@@ -122,7 +109,6 @@ export type {
   GetV1WorkoutsEventsStatus500,
 } from "./GetV1WorkoutsEvents";
 export type {
-  GetV1WorkoutsWorkoutidHeaders,
   GetV1WorkoutsWorkoutidOptions,
   GetV1WorkoutsWorkoutidPath,
   GetV1WorkoutsWorkoutidResponse,
@@ -141,7 +127,6 @@ export type {
 } from "./PostRoutinesRequestSet";
 export type {
   PostV1BodyMeasurementsBody,
-  PostV1BodyMeasurementsHeaders,
   PostV1BodyMeasurementsOptions,
   PostV1BodyMeasurementsResponse,
   PostV1BodyMeasurementsResponses,
@@ -151,7 +136,6 @@ export type {
 } from "./PostV1BodyMeasurements";
 export type {
   PostV1ExerciseTemplatesBody,
-  PostV1ExerciseTemplatesHeaders,
   PostV1ExerciseTemplatesOptions,
   PostV1ExerciseTemplatesResponse,
   PostV1ExerciseTemplatesResponses,
@@ -161,7 +145,6 @@ export type {
 } from "./PostV1ExerciseTemplates";
 export type {
   PostV1RoutineFoldersBody,
-  PostV1RoutineFoldersHeaders,
   PostV1RoutineFoldersOptions,
   PostV1RoutineFoldersResponse,
   PostV1RoutineFoldersResponses,
@@ -170,7 +153,6 @@ export type {
 } from "./PostV1RoutineFolders";
 export type {
   PostV1RoutinesBody,
-  PostV1RoutinesHeaders,
   PostV1RoutinesOptions,
   PostV1RoutinesResponse,
   PostV1RoutinesResponses,
@@ -180,13 +162,27 @@ export type {
 } from "./PostV1Routines";
 export type {
   PostV1WorkoutsBody,
-  PostV1WorkoutsHeaders,
   PostV1WorkoutsOptions,
   PostV1WorkoutsResponse,
   PostV1WorkoutsResponses,
   PostV1WorkoutsStatus201,
   PostV1WorkoutsStatus400,
 } from "./PostV1Workouts";
+export type {
+  PostV1WorkoutsWorkoutidImagesBody,
+  PostV1WorkoutsWorkoutidImagesBodyJpeg,
+  PostV1WorkoutsWorkoutidImagesBodyPng,
+  PostV1WorkoutsWorkoutidImagesBodyWebp,
+  PostV1WorkoutsWorkoutidImagesOptions,
+  PostV1WorkoutsWorkoutidImagesPath,
+  PostV1WorkoutsWorkoutidImagesResponse,
+  PostV1WorkoutsWorkoutidImagesResponses,
+  PostV1WorkoutsWorkoutidImagesStatus201,
+  PostV1WorkoutsWorkoutidImagesStatus400,
+  PostV1WorkoutsWorkoutidImagesStatus404,
+  PostV1WorkoutsWorkoutidImagesStatus413,
+  PostV1WorkoutsWorkoutidImagesStatus415,
+} from "./PostV1WorkoutsWorkoutidImages";
 export type { PostWorkoutsRequestBody } from "./PostWorkoutsRequestBody";
 export type { PostWorkoutsRequestExercise } from "./PostWorkoutsRequestExercise";
 export type {
@@ -203,7 +199,6 @@ export type {
 } from "./PutRoutinesRequestSet";
 export type {
   PutV1BodyMeasurementsDateBody,
-  PutV1BodyMeasurementsDateHeaders,
   PutV1BodyMeasurementsDateOptions,
   PutV1BodyMeasurementsDatePath,
   PutV1BodyMeasurementsDateResponse,
@@ -213,8 +208,22 @@ export type {
   PutV1BodyMeasurementsDateStatus404,
 } from "./PutV1BodyMeasurementsDate";
 export type {
+  PutV1BodyMeasurementsDateImageBody,
+  PutV1BodyMeasurementsDateImageBodyJpeg,
+  PutV1BodyMeasurementsDateImageBodyPng,
+  PutV1BodyMeasurementsDateImageBodyWebp,
+  PutV1BodyMeasurementsDateImageOptions,
+  PutV1BodyMeasurementsDateImagePath,
+  PutV1BodyMeasurementsDateImageResponse,
+  PutV1BodyMeasurementsDateImageResponses,
+  PutV1BodyMeasurementsDateImageStatus200,
+  PutV1BodyMeasurementsDateImageStatus400,
+  PutV1BodyMeasurementsDateImageStatus404,
+  PutV1BodyMeasurementsDateImageStatus413,
+  PutV1BodyMeasurementsDateImageStatus415,
+} from "./PutV1BodyMeasurementsDateImage";
+export type {
   PutV1RoutinesRoutineidBody,
-  PutV1RoutinesRoutineidHeaders,
   PutV1RoutinesRoutineidOptions,
   PutV1RoutinesRoutineidPath,
   PutV1RoutinesRoutineidResponse,
@@ -225,7 +234,6 @@ export type {
 } from "./PutV1RoutinesRoutineid";
 export type {
   PutV1WorkoutsWorkoutidBody,
-  PutV1WorkoutsWorkoutidHeaders,
   PutV1WorkoutsWorkoutidOptions,
   PutV1WorkoutsWorkoutidPath,
   PutV1WorkoutsWorkoutidResponse,
@@ -244,6 +252,7 @@ export type {
 } from "./UserInfo";
 export type { UserInfoResponse } from "./UserInfoResponse";
 export type { Workout } from "./Workout";
+export type { WorkoutMedia, WorkoutMediaTypeEnumKey } from "./WorkoutMedia";
 export { customExerciseType } from "./CustomExerciseType";
 export { equipmentCategory } from "./EquipmentCategory";
 export { muscleGroup } from "./MuscleGroup";
@@ -254,3 +263,4 @@ export {
 } from "./PostWorkoutsRequestSet";
 export { putRoutinesRequestSetTypeEnum } from "./PutRoutinesRequestSet";
 export { userInfoDistanceUnitEnum, userInfoWeightUnitEnum } from "./UserInfo";
+export { workoutMediaTypeEnum } from "./WorkoutMedia";

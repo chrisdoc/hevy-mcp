@@ -21,15 +21,6 @@ export type GetV1BodyMeasurementsQuery = {
   pageSize?: number;
 };
 
-export type GetV1BodyMeasurementsHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type GetV1BodyMeasurementsStatus200 = {
   /**
    * @example 1
@@ -50,7 +41,7 @@ export type GetV1BodyMeasurementsOptions = {
   body?: never;
   path?: never;
   query?: GetV1BodyMeasurementsQuery;
-  headers: GetV1BodyMeasurementsHeaders;
+  headers?: never;
 };
 
 export type GetV1BodyMeasurementsResponses = {

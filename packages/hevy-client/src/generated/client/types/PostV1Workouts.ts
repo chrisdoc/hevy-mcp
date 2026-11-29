@@ -6,15 +6,6 @@
 import type { PostWorkoutsRequestBody } from "./PostWorkoutsRequestBody";
 import type { Workout } from "./Workout";
 
-export type PostV1WorkoutsHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type PostV1WorkoutsStatus201 = {
   /**
    * @description The created workout, returned as a single-element array.
@@ -37,7 +28,7 @@ export type PostV1WorkoutsOptions = {
   body: PostV1WorkoutsBody;
   path?: never;
   query?: never;
-  headers: PostV1WorkoutsHeaders;
+  headers?: never;
 };
 
 export type PostV1WorkoutsResponses = {

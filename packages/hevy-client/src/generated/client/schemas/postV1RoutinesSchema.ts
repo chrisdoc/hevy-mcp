@@ -7,8 +7,6 @@ import * as z from "zod";
 import { postRoutinesRequestBodySchema } from "./postRoutinesRequestBodySchema";
 import { routineSchema } from "./routineSchema";
 
-export const postV1RoutinesHeaderApiKeySchema = z.uuid();
-
 export const postV1RoutinesStatus201Schema = z.union([
   z.strictObject({
     routine: routineSchema.optional(),
@@ -45,7 +43,3 @@ export const postV1RoutinesErrorSchema = z.union([
 ]);
 
 export const postV1RoutinesBodySchema = postRoutinesRequestBodySchema;
-
-export const postV1RoutinesHeadersSchema = z.object({
-  "api-key": z.uuid(),
-});

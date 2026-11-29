@@ -8,8 +8,6 @@ export { exerciseSchema } from "./exerciseSchema";
 export { exerciseTemplateSchema } from "./exerciseTemplateSchema";
 export {
   getV1BodyMeasurementsDateErrorSchema,
-  getV1BodyMeasurementsDateHeaderApiKeySchema,
-  getV1BodyMeasurementsDateHeadersSchema,
   getV1BodyMeasurementsDatePathDateSchema,
   getV1BodyMeasurementsDatePathSchema,
   getV1BodyMeasurementsDateResponseSchema,
@@ -18,8 +16,6 @@ export {
 } from "./getV1BodyMeasurementsDateSchema";
 export {
   getV1BodyMeasurementsErrorSchema,
-  getV1BodyMeasurementsHeaderApiKeySchema,
-  getV1BodyMeasurementsHeadersSchema,
   getV1BodyMeasurementsQueryPageSchema,
   getV1BodyMeasurementsQueryPageSizeSchema,
   getV1BodyMeasurementsQuerySchema,
@@ -29,8 +25,6 @@ export {
 } from "./getV1BodyMeasurementsSchema";
 export {
   getV1ExerciseHistoryExercisetemplateidErrorSchema,
-  getV1ExerciseHistoryExercisetemplateidHeaderApiKeySchema,
-  getV1ExerciseHistoryExercisetemplateidHeadersSchema,
   getV1ExerciseHistoryExercisetemplateidPathExerciseTemplateIdSchema,
   getV1ExerciseHistoryExercisetemplateidPathSchema,
   getV1ExerciseHistoryExercisetemplateidQueryEndDateSchema,
@@ -42,8 +36,6 @@ export {
 } from "./getV1ExerciseHistoryExercisetemplateidSchema";
 export {
   getV1ExerciseTemplatesExercisetemplateidErrorSchema,
-  getV1ExerciseTemplatesExercisetemplateidHeaderApiKeySchema,
-  getV1ExerciseTemplatesExercisetemplateidHeadersSchema,
   getV1ExerciseTemplatesExercisetemplateidPathExerciseTemplateIdSchema,
   getV1ExerciseTemplatesExercisetemplateidPathSchema,
   getV1ExerciseTemplatesExercisetemplateidResponseSchema,
@@ -52,8 +44,6 @@ export {
 } from "./getV1ExerciseTemplatesExercisetemplateidSchema";
 export {
   getV1ExerciseTemplatesErrorSchema,
-  getV1ExerciseTemplatesHeaderApiKeySchema,
-  getV1ExerciseTemplatesHeadersSchema,
   getV1ExerciseTemplatesQueryPageSchema,
   getV1ExerciseTemplatesQueryPageSizeSchema,
   getV1ExerciseTemplatesQuerySchema,
@@ -63,8 +53,6 @@ export {
 } from "./getV1ExerciseTemplatesSchema";
 export {
   getV1RoutineFoldersFolderidErrorSchema,
-  getV1RoutineFoldersFolderidHeaderApiKeySchema,
-  getV1RoutineFoldersFolderidHeadersSchema,
   getV1RoutineFoldersFolderidPathFolderIdSchema,
   getV1RoutineFoldersFolderidPathSchema,
   getV1RoutineFoldersFolderidResponseSchema,
@@ -73,8 +61,6 @@ export {
 } from "./getV1RoutineFoldersFolderidSchema";
 export {
   getV1RoutineFoldersErrorSchema,
-  getV1RoutineFoldersHeaderApiKeySchema,
-  getV1RoutineFoldersHeadersSchema,
   getV1RoutineFoldersQueryPageSchema,
   getV1RoutineFoldersQueryPageSizeSchema,
   getV1RoutineFoldersQuerySchema,
@@ -84,8 +70,6 @@ export {
 } from "./getV1RoutineFoldersSchema";
 export {
   getV1RoutinesRoutineidErrorSchema,
-  getV1RoutinesRoutineidHeaderApiKeySchema,
-  getV1RoutinesRoutineidHeadersSchema,
   getV1RoutinesRoutineidPathRoutineIdSchema,
   getV1RoutinesRoutineidPathSchema,
   getV1RoutinesRoutineidResponseSchema,
@@ -94,8 +78,6 @@ export {
 } from "./getV1RoutinesRoutineidSchema";
 export {
   getV1RoutinesErrorSchema,
-  getV1RoutinesHeaderApiKeySchema,
-  getV1RoutinesHeadersSchema,
   getV1RoutinesQueryPageSchema,
   getV1RoutinesQueryPageSizeSchema,
   getV1RoutinesQuerySchema,
@@ -105,22 +87,16 @@ export {
 } from "./getV1RoutinesSchema";
 export {
   getV1UserInfoErrorSchema,
-  getV1UserInfoHeaderApiKeySchema,
-  getV1UserInfoHeadersSchema,
   getV1UserInfoResponseSchema,
   getV1UserInfoStatus200Schema,
   getV1UserInfoStatus404Schema,
 } from "./getV1UserInfoSchema";
 export {
-  getV1WorkoutsCountHeaderApiKeySchema,
-  getV1WorkoutsCountHeadersSchema,
   getV1WorkoutsCountResponseSchema,
   getV1WorkoutsCountStatus200Schema,
 } from "./getV1WorkoutsCountSchema";
 export {
   getV1WorkoutsEventsErrorSchema,
-  getV1WorkoutsEventsHeaderApiKeySchema,
-  getV1WorkoutsEventsHeadersSchema,
   getV1WorkoutsEventsQueryPageSchema,
   getV1WorkoutsEventsQueryPageSizeSchema,
   getV1WorkoutsEventsQuerySchema,
@@ -131,8 +107,6 @@ export {
 } from "./getV1WorkoutsEventsSchema";
 export {
   getV1WorkoutsErrorSchema,
-  getV1WorkoutsHeaderApiKeySchema,
-  getV1WorkoutsHeadersSchema,
   getV1WorkoutsQueryPageSchema,
   getV1WorkoutsQueryPageSizeSchema,
   getV1WorkoutsQuerySchema,
@@ -142,8 +116,6 @@ export {
 } from "./getV1WorkoutsSchema";
 export {
   getV1WorkoutsWorkoutidErrorSchema,
-  getV1WorkoutsWorkoutidHeaderApiKeySchema,
-  getV1WorkoutsWorkoutidHeadersSchema,
   getV1WorkoutsWorkoutidPathSchema,
   getV1WorkoutsWorkoutidPathWorkoutIdSchema,
   getV1WorkoutsWorkoutidResponseSchema,
@@ -159,8 +131,6 @@ export { postRoutinesRequestSetSchema } from "./postRoutinesRequestSetSchema";
 export {
   postV1BodyMeasurementsBodySchema,
   postV1BodyMeasurementsErrorSchema,
-  postV1BodyMeasurementsHeaderApiKeySchema,
-  postV1BodyMeasurementsHeadersSchema,
   postV1BodyMeasurementsResponseSchema,
   postV1BodyMeasurementsStatus201Schema,
   postV1BodyMeasurementsStatus400Schema,
@@ -169,8 +139,6 @@ export {
 export {
   postV1ExerciseTemplatesBodySchema,
   postV1ExerciseTemplatesErrorSchema,
-  postV1ExerciseTemplatesHeaderApiKeySchema,
-  postV1ExerciseTemplatesHeadersSchema,
   postV1ExerciseTemplatesResponseSchema,
   postV1ExerciseTemplatesStatus200Schema,
   postV1ExerciseTemplatesStatus400Schema,
@@ -179,8 +147,6 @@ export {
 export {
   postV1RoutineFoldersBodySchema,
   postV1RoutineFoldersErrorSchema,
-  postV1RoutineFoldersHeaderApiKeySchema,
-  postV1RoutineFoldersHeadersSchema,
   postV1RoutineFoldersResponseSchema,
   postV1RoutineFoldersStatus201Schema,
   postV1RoutineFoldersStatus400Schema,
@@ -188,8 +154,6 @@ export {
 export {
   postV1RoutinesBodySchema,
   postV1RoutinesErrorSchema,
-  postV1RoutinesHeaderApiKeySchema,
-  postV1RoutinesHeadersSchema,
   postV1RoutinesResponseSchema,
   postV1RoutinesStatus201Schema,
   postV1RoutinesStatus400Schema,
@@ -198,12 +162,25 @@ export {
 export {
   postV1WorkoutsBodySchema,
   postV1WorkoutsErrorSchema,
-  postV1WorkoutsHeaderApiKeySchema,
-  postV1WorkoutsHeadersSchema,
   postV1WorkoutsResponseSchema,
   postV1WorkoutsStatus201Schema,
   postV1WorkoutsStatus400Schema,
 } from "./postV1WorkoutsSchema";
+export {
+  postV1WorkoutsWorkoutidImagesBodySchema,
+  postV1WorkoutsWorkoutidImagesBodySchemaJpeg,
+  postV1WorkoutsWorkoutidImagesBodySchemaPng,
+  postV1WorkoutsWorkoutidImagesBodySchemaWebp,
+  postV1WorkoutsWorkoutidImagesErrorSchema,
+  postV1WorkoutsWorkoutidImagesPathSchema,
+  postV1WorkoutsWorkoutidImagesPathWorkoutIdSchema,
+  postV1WorkoutsWorkoutidImagesResponseSchema,
+  postV1WorkoutsWorkoutidImagesStatus201Schema,
+  postV1WorkoutsWorkoutidImagesStatus400Schema,
+  postV1WorkoutsWorkoutidImagesStatus404Schema,
+  postV1WorkoutsWorkoutidImagesStatus413Schema,
+  postV1WorkoutsWorkoutidImagesStatus415Schema,
+} from "./postV1WorkoutsWorkoutidImagesSchema";
 export { postWorkoutsRequestBodySchema } from "./postWorkoutsRequestBodySchema";
 export { postWorkoutsRequestExerciseSchema } from "./postWorkoutsRequestExerciseSchema";
 export { postWorkoutsRequestSetSchema } from "./postWorkoutsRequestSetSchema";
@@ -212,10 +189,23 @@ export { putRoutinesRequestBodySchema } from "./putRoutinesRequestBodySchema";
 export { putRoutinesRequestExerciseSchema } from "./putRoutinesRequestExerciseSchema";
 export { putRoutinesRequestSetSchema } from "./putRoutinesRequestSetSchema";
 export {
+  putV1BodyMeasurementsDateImageBodySchema,
+  putV1BodyMeasurementsDateImageBodySchemaJpeg,
+  putV1BodyMeasurementsDateImageBodySchemaPng,
+  putV1BodyMeasurementsDateImageBodySchemaWebp,
+  putV1BodyMeasurementsDateImageErrorSchema,
+  putV1BodyMeasurementsDateImagePathDateSchema,
+  putV1BodyMeasurementsDateImagePathSchema,
+  putV1BodyMeasurementsDateImageResponseSchema,
+  putV1BodyMeasurementsDateImageStatus200Schema,
+  putV1BodyMeasurementsDateImageStatus400Schema,
+  putV1BodyMeasurementsDateImageStatus404Schema,
+  putV1BodyMeasurementsDateImageStatus413Schema,
+  putV1BodyMeasurementsDateImageStatus415Schema,
+} from "./putV1BodyMeasurementsDateImageSchema";
+export {
   putV1BodyMeasurementsDateBodySchema,
   putV1BodyMeasurementsDateErrorSchema,
-  putV1BodyMeasurementsDateHeaderApiKeySchema,
-  putV1BodyMeasurementsDateHeadersSchema,
   putV1BodyMeasurementsDatePathDateSchema,
   putV1BodyMeasurementsDatePathSchema,
   putV1BodyMeasurementsDateResponseSchema,
@@ -226,8 +216,6 @@ export {
 export {
   putV1RoutinesRoutineidBodySchema,
   putV1RoutinesRoutineidErrorSchema,
-  putV1RoutinesRoutineidHeaderApiKeySchema,
-  putV1RoutinesRoutineidHeadersSchema,
   putV1RoutinesRoutineidPathRoutineIdSchema,
   putV1RoutinesRoutineidPathSchema,
   putV1RoutinesRoutineidResponseSchema,
@@ -238,8 +226,6 @@ export {
 export {
   putV1WorkoutsWorkoutidBodySchema,
   putV1WorkoutsWorkoutidErrorSchema,
-  putV1WorkoutsWorkoutidHeaderApiKeySchema,
-  putV1WorkoutsWorkoutidHeadersSchema,
   putV1WorkoutsWorkoutidPathSchema,
   putV1WorkoutsWorkoutidPathWorkoutIdSchema,
   putV1WorkoutsWorkoutidResponseSchema,
@@ -252,4 +238,5 @@ export { setSchema } from "./setSchema";
 export { updatedWorkoutSchema } from "./updatedWorkoutSchema";
 export { userInfoResponseSchema } from "./userInfoResponseSchema";
 export { userInfoSchema } from "./userInfoSchema";
+export { workoutMediaSchema } from "./workoutMediaSchema";
 export { workoutSchema } from "./workoutSchema";

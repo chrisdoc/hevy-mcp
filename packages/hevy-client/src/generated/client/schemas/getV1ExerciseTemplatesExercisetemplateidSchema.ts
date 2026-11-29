@@ -6,9 +6,6 @@
 import * as z from "zod";
 import { exerciseTemplateSchema } from "./exerciseTemplateSchema";
 
-export const getV1ExerciseTemplatesExercisetemplateidHeaderApiKeySchema =
-  z.uuid();
-
 export const getV1ExerciseTemplatesExercisetemplateidPathExerciseTemplateIdSchema =
   z.string().describe("The id of the exercise template");
 
@@ -26,8 +23,4 @@ export const getV1ExerciseTemplatesExercisetemplateidErrorSchema =
 
 export const getV1ExerciseTemplatesExercisetemplateidPathSchema = z.object({
   exerciseTemplateId: z.string().describe("The id of the exercise template"),
-});
-
-export const getV1ExerciseTemplatesExercisetemplateidHeadersSchema = z.object({
-  "api-key": z.uuid(),
 });

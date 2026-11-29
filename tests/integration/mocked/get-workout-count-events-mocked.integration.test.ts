@@ -188,4 +188,38 @@ describe("Hevy MCP workout detail endpoints mocked tests", () => {
 		});
 		expect(result.structuredContent).toEqual({ workout: payload });
 	});
+
+	it("returns workout media through tools/list and tools/call", async () => {
+		if (!client) throw new Error("Client not initialized");
+
+		const { tools } = await client.listTools();
+		const tool = tools.find(({ name }) => name === "get-workout");
+		expect(JSON.stringify(tool?.outputSchema)).toContain('"media"');
+
+		const media = [
+			{ type: "image", url: "https://example.test/a.jpg" },
+			{
+				type: "video",
+				url: "https://example.test/b.mp4",
+				thumbnail_url: "https://example.test/b.jpg",
+			},
+		];
+		getApiScope().get("/v1/workouts/workout-2").reply(200, {
+			id: "workout-2",
+			start_time: "2025-03-27T07:00:00Z",
+			end_time: "2025-03-27T08:00:00Z",
+			media,
+			exercises: [],
+		});
+
+		const result = await callTool(client, "get-workout", {
+			workout_id: "workout-2",
+		});
+
+		expect(result.isError).toBeFalsy();
+		expect(result.structuredContent).toMatchObject({
+			workout: { id: "workout-2", media },
+		});
+		expect(JSON.parse(result.text)).toMatchObject({ media });
+	});
 });

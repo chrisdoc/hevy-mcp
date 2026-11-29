@@ -27,6 +27,10 @@ export function getV1ExerciseHistoryExercisetemplateid<
     request({
       method: "GET",
       url: "/v1/exercise_history/{exerciseTemplateId}",
+      security: [
+        { type: "apiKey", name: "api-key", in: "header" },
+        { type: "http", scheme: "bearer" },
+      ],
       ...config,
       throwOnError: config.throwOnError ?? true,
     }) as Promise<

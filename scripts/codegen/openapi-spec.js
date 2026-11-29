@@ -2,13 +2,13 @@
 /**
  * OpenAPI Spec Script
  *
- * Fetches the OpenAPI spec from Hevy's API and applies fixes for known issues.
+ * Fetches the OpenAPI spec from Hevy's developer portal and applies fixes for
+ * known issues.
  * Run with: pnpm run openapi
  */
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import pkg from "abstract-syntax-tree";
 import {
 	isNumber,
 	isObjectLike,
@@ -16,7 +16,8 @@ import {
 } from "../runtime-value-predicates.mjs";
 
 const SPEC_FILE = "openapi-spec.json";
-const HEVY_SWAGGER_URL = "https://api.hevyapp.com/docs/swagger-ui-init.js";
+// Published by https://developers.hevy.com/docs
+const HEVY_OPENAPI_URL = "https://developers.hevy.com/openapi.json";
 
 /**
  * Fix known OpenAPI spec issues from the upstream Hevy API.
@@ -168,7 +169,15 @@ function fixRoutineRestSecondsType(schemas) {
 	}
 }
 
+/** OpenAPI `paths` must be a path map, never null or an array. */
+function isPathMap(value) {
+	return isObjectLike(value) && !Array.isArray(value);
+}
+
 export function validateOpenAPISpec(spec) {
+	if (!isPathMap(spec?.paths)) {
+		throw new Error("OpenAPI spec paths must be an object keyed by path");
+	}
 	const restSeconds =
 		spec.components?.schemas?.Routine?.properties?.exercises?.items?.properties
 			?.rest_seconds;
@@ -442,35 +451,23 @@ function generateOperationIds(paths) {
 }
 
 /**
- * Fetch the OpenAPI spec from Hevy's swagger-ui-init.js file
+ * Fetch the OpenAPI spec published by Hevy's developer portal.
  */
 async function fetchSpecFromHevy() {
-	console.log("Fetching OpenAPI spec from Hevy API...\n");
+	console.log(`Fetching OpenAPI spec from ${HEVY_OPENAPI_URL}...\n`);
 
-	const response = await fetch(HEVY_SWAGGER_URL);
+	const response = await fetch(HEVY_OPENAPI_URL, {
+		headers: { accept: "application/json" },
+	});
 	if (!response.ok) {
 		throw new Error(`HTTP error! Status: ${response.status}`);
 	}
 
-	const jsContent = await response.text();
-	const ast = pkg.parse(jsContent);
-
-	const optionsNode = pkg.find(ast, 'VariableDeclarator[id.name="options"]')[0];
-	if (!optionsNode?.init?.properties) {
-		throw new Error("options variable not found in swagger-ui-init.js");
+	const spec = await response.json();
+	if (!isObjectLike(spec) || !isString(spec.openapi) || !isPathMap(spec.paths)) {
+		throw new Error(`Response from ${HEVY_OPENAPI_URL} is not an OpenAPI document`);
 	}
-
-	const swaggerDocProperty = optionsNode.init.properties.find(
-		(prop) => prop.key.value === "swaggerDoc",
-	);
-	if (!swaggerDocProperty) {
-		throw new Error("swaggerDoc property not found in options");
-	}
-
-	const swaggerDocCode = pkg.generate(swaggerDocProperty.value, {
-		tabs: true,
-	});
-	return JSON.parse(swaggerDocCode);
+	return spec;
 }
 
 async function main() {

@@ -21,15 +21,6 @@ export type GetV1RoutineFoldersQuery = {
   pageSize?: number;
 };
 
-export type GetV1RoutineFoldersHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type GetV1RoutineFoldersStatus200 = {
   /**
    * @description Current page number
@@ -52,7 +43,7 @@ export type GetV1RoutineFoldersOptions = {
   body?: never;
   path?: never;
   query?: GetV1RoutineFoldersQuery;
-  headers: GetV1RoutineFoldersHeaders;
+  headers?: never;
 };
 
 export type GetV1RoutineFoldersResponses = {

@@ -23,6 +23,10 @@ export function putV1RoutinesRoutineid<ThrowOnError extends boolean = true>(
     request({
       method: "PUT",
       url: "/v1/routines/{routineId}",
+      security: [
+        { type: "apiKey", name: "api-key", in: "header" },
+        { type: "http", scheme: "bearer" },
+      ],
       contentType: { request: "application/json" },
       ...config,
       throwOnError: config.throwOnError ?? true,

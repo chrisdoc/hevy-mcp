@@ -5,15 +5,6 @@
 
 import type { BodyMeasurement } from "./BodyMeasurement";
 
-export type PostV1BodyMeasurementsHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type PostV1BodyMeasurementsStatus201 = unknown;
 
 export type PostV1BodyMeasurementsStatus400 = {
@@ -24,13 +15,16 @@ export type PostV1BodyMeasurementsStatus409 = {
   error?: string;
 };
 
-export type PostV1BodyMeasurementsBody = BodyMeasurement;
+export type PostV1BodyMeasurementsBody = Omit<
+  NonNullable<BodyMeasurement>,
+  "picture_url"
+>;
 
 export type PostV1BodyMeasurementsOptions = {
   body: PostV1BodyMeasurementsBody;
   path?: never;
   query?: never;
-  headers: PostV1BodyMeasurementsHeaders;
+  headers?: never;
 };
 
 export type PostV1BodyMeasurementsResponses = {

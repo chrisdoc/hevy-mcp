@@ -200,8 +200,10 @@ mise exec -- pnpm run openapi
 mise exec -- pnpm run build:client
 ```
 
-`pnpm run openapi` fetches the upstream Hevy specification and can fail with
-`ENOTFOUND api.hevyapp.com` in sandboxed environments. If
+`pnpm run openapi` fetches the upstream Hevy specification from
+<https://developers.hevy.com/openapi.json> (published by the
+[Hevy developer docs](https://developers.hevy.com/docs)) and can fail with
+`ENOTFOUND developers.hevy.com` in sandboxed environments. If
 `openapi-spec.json` changes, regenerate the client and review the complete
 generated diff. Do not patch generated TypeScript errors by hand.
 

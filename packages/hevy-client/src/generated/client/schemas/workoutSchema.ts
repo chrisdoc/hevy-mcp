@@ -4,6 +4,7 @@
  */
 
 import * as z from "zod";
+import { workoutMediaSchema } from "./workoutMediaSchema";
 
 export const workoutSchema = z.object({
   id: z
@@ -50,6 +51,10 @@ export const workoutSchema = z.object({
     .optional()
     .describe("ISO 8601 timestamp of when the workout was created.")
     .meta({ examples: ["2021-09-14T12:00:00Z"] }),
+  media: z
+    .array(workoutMediaSchema)
+    .optional()
+    .describe("Images and videos attached to the workout, in display order."),
   exercises: z
     .array(
       z.object({

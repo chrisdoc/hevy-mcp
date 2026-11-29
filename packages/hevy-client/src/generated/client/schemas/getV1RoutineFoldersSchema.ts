@@ -6,8 +6,6 @@
 import * as z from "zod";
 import { routineFolderSchema } from "./routineFolderSchema";
 
-export const getV1RoutineFoldersHeaderApiKeySchema = z.uuid();
-
 export const getV1RoutineFoldersQueryPageSchema = z.coerce
   .number()
   .int()
@@ -61,8 +59,4 @@ export const getV1RoutineFoldersQuerySchema = z.object({
     .optional()
     .default(10)
     .describe("Number of items on the requested page (Max 10)"),
-});
-
-export const getV1RoutineFoldersHeadersSchema = z.object({
-  "api-key": z.uuid(),
 });
