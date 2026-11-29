@@ -7,8 +7,6 @@ import * as z from "zod";
 import { postRoutineFolderRequestBodySchema } from "./postRoutineFolderRequestBodySchema";
 import { routineFolderSchema } from "./routineFolderSchema";
 
-export const postV1RoutineFoldersHeaderApiKeySchema = z.uuid();
-
 export const postV1RoutineFoldersStatus201Schema = z.object({
   routine_folder: routineFolderSchema.optional(),
 });
@@ -25,7 +23,3 @@ export const postV1RoutineFoldersErrorSchema =
 
 export const postV1RoutineFoldersBodySchema =
   postRoutineFolderRequestBodySchema;
-
-export const postV1RoutineFoldersHeadersSchema = z.object({
-  "api-key": z.uuid(),
-});

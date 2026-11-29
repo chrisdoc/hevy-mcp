@@ -27,6 +27,10 @@ export function getV1RoutineFoldersFolderid<
     request({
       method: "GET",
       url: "/v1/routine_folders/{folderId}",
+      security: [
+        { type: "apiKey", name: "api-key", in: "header" },
+        { type: "http", scheme: "bearer" },
+      ],
       ...config,
       throwOnError: config.throwOnError ?? true,
     }) as Promise<

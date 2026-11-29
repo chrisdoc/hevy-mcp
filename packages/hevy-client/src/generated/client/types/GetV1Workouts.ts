@@ -21,15 +21,6 @@ export type GetV1WorkoutsQuery = {
   pageSize?: number;
 };
 
-export type GetV1WorkoutsHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type GetV1WorkoutsStatus200 = {
   /**
    * @description Current page number
@@ -52,7 +43,7 @@ export type GetV1WorkoutsOptions = {
   body?: never;
   path?: never;
   query?: GetV1WorkoutsQuery;
-  headers: GetV1WorkoutsHeaders;
+  headers?: never;
 };
 
 export type GetV1WorkoutsResponses = {

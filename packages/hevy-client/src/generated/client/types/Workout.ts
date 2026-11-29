@@ -3,6 +3,8 @@
  * Do not edit manually.
  */
 
+import type { WorkoutMedia } from "./WorkoutMedia";
+
 export type Workout = {
   /**
    * @description The workout ID.
@@ -52,6 +54,11 @@ export type Workout = {
    * @type string | undefined
    */
   created_at?: string;
+  /**
+   * @description Images and videos attached to the workout, in display order.
+   * @type array | undefined
+   */
+  media?: WorkoutMedia[];
   exercises?: {
     /**
      * @description Index indicating the order of the exercise in the workout.

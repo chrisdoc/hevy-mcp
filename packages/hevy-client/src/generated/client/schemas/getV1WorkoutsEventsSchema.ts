@@ -6,8 +6,6 @@
 import * as z from "zod";
 import { paginatedWorkoutEventsSchema } from "./paginatedWorkoutEventsSchema";
 
-export const getV1WorkoutsEventsHeaderApiKeySchema = z.uuid();
-
 export const getV1WorkoutsEventsQueryPageSchema = z.coerce
   .number()
   .int()
@@ -53,8 +51,4 @@ export const getV1WorkoutsEventsQuerySchema = z.object({
     .default(10)
     .describe("Number of items on the requested page (Max 10)"),
   since: z.string().optional().default("1970-01-01T00:00:00Z"),
-});
-
-export const getV1WorkoutsEventsHeadersSchema = z.object({
-  "api-key": z.uuid(),
 });

@@ -5,8 +5,6 @@
 
 import * as z from "zod";
 
-export const getV1WorkoutsCountHeaderApiKeySchema = z.uuid();
-
 export const getV1WorkoutsCountStatus200Schema = z.object({
   workout_count: z.coerce
     .number()
@@ -18,7 +16,3 @@ export const getV1WorkoutsCountStatus200Schema = z.object({
 
 export const getV1WorkoutsCountResponseSchema =
   getV1WorkoutsCountStatus200Schema;
-
-export const getV1WorkoutsCountHeadersSchema = z.object({
-  "api-key": z.uuid(),
-});

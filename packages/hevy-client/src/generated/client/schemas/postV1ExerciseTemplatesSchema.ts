@@ -6,8 +6,6 @@
 import * as z from "zod";
 import { createCustomExerciseRequestBodySchema } from "./createCustomExerciseRequestBodySchema";
 
-export const postV1ExerciseTemplatesHeaderApiKeySchema = z.uuid();
-
 export const postV1ExerciseTemplatesStatus200Schema = z.object({
   id: z.coerce
     .number()
@@ -54,7 +52,3 @@ export const postV1ExerciseTemplatesBodySchema =
   createCustomExerciseRequestBodySchema.describe(
     "The exercise template to create.",
   );
-
-export const postV1ExerciseTemplatesHeadersSchema = z.object({
-  "api-key": z.uuid(),
-});

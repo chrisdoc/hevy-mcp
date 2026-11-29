@@ -17,6 +17,8 @@ export { postV1ExerciseTemplates } from "./postV1ExerciseTemplates";
 export { postV1RoutineFolders } from "./postV1RoutineFolders";
 export { postV1Routines } from "./postV1Routines";
 export { postV1Workouts } from "./postV1Workouts";
+export { postV1WorkoutsWorkoutidImages } from "./postV1WorkoutsWorkoutidImages";
 export { putV1BodyMeasurementsDate } from "./putV1BodyMeasurementsDate";
+export { putV1BodyMeasurementsDateImage } from "./putV1BodyMeasurementsDateImage";
 export { putV1RoutinesRoutineid } from "./putV1RoutinesRoutineid";
 export { putV1WorkoutsWorkoutid } from "./putV1WorkoutsWorkoutid";

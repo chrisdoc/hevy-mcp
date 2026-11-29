@@ -5,15 +5,6 @@
 
 import type { CreateCustomExerciseRequestBody } from "./CreateCustomExerciseRequestBody";
 
-export type PostV1ExerciseTemplatesHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type PostV1ExerciseTemplatesStatus200 = {
   /**
    * @description The ID of the exercise template
@@ -57,7 +48,7 @@ export type PostV1ExerciseTemplatesOptions = {
   body: PostV1ExerciseTemplatesBody;
   path?: never;
   query?: never;
-  headers: PostV1ExerciseTemplatesHeaders;
+  headers?: never;
 };
 
 export type PostV1ExerciseTemplatesResponses = {

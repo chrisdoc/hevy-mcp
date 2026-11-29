@@ -6,8 +6,6 @@
 import * as z from "zod";
 import { exerciseTemplateSchema } from "./exerciseTemplateSchema";
 
-export const getV1ExerciseTemplatesHeaderApiKeySchema = z.uuid();
-
 export const getV1ExerciseTemplatesQueryPageSchema = z.coerce
   .number()
   .int()
@@ -61,8 +59,4 @@ export const getV1ExerciseTemplatesQuerySchema = z.object({
     .optional()
     .default(100)
     .describe("Number of items on the requested page (Max 100)"),
-});
-
-export const getV1ExerciseTemplatesHeadersSchema = z.object({
-  "api-key": z.uuid(),
 });

@@ -15,7 +15,7 @@ import { client, withUnwrap } from "../../.kubb/client";
  * {@link /v1/routine_folders}
  */
 export function getV1RoutineFolders<ThrowOnError extends boolean = true>(
-  options: Options<GetV1RoutineFoldersOptions, ThrowOnError>,
+  options: Options<GetV1RoutineFoldersOptions, ThrowOnError> = {},
 ): Unwrappable<RequestResult<GetV1RoutineFoldersResponses, ThrowOnError>> {
   const { client: request = client, ...config } = options;
 
@@ -23,6 +23,10 @@ export function getV1RoutineFolders<ThrowOnError extends boolean = true>(
     request({
       method: "GET",
       url: "/v1/routine_folders",
+      security: [
+        { type: "apiKey", name: "api-key", in: "header" },
+        { type: "http", scheme: "bearer" },
+      ],
       ...config,
       throwOnError: config.throwOnError ?? true,
     }) as Promise<RequestResult<GetV1RoutineFoldersResponses, ThrowOnError>>,

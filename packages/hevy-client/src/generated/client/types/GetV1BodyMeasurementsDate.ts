@@ -16,15 +16,6 @@ export type GetV1BodyMeasurementsDatePath = {
   date: string;
 };
 
-export type GetV1BodyMeasurementsDateHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type GetV1BodyMeasurementsDateStatus200 = BodyMeasurement;
 
 export type GetV1BodyMeasurementsDateStatus404 = {
@@ -35,7 +26,7 @@ export type GetV1BodyMeasurementsDateOptions = {
   body?: never;
   path: GetV1BodyMeasurementsDatePath;
   query?: never;
-  headers: GetV1BodyMeasurementsDateHeaders;
+  headers?: never;
 };
 
 export type GetV1BodyMeasurementsDateResponses = {

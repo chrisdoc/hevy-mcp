@@ -6,9 +6,6 @@
 import * as z from "zod";
 import { exerciseHistoryEntrySchema } from "./exerciseHistoryEntrySchema";
 
-export const getV1ExerciseHistoryExercisetemplateidHeaderApiKeySchema =
-  z.uuid();
-
 export const getV1ExerciseHistoryExercisetemplateidPathExerciseTemplateIdSchema =
   z.string().describe("The id of the exercise template");
 
@@ -56,8 +53,4 @@ export const getV1ExerciseHistoryExercisetemplateidQuerySchema = z.object({
     .describe(
       "Optional end date for filtering exercise history (ISO 8601 format)",
     ),
-});
-
-export const getV1ExerciseHistoryExercisetemplateidHeadersSchema = z.object({
-  "api-key": z.uuid(),
 });

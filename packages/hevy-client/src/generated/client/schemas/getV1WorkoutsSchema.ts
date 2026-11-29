@@ -6,8 +6,6 @@
 import * as z from "zod";
 import { workoutSchema } from "./workoutSchema";
 
-export const getV1WorkoutsHeaderApiKeySchema = z.uuid();
-
 export const getV1WorkoutsQueryPageSchema = z.coerce
   .number()
   .int()
@@ -59,8 +57,4 @@ export const getV1WorkoutsQuerySchema = z.object({
     .optional()
     .default(10)
     .describe("Number of items on the requested page (Max 10)"),
-});
-
-export const getV1WorkoutsHeadersSchema = z.object({
-  "api-key": z.uuid(),
 });

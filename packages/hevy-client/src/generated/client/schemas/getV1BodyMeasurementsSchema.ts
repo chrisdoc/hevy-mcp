@@ -6,8 +6,6 @@
 import * as z from "zod";
 import { bodyMeasurementSchema } from "./bodyMeasurementSchema";
 
-export const getV1BodyMeasurementsHeaderApiKeySchema = z.uuid();
-
 export const getV1BodyMeasurementsQueryPageSchema = z.coerce
   .number()
   .int()
@@ -59,8 +57,4 @@ export const getV1BodyMeasurementsQuerySchema = z.object({
     .optional()
     .default(10)
     .describe("Number of items per page (Max 10)"),
-});
-
-export const getV1BodyMeasurementsHeadersSchema = z.object({
-  "api-key": z.uuid(),
 });

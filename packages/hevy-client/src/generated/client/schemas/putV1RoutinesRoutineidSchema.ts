@@ -7,8 +7,6 @@ import * as z from "zod";
 import { putRoutinesRequestBodySchema } from "./putRoutinesRequestBodySchema";
 import { routineSchema } from "./routineSchema";
 
-export const putV1RoutinesRoutineidHeaderApiKeySchema = z.uuid();
-
 export const putV1RoutinesRoutineidPathRoutineIdSchema = z
   .string()
   .describe("The id of the routine");
@@ -37,8 +35,4 @@ export const putV1RoutinesRoutineidBodySchema = putRoutinesRequestBodySchema;
 
 export const putV1RoutinesRoutineidPathSchema = z.object({
   routineId: z.string().describe("The id of the routine"),
-});
-
-export const putV1RoutinesRoutineidHeadersSchema = z.object({
-  "api-key": z.uuid(),
 });

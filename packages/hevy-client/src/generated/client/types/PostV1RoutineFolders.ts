@@ -6,15 +6,6 @@
 import type { PostRoutineFolderRequestBody } from "./PostRoutineFolderRequestBody";
 import type { RoutineFolder } from "./RoutineFolder";
 
-export type PostV1RoutineFoldersHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type PostV1RoutineFoldersStatus201 = {
   routine_folder?: RoutineFolder;
 };
@@ -33,7 +24,7 @@ export type PostV1RoutineFoldersOptions = {
   body: PostV1RoutineFoldersBody;
   path?: never;
   query?: never;
-  headers: PostV1RoutineFoldersHeaders;
+  headers?: never;
 };
 
 export type PostV1RoutineFoldersResponses = {

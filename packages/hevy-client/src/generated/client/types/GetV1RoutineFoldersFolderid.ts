@@ -13,15 +13,6 @@ export type GetV1RoutineFoldersFolderidPath = {
   folderId: string;
 };
 
-export type GetV1RoutineFoldersFolderidHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type GetV1RoutineFoldersFolderidStatus200 = RoutineFolder;
 
 export type GetV1RoutineFoldersFolderidStatus404 = unknown;
@@ -30,7 +21,7 @@ export type GetV1RoutineFoldersFolderidOptions = {
   body?: never;
   path: GetV1RoutineFoldersFolderidPath;
   query?: never;
-  headers: GetV1RoutineFoldersFolderidHeaders;
+  headers?: never;
 };
 
 export type GetV1RoutineFoldersFolderidResponses = {

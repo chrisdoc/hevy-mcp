@@ -23,6 +23,10 @@ export function postV1Routines<ThrowOnError extends boolean = true>(
     request({
       method: "POST",
       url: "/v1/routines",
+      security: [
+        { type: "apiKey", name: "api-key", in: "header" },
+        { type: "http", scheme: "bearer" },
+      ],
       contentType: { request: "application/json" },
       ...config,
       throwOnError: config.throwOnError ?? true,

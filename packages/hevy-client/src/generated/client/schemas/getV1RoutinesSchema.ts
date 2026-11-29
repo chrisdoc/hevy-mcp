@@ -6,8 +6,6 @@
 import * as z from "zod";
 import { routineSchema } from "./routineSchema";
 
-export const getV1RoutinesHeaderApiKeySchema = z.uuid();
-
 export const getV1RoutinesQueryPageSchema = z.coerce
   .number()
   .int()
@@ -59,8 +57,4 @@ export const getV1RoutinesQuerySchema = z.object({
     .optional()
     .default(10)
     .describe("Number of items on the requested page (Max 10)"),
-});
-
-export const getV1RoutinesHeadersSchema = z.object({
-  "api-key": z.uuid(),
 });

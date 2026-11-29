@@ -13,15 +13,6 @@ export type GetV1WorkoutsWorkoutidPath = {
   workoutId: string;
 };
 
-export type GetV1WorkoutsWorkoutidHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type GetV1WorkoutsWorkoutidStatus200 = Workout;
 
 export type GetV1WorkoutsWorkoutidStatus404 = unknown;
@@ -30,7 +21,7 @@ export type GetV1WorkoutsWorkoutidOptions = {
   body?: never;
   path: GetV1WorkoutsWorkoutidPath;
   query?: never;
-  headers: GetV1WorkoutsWorkoutidHeaders;
+  headers?: never;
 };
 
 export type GetV1WorkoutsWorkoutidResponses = {

@@ -6,15 +6,6 @@
 import type { PostRoutinesRequestBody } from "./PostRoutinesRequestBody";
 import type { Routine } from "./Routine";
 
-export type PostV1RoutinesHeaders = {
-  /**
-   * @description
-   * Format: `uuid`
-   * @type string
-   */
-  "api-key": string;
-};
-
 export type PostV1RoutinesStatus201 =
   | {
       routine?: Routine;
@@ -50,7 +41,7 @@ export type PostV1RoutinesOptions = {
   body: PostV1RoutinesBody;
   path?: never;
   query?: never;
-  headers: PostV1RoutinesHeaders;
+  headers?: never;
 };
 
 export type PostV1RoutinesResponses = {

@@ -6,8 +6,6 @@
 import * as z from "zod";
 import { routineSchema } from "./routineSchema";
 
-export const getV1RoutinesRoutineidHeaderApiKeySchema = z.uuid();
-
 export const getV1RoutinesRoutineidPathRoutineIdSchema = z
   .string()
   .describe("The id of the routine");
@@ -28,8 +26,4 @@ export const getV1RoutinesRoutineidErrorSchema =
 
 export const getV1RoutinesRoutineidPathSchema = z.object({
   routineId: z.string().describe("The id of the routine"),
-});
-
-export const getV1RoutinesRoutineidHeadersSchema = z.object({
-  "api-key": z.uuid(),
 });

@@ -6,8 +6,6 @@
 import * as z from "zod";
 import { workoutSchema } from "./workoutSchema";
 
-export const getV1WorkoutsWorkoutidHeaderApiKeySchema = z.uuid();
-
 export const getV1WorkoutsWorkoutidPathWorkoutIdSchema = z
   .string()
   .describe("The id of the workout");
@@ -24,8 +22,4 @@ export const getV1WorkoutsWorkoutidErrorSchema =
 
 export const getV1WorkoutsWorkoutidPathSchema = z.object({
   workoutId: z.string().describe("The id of the workout"),
-});
-
-export const getV1WorkoutsWorkoutidHeadersSchema = z.object({
-  "api-key": z.uuid(),
 });

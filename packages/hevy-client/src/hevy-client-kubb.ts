@@ -1402,17 +1402,15 @@ export function createClient(
 	baseUrl = "https://api.hevyapp.com",
 	options: HevyClientOptions = {},
 ) {
-	const headers = { "api-key": apiKey };
 	const client = createNativeClient(apiKey, baseUrl, options);
 	// Kubb only calls this native transport and reads the result's data/status;
 	// its richer ClientInstance methods and request/response metadata are unused.
 	// Keep this compatibility assertion at the transport seam, never on inputs.
 	type GeneratedClient = NonNullable<
-		Parameters<typeof api.getV1UserInfo>[0]["client"]
+		NonNullable<Parameters<typeof api.getV1UserInfo>[0]>["client"]
 	>;
 	const generatedClient = client as KubbClient & GeneratedClient;
 	const configure = (options: HevyRequestOptions | undefined) => ({
-		headers,
 		...requestOptions(options, client),
 		client: generatedClient,
 	});
