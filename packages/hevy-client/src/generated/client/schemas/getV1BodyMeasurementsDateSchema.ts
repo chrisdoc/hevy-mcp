@@ -6,6 +6,9 @@
 import * as z from "zod";
 import { bodyMeasurementSchema } from "./bodyMeasurementSchema";
 
+/**
+ * The date of the body measurement (YYYY-MM-DD)
+ */
 export const getV1BodyMeasurementsDatePathDateSchema = z.iso
   .date()
   .describe("The date of the body measurement (YYYY-MM-DD)")
@@ -24,8 +27,5 @@ export const getV1BodyMeasurementsDateErrorSchema =
   getV1BodyMeasurementsDateStatus404Schema;
 
 export const getV1BodyMeasurementsDatePathSchema = z.object({
-  date: z.iso
-    .date()
-    .describe("The date of the body measurement (YYYY-MM-DD)")
-    .meta({ examples: ["2024-01-15"] }),
+  date: getV1BodyMeasurementsDatePathDateSchema,
 });

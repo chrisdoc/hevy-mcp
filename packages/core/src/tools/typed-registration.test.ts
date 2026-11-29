@@ -92,12 +92,12 @@ function compileRealRegistrations(
 			expectTypeOf(args.choice).toEqualTypeOf<"one" | "two">();
 			expectTypeOf(args.nested.enabled).toEqualTypeOf<boolean>();
 			// @ts-expect-error The second schema must not expose first-schema fields.
-			void args.required;
+			const _unexpected = args.required;
 			return Effect.succeed({ value: args.choice });
 		},
 	});
 }
-void compileRealRegistrations;
+expectTypeOf(compileRealRegistrations).toBeFunction();
 
 type FirstParams = Parameters<typeof firstDefinition.execute>[1];
 type SecondParams = Parameters<typeof secondDefinition.execute>[1];

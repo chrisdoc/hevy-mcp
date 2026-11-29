@@ -17,7 +17,7 @@ export const postWorkoutsRequestExerciseSchema = z.object({
     .int()
     .nullish()
     .describe("The ID of the superset.")
-    .meta({ examples: [] }),
+    .meta({ examples: [null] }),
   notes: z
     .string()
     .nullish()

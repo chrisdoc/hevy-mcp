@@ -6,6 +6,9 @@
 import * as z from "zod";
 import { routineSchema } from "./routineSchema";
 
+/**
+ * The id of the routine
+ */
 export const getV1RoutinesRoutineidPathRoutineIdSchema = z
   .string()
   .describe("The id of the routine");
@@ -25,5 +28,5 @@ export const getV1RoutinesRoutineidErrorSchema =
   getV1RoutinesRoutineidStatus400Schema;
 
 export const getV1RoutinesRoutineidPathSchema = z.object({
-  routineId: z.string().describe("The id of the routine"),
+  routineId: getV1RoutinesRoutineidPathRoutineIdSchema,
 });

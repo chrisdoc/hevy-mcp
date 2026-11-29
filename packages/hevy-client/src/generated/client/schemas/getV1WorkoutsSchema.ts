@@ -6,6 +6,9 @@
 import * as z from "zod";
 import { workoutSchema } from "./workoutSchema";
 
+/**
+ * Page number (Must be 1 or greater)
+ */
 export const getV1WorkoutsQueryPageSchema = z.coerce
   .number()
   .int()
@@ -13,6 +16,9 @@ export const getV1WorkoutsQueryPageSchema = z.coerce
   .default(1)
   .describe("Page number (Must be 1 or greater)");
 
+/**
+ * Number of items on the requested page (Max 10)
+ */
 export const getV1WorkoutsQueryPageSizeSchema = z.coerce
   .number()
   .int()
@@ -44,17 +50,6 @@ export const getV1WorkoutsResponseSchema = getV1WorkoutsStatus200Schema;
 export const getV1WorkoutsErrorSchema = getV1WorkoutsStatus400Schema;
 
 export const getV1WorkoutsQuerySchema = z.object({
-  page: z.coerce
-    .number()
-    .int()
-    .optional()
-    .default(1)
-    .describe("Page number (Must be 1 or greater)"),
-  pageSize: z.coerce
-    .number()
-    .int()
-    .max(10)
-    .optional()
-    .default(10)
-    .describe("Number of items on the requested page (Max 10)"),
+  page: getV1WorkoutsQueryPageSchema,
+  pageSize: getV1WorkoutsQueryPageSizeSchema,
 });

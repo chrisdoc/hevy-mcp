@@ -7,6 +7,9 @@ import * as z from "zod";
 import { postWorkoutsRequestBodySchema } from "./postWorkoutsRequestBodySchema";
 import { workoutSchema } from "./workoutSchema";
 
+/**
+ * The id of the workout
+ */
 export const putV1WorkoutsWorkoutidPathWorkoutIdSchema = z
   .string()
   .describe("The id of the workout");
@@ -26,5 +29,5 @@ export const putV1WorkoutsWorkoutidErrorSchema =
 export const putV1WorkoutsWorkoutidBodySchema = postWorkoutsRequestBodySchema;
 
 export const putV1WorkoutsWorkoutidPathSchema = z.object({
-  workoutId: z.string().describe("The id of the workout"),
+  workoutId: putV1WorkoutsWorkoutidPathWorkoutIdSchema,
 });

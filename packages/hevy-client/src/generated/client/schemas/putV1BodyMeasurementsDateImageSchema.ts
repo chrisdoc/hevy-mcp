@@ -6,6 +6,9 @@
 import * as z from "zod";
 import { bodyMeasurementSchema } from "./bodyMeasurementSchema";
 
+/**
+ * The date of the body measurement (YYYY-MM-DD)
+ */
 export const putV1BodyMeasurementsDateImagePathDateSchema = z.iso
   .date()
   .describe("The date of the body measurement (YYYY-MM-DD)")
@@ -34,20 +37,29 @@ export const putV1BodyMeasurementsDateImageErrorSchema = z.union([
   putV1BodyMeasurementsDateImageStatus415Schema,
 ]);
 
+/**
+ * The image file as the raw request body, up to 10 MB and 50 megapixels. It is converted to JPEG and resized to fit within 900x1200 pixels.
+ */
 export const putV1BodyMeasurementsDateImageBodySchemaJpeg = z
-  .instanceof(File)
+  .instanceof(Blob)
   .describe(
     "The image file as the raw request body, up to 10 MB and 50 megapixels. It is converted to JPEG and resized to fit within 900x1200 pixels.",
   );
 
+/**
+ * The image file as the raw request body, up to 10 MB and 50 megapixels. It is converted to JPEG and resized to fit within 900x1200 pixels.
+ */
 export const putV1BodyMeasurementsDateImageBodySchemaPng = z
-  .instanceof(File)
+  .instanceof(Blob)
   .describe(
     "The image file as the raw request body, up to 10 MB and 50 megapixels. It is converted to JPEG and resized to fit within 900x1200 pixels.",
   );
 
+/**
+ * The image file as the raw request body, up to 10 MB and 50 megapixels. It is converted to JPEG and resized to fit within 900x1200 pixels.
+ */
 export const putV1BodyMeasurementsDateImageBodySchemaWebp = z
-  .instanceof(File)
+  .instanceof(Blob)
   .describe(
     "The image file as the raw request body, up to 10 MB and 50 megapixels. It is converted to JPEG and resized to fit within 900x1200 pixels.",
   );
@@ -59,8 +71,5 @@ export const putV1BodyMeasurementsDateImageBodySchema = z.union([
 ]);
 
 export const putV1BodyMeasurementsDateImagePathSchema = z.object({
-  date: z.iso
-    .date()
-    .describe("The date of the body measurement (YYYY-MM-DD)")
-    .meta({ examples: ["2024-01-15"] }),
+  date: putV1BodyMeasurementsDateImagePathDateSchema,
 });

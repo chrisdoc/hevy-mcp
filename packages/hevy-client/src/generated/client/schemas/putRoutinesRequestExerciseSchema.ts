@@ -17,7 +17,7 @@ export const putRoutinesRequestExerciseSchema = z.object({
     .int()
     .nullish()
     .describe("The ID of the superset.")
-    .meta({ examples: [] }),
+    .meta({ examples: [null] }),
   rest_seconds: z.coerce
     .number()
     .int()

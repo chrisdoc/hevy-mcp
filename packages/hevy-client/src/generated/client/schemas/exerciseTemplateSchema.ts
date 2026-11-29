@@ -43,5 +43,5 @@ export const exerciseTemplateSchema = z.object({
     .describe(
       "URL of the exercise's thumbnail image, or null if the exercise has none.",
     )
-    .meta({ examples: [] }),
+    .meta({ examples: [null] }),
 });

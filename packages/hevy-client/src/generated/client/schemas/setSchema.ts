@@ -32,12 +32,12 @@ export const setSchema = z.object({
     .number()
     .nullish()
     .describe("Number of meters logged for the set")
-    .meta({ examples: [] }),
+    .meta({ examples: [null] }),
   duration_seconds: z.coerce
     .number()
     .nullish()
     .describe("Number of seconds logged for the set")
-    .meta({ examples: [] }),
+    .meta({ examples: [null] }),
   rpe: z.coerce
     .number()
     .nullish()

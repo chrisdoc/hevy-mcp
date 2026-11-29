@@ -51,13 +51,13 @@ export const exerciseHistoryEntrySchema = z.object({
     .int()
     .nullish()
     .describe("The distance in meters")
-    .meta({ examples: [] }),
+    .meta({ examples: [null] }),
   duration_seconds: z.coerce
     .number()
     .int()
     .nullish()
     .describe("The duration in seconds")
-    .meta({ examples: [] }),
+    .meta({ examples: [null] }),
   rpe: z.coerce
     .number()
     .nullish()
@@ -67,7 +67,7 @@ export const exerciseHistoryEntrySchema = z.object({
     .number()
     .nullish()
     .describe("A custom metric for the set")
-    .meta({ examples: [] }),
+    .meta({ examples: [null] }),
   set_type: z
     .string()
     .optional()

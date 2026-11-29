@@ -6,6 +6,9 @@
 import * as z from "zod";
 import { paginatedWorkoutEventsSchema } from "./paginatedWorkoutEventsSchema";
 
+/**
+ * Page number (Must be 1 or greater)
+ */
 export const getV1WorkoutsEventsQueryPageSchema = z.coerce
   .number()
   .int()
@@ -13,6 +16,9 @@ export const getV1WorkoutsEventsQueryPageSchema = z.coerce
   .default(1)
   .describe("Page number (Must be 1 or greater)");
 
+/**
+ * Number of items on the requested page (Max 10)
+ */
 export const getV1WorkoutsEventsQueryPageSizeSchema = z.coerce
   .number()
   .int()
@@ -37,18 +43,7 @@ export const getV1WorkoutsEventsErrorSchema =
   getV1WorkoutsEventsStatus500Schema;
 
 export const getV1WorkoutsEventsQuerySchema = z.object({
-  page: z.coerce
-    .number()
-    .int()
-    .optional()
-    .default(1)
-    .describe("Page number (Must be 1 or greater)"),
-  pageSize: z.coerce
-    .number()
-    .int()
-    .max(10)
-    .optional()
-    .default(10)
-    .describe("Number of items on the requested page (Max 10)"),
-  since: z.string().optional().default("1970-01-01T00:00:00Z"),
+  page: getV1WorkoutsEventsQueryPageSchema,
+  pageSize: getV1WorkoutsEventsQueryPageSizeSchema,
+  since: getV1WorkoutsEventsQuerySinceSchema,
 });

@@ -27,20 +27,20 @@ export const postWorkoutsRequestSetSchema = z.object({
     .int()
     .nullish()
     .describe("The distance in meters.")
-    .meta({ examples: [] }),
+    .meta({ examples: [null] }),
   duration_seconds: z.coerce
     .number()
     .int()
     .nullish()
     .describe("The duration in seconds.")
-    .meta({ examples: [] }),
+    .meta({ examples: [null] }),
   custom_metric: z.coerce
     .number()
     .nullish()
     .describe(
       "A custom metric for the set. Currently used for steps and floors.",
     )
-    .meta({ examples: [] }),
+    .meta({ examples: [null] }),
   rpe: z
     .union([
       z.literal(6),

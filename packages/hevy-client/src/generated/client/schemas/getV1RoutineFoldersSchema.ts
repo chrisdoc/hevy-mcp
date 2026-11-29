@@ -6,6 +6,9 @@
 import * as z from "zod";
 import { routineFolderSchema } from "./routineFolderSchema";
 
+/**
+ * Page number (Must be 1 or greater)
+ */
 export const getV1RoutineFoldersQueryPageSchema = z.coerce
   .number()
   .int()
@@ -13,6 +16,9 @@ export const getV1RoutineFoldersQueryPageSchema = z.coerce
   .default(1)
   .describe("Page number (Must be 1 or greater)");
 
+/**
+ * Number of items on the requested page (Max 10)
+ */
 export const getV1RoutineFoldersQueryPageSizeSchema = z.coerce
   .number()
   .int()
@@ -46,17 +52,6 @@ export const getV1RoutineFoldersErrorSchema =
   getV1RoutineFoldersStatus400Schema;
 
 export const getV1RoutineFoldersQuerySchema = z.object({
-  page: z.coerce
-    .number()
-    .int()
-    .optional()
-    .default(1)
-    .describe("Page number (Must be 1 or greater)"),
-  pageSize: z.coerce
-    .number()
-    .int()
-    .max(10)
-    .optional()
-    .default(10)
-    .describe("Number of items on the requested page (Max 10)"),
+  page: getV1RoutineFoldersQueryPageSchema,
+  pageSize: getV1RoutineFoldersQueryPageSizeSchema,
 });

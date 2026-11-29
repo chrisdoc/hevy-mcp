@@ -20,7 +20,7 @@ export const putRoutinesRequestBodySchema = z.object({
         .describe(
           'The folder id the routine should be added to. Pass null to insert the routine into default "My Routines" folder',
         )
-        .meta({ examples: [] }),
+        .meta({ examples: [null] }),
       notes: z
         .string()
         .nullish()

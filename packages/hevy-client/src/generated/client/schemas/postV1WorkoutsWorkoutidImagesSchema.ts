@@ -6,6 +6,9 @@
 import * as z from "zod";
 import { workoutSchema } from "./workoutSchema";
 
+/**
+ * The id of the workout
+ */
 export const postV1WorkoutsWorkoutidImagesPathWorkoutIdSchema = z
   .string()
   .describe("The id of the workout");
@@ -32,20 +35,29 @@ export const postV1WorkoutsWorkoutidImagesErrorSchema = z.union([
   postV1WorkoutsWorkoutidImagesStatus415Schema,
 ]);
 
+/**
+ * The image file as the raw request body, up to 10 MB and 50 megapixels. It is converted to JPEG and resized to fit within 800x800 pixels.
+ */
 export const postV1WorkoutsWorkoutidImagesBodySchemaJpeg = z
-  .instanceof(File)
+  .instanceof(Blob)
   .describe(
     "The image file as the raw request body, up to 10 MB and 50 megapixels. It is converted to JPEG and resized to fit within 800x800 pixels.",
   );
 
+/**
+ * The image file as the raw request body, up to 10 MB and 50 megapixels. It is converted to JPEG and resized to fit within 800x800 pixels.
+ */
 export const postV1WorkoutsWorkoutidImagesBodySchemaPng = z
-  .instanceof(File)
+  .instanceof(Blob)
   .describe(
     "The image file as the raw request body, up to 10 MB and 50 megapixels. It is converted to JPEG and resized to fit within 800x800 pixels.",
   );
 
+/**
+ * The image file as the raw request body, up to 10 MB and 50 megapixels. It is converted to JPEG and resized to fit within 800x800 pixels.
+ */
 export const postV1WorkoutsWorkoutidImagesBodySchemaWebp = z
-  .instanceof(File)
+  .instanceof(Blob)
   .describe(
     "The image file as the raw request body, up to 10 MB and 50 megapixels. It is converted to JPEG and resized to fit within 800x800 pixels.",
   );
@@ -57,5 +69,5 @@ export const postV1WorkoutsWorkoutidImagesBodySchema = z.union([
 ]);
 
 export const postV1WorkoutsWorkoutidImagesPathSchema = z.object({
-  workoutId: z.string().describe("The id of the workout"),
+  workoutId: postV1WorkoutsWorkoutidImagesPathWorkoutIdSchema,
 });
