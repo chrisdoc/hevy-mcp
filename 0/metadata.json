@@ -3,7 +3,7 @@
   "checkpoint_id": "01M8MDBJDWVYN24E2CZEJVWB77",
   "session_id": "ac95f2b1-335e-40d9-bc8e-c0ab1b652129",
   "strategy": "manual-commit",
-  "created_at": "2026-11-29T19:43:50.3806Z",
+  "created_at": "2026-11-29T19:43:50.967877Z",
   "branch": "main",
   "checkpoints_count": 7,
   "files_touched": [
@@ -12,8 +12,8 @@
   "agent": "Antigravity",
   "model": "gemini-4-hydrogen-medium",
   "turn_id": "1d68f2a189c7",
-  "checkpoint_transcript_start": 135,
-  "transcript_lines_at_start": 135,
+  "checkpoint_transcript_start": 145,
+  "transcript_lines_at_start": 145,
   "redaction": {
     "replacements": 0,
     "layers": {
