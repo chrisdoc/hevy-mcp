@@ -1,5 +1,18 @@
 # @hevy-mcp/hevy-client
 
+## 0.2.20
+
+### Patch Changes
+
+- [`cb9bf1b`](https://github.com/chrisdoc/hevy-mcp/commit/cb9bf1b3425122bde258bc6e6110d8ffd7b46d88) Thanks [@chrisdoc](https://github.com/chrisdoc)! - chore: update dependencies
+
+- [#1298](https://github.com/chrisdoc/hevy-mcp/pull/1298) [`0f445fd`](https://github.com/chrisdoc/hevy-mcp/commit/0f445fd0d4fd3f170546d406e21381a3d7839fc8) Thanks [@chrisdoc](https://github.com/chrisdoc)! - Refresh the Hevy OpenAPI specification from the new developer portal
+  (developers.hevy.com). The generated client now uses the spec's global API-key
+  security scheme instead of a per-operation `api-key` header, and includes the
+  new workout media and body-measurement picture fields and image upload
+  endpoints. Workout tools now return `media` (images and videos) and
+  body-measurement tools return `picture_url`; MCP tool inputs are unchanged.
+
 ## 0.2.19
 
 ### Patch Changes
