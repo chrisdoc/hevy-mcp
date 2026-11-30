@@ -199,8 +199,8 @@ importers:
         specifier: ^18.9.0
         version: 18.9.0
       effect:
-        specifier: 4.1.2
-        version: 4.1.2
+        specifier: 4.1.5
+        version: 4.1.5
       fta-cli:
         specifier: 3.1.0
         version: 3.1.0
@@ -274,8 +274,8 @@ importers:
         specifier: ^26.6.11
         version: 26.6.11
       effect:
-        specifier: ^4.1.2
-        version: 4.1.2
+        specifier: ^4.1.5
+        version: 4.1.5
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -292,8 +292,8 @@ importers:
         specifier: 2.4.0
         version: 2.4.0
       effect:
-        specifier: ^4.1.2
-        version: 4.1.2
+        specifier: ^4.1.5
+        version: 4.1.5
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -305,8 +305,8 @@ importers:
   packages/hevy-client:
     dependencies:
       effect:
-        specifier: ^4.1.2
-        version: 4.1.2
+        specifier: ^4.1.5
+        version: 4.1.5
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -314,8 +314,8 @@ importers:
   packages/node:
     dependencies:
       '@effect/opentelemetry':
-        specifier: 4.1.2
-        version: 4.1.2(@opentelemetry/api@1.10.0)(@opentelemetry/resources@2.12.1(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-metrics@2.12.1(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-trace-base@2.12.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-trace-node@2.12.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)(effect@4.1.2)
+        specifier: 4.1.5
+        version: 4.1.5(@opentelemetry/api-logs@0.223.2)(@opentelemetry/api@1.10.0)(@opentelemetry/resources@2.12.1(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-logs@0.223.2(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-metrics@2.12.1(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-trace-base@2.12.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-trace-node@2.12.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)(effect@4.1.5)
       '@modelcontextprotocol/node':
         specifier: 2.1.2
         version: 2.1.2(@modelcontextprotocol/server@2.4.0)
@@ -347,8 +347,8 @@ importers:
         specifier: ^11.20.0
         version: 11.20.0(rollup@4.69.0)
       effect:
-        specifier: ^4.1.2
-        version: 4.1.2
+        specifier: ^4.1.5
+        version: 4.1.5
       semver:
         specifier: ^7.8.6
         version: 7.8.6
@@ -384,8 +384,8 @@ importers:
         specifier: workspace:*
         version: link:../hevy-client
       effect:
-        specifier: ^4.1.2
-        version: 4.1.2
+        specifier: ^4.1.5
+        version: 4.1.5
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -399,8 +399,8 @@ importers:
         specifier: 2.4.0
         version: 2.4.0
       effect:
-        specifier: ^4.1.2
-        version: 4.1.2
+        specifier: ^4.1.5
+        version: 4.1.5
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -779,8 +779,8 @@ packages:
       oxlint:
         optional: true
 
-  '@effect/opentelemetry@4.1.2':
-    resolution: {integrity: sha512-FhxQy4I0nKLX0Dh9l6rZ5S/fRAMt7dKdekHtoxgx7N/XBtPP/IFhcJnGPenceuuSeVbcLp1vpZa43wC05qdxng==}
+  '@effect/opentelemetry@4.1.5':
+    resolution: {integrity: sha512-npD5KIkqIh754Rofno3qdKvbAyaNVfl777fTZkdgtUlZE6VycwCng+49aWK+sGpo4B4wKDSQLsbjAoDf/13Wew==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
       '@opentelemetry/api': '>=1.9.0 <2.0.0'
@@ -792,7 +792,7 @@ packages:
       '@opentelemetry/sdk-trace-node': '>=2.0.0 <3.0.0'
       '@opentelemetry/sdk-trace-web': '>=2.0.0 <3.0.0'
       '@opentelemetry/semantic-conventions': '>=1.33.0 <2.0.0'
-      effect: ^4.1.2
+      effect: ^4.1.5
     peerDependenciesMeta:
       '@opentelemetry/api':
         optional: true
@@ -3380,8 +3380,8 @@ packages:
       oxc-resolver:
         optional: true
 
-  effect@4.1.2:
-    resolution: {integrity: sha512-d3Oah1WyKxFLFh19yWheS5IXIVaITzxZ71JkE1rkUozq/6EcJSU5nPk5bF2QrSygZ3SQoiNQB8TsxFriyMeMaQ==}
+  effect@4.1.5:
+    resolution: {integrity: sha512-xyR20KhQI0vg2gD8ILUSQRTTESEYJ0JKdP+QD8J37xbwPTqXRxFM/l0+vUVD9fuSvoYruoTqyt33C4FZv1s4TQ==}
 
   ejs@5.0.1:
     resolution: {integrity: sha512-COqBPFMxuPTPspXl2DkVYaDS3HtrD1GpzOGkNTJ1IYkifq/r9h8SVEFrjA3D9/VJGOEoMQcrlhpntcSUrM8k6A==}
@@ -5346,13 +5346,15 @@ snapshots:
     optionalDependencies:
       oxlint: 1.95.0(oxlint-tsgolint@7.0.2009)
 
-  '@effect/opentelemetry@4.1.2(@opentelemetry/api@1.10.0)(@opentelemetry/resources@2.12.1(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-metrics@2.12.1(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-trace-base@2.12.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-trace-node@2.12.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)(effect@4.1.2)':
+  '@effect/opentelemetry@4.1.5(@opentelemetry/api-logs@0.223.2)(@opentelemetry/api@1.10.0)(@opentelemetry/resources@2.12.1(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-logs@0.223.2(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-metrics@2.12.1(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-trace-base@2.12.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-trace-node@2.12.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)(effect@4.1.5)':
     dependencies:
       '@opentelemetry/semantic-conventions': 1.45.0
-      effect: 4.1.2
+      effect: 4.1.5
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
+      '@opentelemetry/api-logs': 0.223.2
       '@opentelemetry/resources': 2.12.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-logs': 0.223.2(@opentelemetry/api@1.10.0)
       '@opentelemetry/sdk-metrics': 2.12.1(@opentelemetry/api@1.10.0)
       '@opentelemetry/sdk-trace-base': 2.12.0(@opentelemetry/api@1.10.0)
       '@opentelemetry/sdk-trace-node': 2.12.0(@opentelemetry/api@1.10.0)
@@ -7206,7 +7208,7 @@ snapshots:
     optionalDependencies:
       oxc-resolver: 11.24.2
 
-  effect@4.1.2: {}
+  effect@4.1.5: {}
 
   ejs@5.0.1: {}
 
