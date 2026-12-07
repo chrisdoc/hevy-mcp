@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up jactionlint
-        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
           install_args: jactionlint
 
@@ -54,7 +54,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up zizmor
-        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
           install_args: zizmor
 
@@ -67,6 +67,6 @@ jobs:
 
       - name: Upload zizmor report
         if: ${{ !cancelled() }}
-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: zizmor.sarif
