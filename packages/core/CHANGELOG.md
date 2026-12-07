@@ -1,5 +1,14 @@
 # @hevy-mcp/core
 
+## 0.2.28
+
+### Patch Changes
+
+- [#1309](https://github.com/chrisdoc/hevy-mcp/pull/1309) [`bfb9375`](https://github.com/chrisdoc/hevy-mcp/commit/bfb937513200ef2bd517864ef92fd5d420c4f03d) Thanks [@chrisdoc](https://github.com/chrisdoc)! - Upgrade workspace dependencies, migrate Node telemetry to OpenTelemetry SDK 3.x (`@opentelemetry/sdk-trace` and `@opentelemetry/context-async-hooks`), and regenerate the Kubb API client.
+- Updated dependencies [[`bfb9375`](https://github.com/chrisdoc/hevy-mcp/commit/bfb937513200ef2bd517864ef92fd5d420c4f03d)]:
+  - @hevy-mcp/hevy-client@0.2.21
+  - @hevy-mcp/operations@0.1.22
+
 ## 0.2.27
 
 ### Patch Changes
