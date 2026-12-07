@@ -4,32 +4,49 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  PostV1WorkoutsOptions,
-  PostV1WorkoutsResponses,
-} from "../types/PostV1Workouts";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { PostWorkoutsRequestBody } from "../types/PostWorkoutsRequestBody";
+import type { Workout } from "../types/Workout";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type PostV1WorkoutsResponses = {
+  "201": {
+    workout?: Workout[];
+  };
+  "400": {
+    error?: string;
+  };
+};
 
 /**
+ * `POST /v1/workouts`
  * @summary Create a new workout
- * {@link /v1/workouts}
  */
 export function postV1Workouts<ThrowOnError extends boolean = true>(
-  options: Options<PostV1WorkoutsOptions, ThrowOnError>,
+  options: Options<
+    {
+      body: PostWorkoutsRequestBody;
+      path?: never;
+      query?: never;
+      headers?: never;
+    },
+    ThrowOnError
+  >,
 ): Unwrappable<RequestResult<PostV1WorkoutsResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<RequestResult<PostV1WorkoutsResponses, ThrowOnError>>(
+    apiClient<PostV1WorkoutsResponses, ThrowOnError>({
       method: "POST",
       url: "/v1/workouts",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<RequestResult<PostV1WorkoutsResponses, ThrowOnError>>,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

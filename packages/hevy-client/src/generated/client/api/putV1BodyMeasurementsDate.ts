@@ -4,36 +4,55 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  PutV1BodyMeasurementsDateOptions,
-  PutV1BodyMeasurementsDateResponses,
-} from "../types/PutV1BodyMeasurementsDate";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { PutBodyMeasurement } from "../types/PutBodyMeasurement";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type PutV1BodyMeasurementsDateResponses = {
+  "200": unknown;
+  "400": {
+    error?: string;
+  };
+  "404": {
+    error?: string;
+  };
+};
 
 /**
+ * `PUT /v1/body_measurements/{date}`
  * @summary Update an existing body measurement entry for a given date. All fields are overwritten; omitted fields are set to null.
- * {@link /v1/body_measurements/:date}
  */
 export function putV1BodyMeasurementsDate<ThrowOnError extends boolean = true>(
-  options: Options<PutV1BodyMeasurementsDateOptions, ThrowOnError>,
+  options: Options<
+    {
+      body: PutBodyMeasurement;
+      path: {
+        date: string;
+      };
+      query?: never;
+      headers?: never;
+    },
+    ThrowOnError
+  >,
 ): Unwrappable<
   RequestResult<PutV1BodyMeasurementsDateResponses, ThrowOnError>
 > {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<
+    RequestResult<PutV1BodyMeasurementsDateResponses, ThrowOnError>
+  >(
+    apiClient<PutV1BodyMeasurementsDateResponses, ThrowOnError>({
       method: "PUT",
       url: "/v1/body_measurements/{date}",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<
-      RequestResult<PutV1BodyMeasurementsDateResponses, ThrowOnError>
-    >,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

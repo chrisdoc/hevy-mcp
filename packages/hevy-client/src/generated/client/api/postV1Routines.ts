@@ -4,32 +4,55 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  PostV1RoutinesOptions,
-  PostV1RoutinesResponses,
-} from "../types/PostV1Routines";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { PostRoutinesRequestBody } from "../types/PostRoutinesRequestBody";
+import type { Routine } from "../types/Routine";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type PostV1RoutinesResponses = {
+  "201":
+    | {
+        routine?: Routine;
+      }
+    | object;
+  "400": {
+    error?: string;
+  };
+  "403": {
+    error?: string;
+    message?: string;
+  };
+};
 
 /**
+ * `POST /v1/routines`
  * @summary Create a new routine
- * {@link /v1/routines}
  */
 export function postV1Routines<ThrowOnError extends boolean = true>(
-  options: Options<PostV1RoutinesOptions, ThrowOnError>,
+  options: Options<
+    {
+      body: PostRoutinesRequestBody;
+      path?: never;
+      query?: never;
+      headers?: never;
+    },
+    ThrowOnError
+  >,
 ): Unwrappable<RequestResult<PostV1RoutinesResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<RequestResult<PostV1RoutinesResponses, ThrowOnError>>(
+    apiClient<PostV1RoutinesResponses, ThrowOnError>({
       method: "POST",
       url: "/v1/routines",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<RequestResult<PostV1RoutinesResponses, ThrowOnError>>,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

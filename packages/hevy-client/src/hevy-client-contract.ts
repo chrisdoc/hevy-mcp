@@ -1,5 +1,13 @@
 import type {
 	CreateCustomExerciseRequestBody,
+	PostRoutineFolderRequestBody,
+	PostRoutinesRequestBody,
+	PostWorkoutsRequestBody,
+	PutBodyMeasurement,
+	PutRoutinesRequestBody,
+	Routine,
+} from "./generated/client/types/index.js";
+import type {
 	GetV1BodyMeasurementsQuery,
 	GetV1BodyMeasurementsStatus200,
 	GetV1BodyMeasurementsDateStatus200,
@@ -21,21 +29,15 @@ import type {
 	GetV1WorkoutsStatus200,
 	GetV1WorkoutsCountStatus200,
 	GetV1WorkoutsWorkoutidStatus200,
-	PostRoutineFolderRequestBody,
-	PostRoutinesRequestBody,
-	PostWorkoutsRequestBody,
 	PostV1BodyMeasurementsBody,
 	PostV1BodyMeasurementsStatus201,
 	PostV1ExerciseTemplatesStatus200,
 	PostV1RoutineFoldersStatus201,
 	PostV1WorkoutsStatus201,
-	PutBodyMeasurement,
-	PutRoutinesRequestBody,
 	PutV1BodyMeasurementsDateStatus200,
 	PutV1RoutinesRoutineidStatus200,
 	PutV1WorkoutsWorkoutidStatus200,
-	Routine,
-} from "./generated/client/types/index.js";
+} from "./operation-types.js";
 import type { HevyRequestOptions } from "./execution.js";
 
 export interface HevyClient {

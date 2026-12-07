@@ -4,31 +4,51 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  GetV1RoutinesRoutineidOptions,
-  GetV1RoutinesRoutineidResponses,
-} from "../types/GetV1RoutinesRoutineid";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { Routine } from "../types/Routine";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type GetV1RoutinesRoutineidResponses = {
+  "200": {
+    routine?: Routine;
+  };
+  "400": {
+    error?: string;
+  };
+};
 
 /**
+ * `GET /v1/routines/{routineId}`
  * @summary Get a routine by its Id
- * {@link /v1/routines/:routineId}
  */
 export function getV1RoutinesRoutineid<ThrowOnError extends boolean = true>(
-  options: Options<GetV1RoutinesRoutineidOptions, ThrowOnError>,
+  options: Options<
+    {
+      body?: never;
+      path: {
+        routineId: string;
+      };
+      query?: never;
+      headers?: never;
+    },
+    ThrowOnError
+  >,
 ): Unwrappable<RequestResult<GetV1RoutinesRoutineidResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<
+    RequestResult<GetV1RoutinesRoutineidResponses, ThrowOnError>
+  >(
+    apiClient<GetV1RoutinesRoutineidResponses, ThrowOnError>({
       method: "GET",
       url: "/v1/routines/{routineId}",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<RequestResult<GetV1RoutinesRoutineidResponses, ThrowOnError>>,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

@@ -4,32 +4,48 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  GetV1WorkoutsEventsOptions,
-  GetV1WorkoutsEventsResponses,
-} from "../types/GetV1WorkoutsEvents";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { PaginatedWorkoutEvents } from "../types/PaginatedWorkoutEvents";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type GetV1WorkoutsEventsResponses = {
+  "200": PaginatedWorkoutEvents;
+  "500": unknown;
+};
 
 /**
+ * `GET /v1/workouts/events`
  * @description Returns a paginated array of workout events, indicating updates or deletions.
  * @summary Retrieve a paged list of workout events (updates or deletes) since a given date. Events are ordered from newest to oldest. The intention is to allow clients to keep their local cache of workouts up to date without having to fetch the entire list of workouts.
- * {@link /v1/workouts/events}
  */
 export function getV1WorkoutsEvents<ThrowOnError extends boolean = true>(
-  options: Options<GetV1WorkoutsEventsOptions, ThrowOnError> = {},
+  options: Options<
+    {
+      body?: never;
+      path?: never;
+      query?: {
+        page?: number;
+        pageSize?: number;
+        since?: string;
+      };
+      headers?: never;
+    },
+    ThrowOnError
+  > = {},
 ): Unwrappable<RequestResult<GetV1WorkoutsEventsResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<RequestResult<GetV1WorkoutsEventsResponses, ThrowOnError>>(
+    apiClient<GetV1WorkoutsEventsResponses, ThrowOnError>({
       method: "GET",
       url: "/v1/workouts/events",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<RequestResult<GetV1WorkoutsEventsResponses, ThrowOnError>>,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

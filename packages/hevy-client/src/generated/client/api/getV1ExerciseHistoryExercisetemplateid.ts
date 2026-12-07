@@ -4,40 +4,56 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  GetV1ExerciseHistoryExercisetemplateidOptions,
-  GetV1ExerciseHistoryExercisetemplateidResponses,
-} from "../types/GetV1ExerciseHistoryExercisetemplateid";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { ExerciseHistoryEntry } from "../types/ExerciseHistoryEntry";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type GetV1ExerciseHistoryExercisetemplateidResponses = {
+  "200": {
+    exercise_history?: ExerciseHistoryEntry[];
+  };
+  "400": unknown;
+};
 
 /**
+ * `GET /v1/exercise_history/{exerciseTemplateId}`
  * @summary Get exercise history for a specific exercise template
- * {@link /v1/exercise_history/:exerciseTemplateId}
  */
 export function getV1ExerciseHistoryExercisetemplateid<
   ThrowOnError extends boolean = true,
 >(
-  options: Options<GetV1ExerciseHistoryExercisetemplateidOptions, ThrowOnError>,
+  options: Options<
+    {
+      body?: never;
+      path: {
+        exerciseTemplateId: string;
+      };
+      query?: {
+        start_date?: string;
+        end_date?: string;
+      };
+      headers?: never;
+    },
+    ThrowOnError
+  >,
 ): Unwrappable<
   RequestResult<GetV1ExerciseHistoryExercisetemplateidResponses, ThrowOnError>
 > {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<
+    RequestResult<GetV1ExerciseHistoryExercisetemplateidResponses, ThrowOnError>
+  >(
+    apiClient<GetV1ExerciseHistoryExercisetemplateidResponses, ThrowOnError>({
       method: "GET",
       url: "/v1/exercise_history/{exerciseTemplateId}",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<
-      RequestResult<
-        GetV1ExerciseHistoryExercisetemplateidResponses,
-        ThrowOnError
-      >
-    >,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

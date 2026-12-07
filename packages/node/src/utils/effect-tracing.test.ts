@@ -1,20 +1,23 @@
 import { Effect } from "effect";
-import { trace } from "@opentelemetry/api";
+import { context, trace } from "@opentelemetry/api";
+import { AsyncLocalStorageContextManager } from "@opentelemetry/context-async-hooks";
 import {
 	InMemorySpanExporter,
 	SimpleSpanProcessor,
-} from "@opentelemetry/sdk-trace-base";
-import { NodeTracerProvider } from "@opentelemetry/sdk-trace-node";
+	TracerProvider,
+} from "@opentelemetry/sdk-trace";
 import { describe, expect, it } from "vitest";
 import { createEffectTracer, getActiveEffectParentSpan } from "./telemetry.js";
 
 describe("Effect tracing bridge", () => {
 	it("keeps Effect.fn spans under the active OpenTelemetry span", async () => {
 		const exporter = new InMemorySpanExporter();
-		const provider = new NodeTracerProvider({
-			spanProcessors: [new SimpleSpanProcessor(exporter)],
+		const contextManager = new AsyncLocalStorageContextManager().enable();
+		context.setGlobalContextManager(contextManager);
+		const provider = new TracerProvider({
+			spanProcessors: [new SimpleSpanProcessor({ exporter })],
 		});
-		provider.register();
+		trace.setGlobalTracerProvider(provider);
 
 		try {
 			const effectTracer = await createEffectTracer();
@@ -51,6 +54,9 @@ describe("Effect tracing bridge", () => {
 			expect(effectSpan).toBeDefined();
 			expect(effectSpan?.parentSpanContext?.spanId).toBe(parentSpanId);
 		} finally {
+			contextManager.disable();
+			context.disable();
+			trace.disable();
 			await provider.shutdown();
 		}
 	});

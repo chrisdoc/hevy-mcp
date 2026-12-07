@@ -9,7 +9,6 @@ export type UpdatedWorkout = {
   /**
    * @description Indicates the type of the event (updated)
    * @example updated
-   * @type string
    */
   type: string;
   workout: Workout;

@@ -14,6 +14,7 @@ export default defineConfig({
 		),
 		"**/CHANGELOG.md",
 		"**/issue-artifacts/**",
+		"**/src/generated/.kubb/**",
 		"**/.agents",
 		"**/.entire",
 		"**/.factory",

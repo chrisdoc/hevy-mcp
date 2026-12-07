@@ -1,15 +1,15 @@
 import {
 	InMemorySpanExporter,
 	SimpleSpanProcessor,
-} from "@opentelemetry/sdk-trace-base";
-import { NodeTracerProvider } from "@opentelemetry/sdk-trace-node";
+	TracerProvider,
+} from "@opentelemetry/sdk-trace";
 import { describe, expect, it, vi } from "vitest";
 
 describe("Node feedback recorder telemetry integration", () => {
 	it("exports a privacy-safe detached feedback span", async () => {
 		const exporter = new InMemorySpanExporter();
-		const provider = new NodeTracerProvider({
-			spanProcessors: [new SimpleSpanProcessor(exporter)],
+		const provider = new TracerProvider({
+			spanProcessors: [new SimpleSpanProcessor({ exporter })],
 		});
 		const tracer = provider.getTracer("feedback-integration-test");
 

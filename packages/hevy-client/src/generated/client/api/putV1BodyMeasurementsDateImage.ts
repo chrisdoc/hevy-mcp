@@ -4,38 +4,86 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  PutV1BodyMeasurementsDateImageOptions,
-  PutV1BodyMeasurementsDateImageResponses,
-} from "../types/PutV1BodyMeasurementsDateImage";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { BodyMeasurement } from "../types/BodyMeasurement";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type PutV1BodyMeasurementsDateImagePath = {
+  date: string;
+};
+
+type PutV1BodyMeasurementsDateImageResponses = {
+  "200": BodyMeasurement;
+  "400": {
+    error?: string;
+  };
+  "404": unknown;
+  "413": unknown;
+  "415": unknown;
+};
 
 /**
+ * `PUT /v1/body_measurements/{date}/image`
  * @summary Upload the progress picture for an existing body measurement entry. Replaces the entry's current picture, if any.
- * {@link /v1/body_measurements/:date/image}
  */
 export function putV1BodyMeasurementsDateImage<
   ThrowOnError extends boolean = true,
 >(
-  options: Options<PutV1BodyMeasurementsDateImageOptions, ThrowOnError>,
+  options: Options<
+    | {
+        body: Blob;
+        path: PutV1BodyMeasurementsDateImagePath;
+        query?: never;
+        headers?: never;
+        contentType?:
+          | "image/jpeg"
+          | {
+              request: "image/jpeg";
+            };
+      }
+    | {
+        body: Blob;
+        path: PutV1BodyMeasurementsDateImagePath;
+        query?: never;
+        headers?: never;
+        contentType:
+          | "image/png"
+          | {
+              request: "image/png";
+            };
+      }
+    | {
+        body: Blob;
+        path: PutV1BodyMeasurementsDateImagePath;
+        query?: never;
+        headers?: never;
+        contentType:
+          | "image/webp"
+          | {
+              request: "image/webp";
+            };
+      },
+    ThrowOnError
+  >,
 ): Unwrappable<
   RequestResult<PutV1BodyMeasurementsDateImageResponses, ThrowOnError>
 > {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request<PutV1BodyMeasurementsDateImageOptions["body"]>({
+  return withUnwrap<
+    RequestResult<PutV1BodyMeasurementsDateImageResponses, ThrowOnError>
+  >(
+    apiClient<PutV1BodyMeasurementsDateImageResponses, ThrowOnError>({
       method: "PUT",
       url: "/v1/body_measurements/{date}/image",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       contentType: { request: "image/jpeg" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<
-      RequestResult<PutV1BodyMeasurementsDateImageResponses, ThrowOnError>
-    >,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

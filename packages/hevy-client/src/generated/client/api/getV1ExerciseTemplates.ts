@@ -4,31 +4,52 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  GetV1ExerciseTemplatesOptions,
-  GetV1ExerciseTemplatesResponses,
-} from "../types/GetV1ExerciseTemplates";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { ExerciseTemplate } from "../types/ExerciseTemplate";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type GetV1ExerciseTemplatesResponses = {
+  "200": {
+    page?: number;
+    page_count?: number;
+    exercise_templates?: ExerciseTemplate[];
+  };
+  "400": unknown;
+};
 
 /**
+ * `GET /v1/exercise_templates`
  * @summary Get a paginated list of exercise templates available on the account.
- * {@link /v1/exercise_templates}
  */
 export function getV1ExerciseTemplates<ThrowOnError extends boolean = true>(
-  options: Options<GetV1ExerciseTemplatesOptions, ThrowOnError> = {},
+  options: Options<
+    {
+      body?: never;
+      path?: never;
+      query?: {
+        page?: number;
+        pageSize?: number;
+      };
+      headers?: never;
+    },
+    ThrowOnError
+  > = {},
 ): Unwrappable<RequestResult<GetV1ExerciseTemplatesResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<
+    RequestResult<GetV1ExerciseTemplatesResponses, ThrowOnError>
+  >(
+    apiClient<GetV1ExerciseTemplatesResponses, ThrowOnError>({
       method: "GET",
       url: "/v1/exercise_templates",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<RequestResult<GetV1ExerciseTemplatesResponses, ThrowOnError>>,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

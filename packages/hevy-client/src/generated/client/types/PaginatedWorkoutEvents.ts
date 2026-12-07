@@ -10,18 +10,15 @@ export type PaginatedWorkoutEvents = {
   /**
    * @description The current page number
    * @example 1
-   * @type integer
    */
   page: number;
   /**
    * @description The total number of pages available
    * @example 5
-   * @type integer
    */
   page_count: number;
   /**
    * @description An array of workout events (either updated or deleted)
-   * @type array
    */
   events: (UpdatedWorkout | DeletedWorkout)[];
 };

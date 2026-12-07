@@ -4,35 +4,51 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  GetV1BodyMeasurementsDateOptions,
-  GetV1BodyMeasurementsDateResponses,
-} from "../types/GetV1BodyMeasurementsDate";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { BodyMeasurement } from "../types/BodyMeasurement";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type GetV1BodyMeasurementsDateResponses = {
+  "200": BodyMeasurement;
+  "404": {
+    error?: string;
+  };
+};
 
 /**
+ * `GET /v1/body_measurements/{date}`
  * @summary Get a single body measurement by date
- * {@link /v1/body_measurements/:date}
  */
 export function getV1BodyMeasurementsDate<ThrowOnError extends boolean = true>(
-  options: Options<GetV1BodyMeasurementsDateOptions, ThrowOnError>,
+  options: Options<
+    {
+      body?: never;
+      path: {
+        date: string;
+      };
+      query?: never;
+      headers?: never;
+    },
+    ThrowOnError
+  >,
 ): Unwrappable<
   RequestResult<GetV1BodyMeasurementsDateResponses, ThrowOnError>
 > {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<
+    RequestResult<GetV1BodyMeasurementsDateResponses, ThrowOnError>
+  >(
+    apiClient<GetV1BodyMeasurementsDateResponses, ThrowOnError>({
       method: "GET",
       url: "/v1/body_measurements/{date}",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<
-      RequestResult<GetV1BodyMeasurementsDateResponses, ThrowOnError>
-    >,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

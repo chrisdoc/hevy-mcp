@@ -4,31 +4,52 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  GetV1BodyMeasurementsOptions,
-  GetV1BodyMeasurementsResponses,
-} from "../types/GetV1BodyMeasurements";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { BodyMeasurement } from "../types/BodyMeasurement";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type GetV1BodyMeasurementsResponses = {
+  "200": {
+    page?: number;
+    page_count?: number;
+    body_measurements?: BodyMeasurement[];
+  };
+  "400": unknown;
+};
 
 /**
+ * `GET /v1/body_measurements`
  * @summary Get a paginated list of body measurements for the authenticated user
- * {@link /v1/body_measurements}
  */
 export function getV1BodyMeasurements<ThrowOnError extends boolean = true>(
-  options: Options<GetV1BodyMeasurementsOptions, ThrowOnError> = {},
+  options: Options<
+    {
+      body?: never;
+      path?: never;
+      query?: {
+        page?: number;
+        pageSize?: number;
+      };
+      headers?: never;
+    },
+    ThrowOnError
+  > = {},
 ): Unwrappable<RequestResult<GetV1BodyMeasurementsResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<
+    RequestResult<GetV1BodyMeasurementsResponses, ThrowOnError>
+  >(
+    apiClient<GetV1BodyMeasurementsResponses, ThrowOnError>({
       method: "GET",
       url: "/v1/body_measurements",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<RequestResult<GetV1BodyMeasurementsResponses, ThrowOnError>>,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

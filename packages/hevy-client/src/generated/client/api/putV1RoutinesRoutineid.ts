@@ -4,32 +4,56 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  PutV1RoutinesRoutineidOptions,
-  PutV1RoutinesRoutineidResponses,
-} from "../types/PutV1RoutinesRoutineid";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { PutRoutinesRequestBody } from "../types/PutRoutinesRequestBody";
+import type { Routine } from "../types/Routine";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type PutV1RoutinesRoutineidResponses = {
+  "200": {
+    routine?: Routine;
+  };
+  "400": {
+    error?: string;
+  };
+  "404": {
+    error?: string;
+  };
+};
 
 /**
+ * `PUT /v1/routines/{routineId}`
  * @summary Update an existing routine
- * {@link /v1/routines/:routineId}
  */
 export function putV1RoutinesRoutineid<ThrowOnError extends boolean = true>(
-  options: Options<PutV1RoutinesRoutineidOptions, ThrowOnError>,
+  options: Options<
+    {
+      body: PutRoutinesRequestBody;
+      path: {
+        routineId: string;
+      };
+      query?: never;
+      headers?: never;
+    },
+    ThrowOnError
+  >,
 ): Unwrappable<RequestResult<PutV1RoutinesRoutineidResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<
+    RequestResult<PutV1RoutinesRoutineidResponses, ThrowOnError>
+  >(
+    apiClient<PutV1RoutinesRoutineidResponses, ThrowOnError>({
       method: "PUT",
       url: "/v1/routines/{routineId}",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<RequestResult<PutV1RoutinesRoutineidResponses, ThrowOnError>>,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

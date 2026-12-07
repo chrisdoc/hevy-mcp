@@ -4,37 +4,51 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  GetV1RoutineFoldersFolderidOptions,
-  GetV1RoutineFoldersFolderidResponses,
-} from "../types/GetV1RoutineFoldersFolderid";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { RoutineFolder } from "../types/RoutineFolder";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type GetV1RoutineFoldersFolderidResponses = {
+  "200": RoutineFolder;
+  "404": unknown;
+};
 
 /**
+ * `GET /v1/routine_folders/{folderId}`
  * @summary Get a single routine folder by id.
- * {@link /v1/routine_folders/:folderId}
  */
 export function getV1RoutineFoldersFolderid<
   ThrowOnError extends boolean = true,
 >(
-  options: Options<GetV1RoutineFoldersFolderidOptions, ThrowOnError>,
+  options: Options<
+    {
+      body?: never;
+      path: {
+        folderId: string;
+      };
+      query?: never;
+      headers?: never;
+    },
+    ThrowOnError
+  >,
 ): Unwrappable<
   RequestResult<GetV1RoutineFoldersFolderidResponses, ThrowOnError>
 > {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<
+    RequestResult<GetV1RoutineFoldersFolderidResponses, ThrowOnError>
+  >(
+    apiClient<GetV1RoutineFoldersFolderidResponses, ThrowOnError>({
       method: "GET",
       url: "/v1/routine_folders/{folderId}",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<
-      RequestResult<GetV1RoutineFoldersFolderidResponses, ThrowOnError>
-    >,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

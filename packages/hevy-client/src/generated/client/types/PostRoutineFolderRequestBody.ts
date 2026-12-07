@@ -8,7 +8,6 @@ export type PostRoutineFolderRequestBody = {
     /**
      * @description The title of the routine folder.
      * @example Push Pull 🏋️‍♂️
-     * @type string | undefined
      */
     title?: string;
   };

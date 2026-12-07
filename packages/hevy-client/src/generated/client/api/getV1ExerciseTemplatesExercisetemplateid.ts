@@ -4,43 +4,54 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  GetV1ExerciseTemplatesExercisetemplateidOptions,
-  GetV1ExerciseTemplatesExercisetemplateidResponses,
-} from "../types/GetV1ExerciseTemplatesExercisetemplateid";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { ExerciseTemplate } from "../types/ExerciseTemplate";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type GetV1ExerciseTemplatesExercisetemplateidResponses = {
+  "200": ExerciseTemplate;
+  "404": unknown;
+};
 
 /**
+ * `GET /v1/exercise_templates/{exerciseTemplateId}`
  * @summary Get a single exercise template by id.
- * {@link /v1/exercise_templates/:exerciseTemplateId}
  */
 export function getV1ExerciseTemplatesExercisetemplateid<
   ThrowOnError extends boolean = true,
 >(
   options: Options<
-    GetV1ExerciseTemplatesExercisetemplateidOptions,
+    {
+      body?: never;
+      path: {
+        exerciseTemplateId: string;
+      };
+      query?: never;
+      headers?: never;
+    },
     ThrowOnError
   >,
 ): Unwrappable<
   RequestResult<GetV1ExerciseTemplatesExercisetemplateidResponses, ThrowOnError>
 > {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<
+    RequestResult<
+      GetV1ExerciseTemplatesExercisetemplateidResponses,
+      ThrowOnError
+    >
+  >(
+    apiClient<GetV1ExerciseTemplatesExercisetemplateidResponses, ThrowOnError>({
       method: "GET",
       url: "/v1/exercise_templates/{exerciseTemplateId}",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<
-      RequestResult<
-        GetV1ExerciseTemplatesExercisetemplateidResponses,
-        ThrowOnError
-      >
-    >,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

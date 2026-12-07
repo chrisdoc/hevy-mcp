@@ -4,31 +4,50 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  GetV1RoutinesOptions,
-  GetV1RoutinesResponses,
-} from "../types/GetV1Routines";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { Routine } from "../types/Routine";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type GetV1RoutinesResponses = {
+  "200": {
+    page?: number;
+    page_count?: number;
+    routines?: Routine[];
+  };
+  "400": unknown;
+};
 
 /**
+ * `GET /v1/routines`
  * @summary Get a paginated list of routines
- * {@link /v1/routines}
  */
 export function getV1Routines<ThrowOnError extends boolean = true>(
-  options: Options<GetV1RoutinesOptions, ThrowOnError> = {},
+  options: Options<
+    {
+      body?: never;
+      path?: never;
+      query?: {
+        page?: number;
+        pageSize?: number;
+      };
+      headers?: never;
+    },
+    ThrowOnError
+  > = {},
 ): Unwrappable<RequestResult<GetV1RoutinesResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<RequestResult<GetV1RoutinesResponses, ThrowOnError>>(
+    apiClient<GetV1RoutinesResponses, ThrowOnError>({
       method: "GET",
       url: "/v1/routines",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<RequestResult<GetV1RoutinesResponses, ThrowOnError>>,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

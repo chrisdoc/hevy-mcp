@@ -23,43 +23,36 @@ export type UserInfo = {
   /**
    * @description The user ID.
    * @example 9c465af3-de7d-42bc-9c7c-f0170396358b
-   * @type string | undefined
    */
   id?: string;
   /**
    * @description The user's username.
    * @example jhon
-   * @type string | undefined
    */
   username?: string;
   /**
    * @description The user's display name.
    * @example John doe
-   * @type string | undefined
    */
   name?: string;
   /**
    * @description The user's public profile URL.
    * @example https://hevy.com/user/jhon
-   * @type string | undefined
    */
   url?: string;
   /**
    * @description The user's preferred weight unit. Defaults to kg if unset.
    * @example kg
-   * @type string | undefined
    */
   weight_unit?: UserInfoWeightUnitEnumKey;
   /**
    * @description The user's preferred distance unit. Defaults to kilometers if unset.
    * @example kilometers
-   * @type string | undefined
    */
   distance_unit?: UserInfoDistanceUnitEnumKey;
   /**
    * @description Whether the user has an active Hevy Pro subscription.
    * @example true
-   * @type boolean | undefined
    */
   is_pro?: boolean;
 };

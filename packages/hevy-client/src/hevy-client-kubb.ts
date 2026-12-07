@@ -11,10 +11,8 @@ const isString = <T>(value: T): value is T & string =>
 import type { RequestConfig, ResponseConfig } from "./fetch.ts";
 import * as api from "./generated/client/api/index.js";
 import type { HevyClient } from "./hevy-client-contract.js";
-import type {
-	PostV1BodyMeasurementsBody,
-	Routine,
-} from "./generated/client/types/index.js";
+import type { Routine } from "./generated/client/types/index.js";
+import type { PostV1BodyMeasurementsBody } from "./operation-types.js";
 import {
 	HEVY_REQUEST_ABORTED_ERROR_CODE,
 	HEVY_DEADLINE_EXCEEDED_ERROR_CODE,

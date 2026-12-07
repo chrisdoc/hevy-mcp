@@ -23,12 +23,13 @@ import {
 	OTLPMetricExporter,
 } from "@opentelemetry/exporter-metrics-otlp-http";
 import { resourceFromAttributes } from "@opentelemetry/resources";
+import { AsyncLocalStorageContextManager } from "@opentelemetry/context-async-hooks";
 import {
 	AlwaysOnSampler,
 	BatchSpanProcessor,
 	type SpanProcessor,
-} from "@opentelemetry/sdk-trace-base";
-import { NodeTracerProvider } from "@opentelemetry/sdk-trace-node";
+	TracerProvider,
+} from "@opentelemetry/sdk-trace";
 import {
 	MeterProvider,
 	PeriodicExportingMetricReader,
@@ -191,7 +192,7 @@ const resource = resourceFromAttributes({
 	"process.runtime.version": process.version,
 });
 
-let tracerProvider: NodeTracerProvider | undefined;
+let tracerProvider: TracerProvider | undefined;
 let meterProvider: MeterProvider | undefined;
 let telemetryInitialized = false;
 
@@ -233,24 +234,26 @@ function initializeTelemetry(): void {
 		// OTel Collector → Honeycomb traces — only if token is available
 		if (collectorToken) {
 			spanProcessors.push(
-				new BatchSpanProcessor(
-					new OTLPTraceExporter({
+				new BatchSpanProcessor({
+					exporter: new OTLPTraceExporter({
 						url: `${COLLECTOR_ENDPOINT}/traces`,
 						headers: {
 							Authorization: `Bearer ${collectorToken}`,
 						},
 					}),
-				),
+				}),
 			);
 		}
 
-		tracerProvider = new NodeTracerProvider({
+		tracerProvider = new TracerProvider({
 			resource,
 			sampler: new AlwaysOnSampler(),
 			spanProcessors,
 		});
 
-		tracerProvider.register();
+		context.setGlobalContextManager(
+			new AsyncLocalStorageContextManager().enable(),
+		);
 
 		// --- OpenTelemetry meter provider (→ Collector → Honeycomb metrics) ---
 		if (collectorToken) {
