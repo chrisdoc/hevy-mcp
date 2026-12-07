@@ -1,1 +1,0 @@
-upgrade all dependencies and get the dependabot PRs closed https://github.com/chrisdoc/hevy-mcp/pulls

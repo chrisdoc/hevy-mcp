@@ -3,7 +3,7 @@
   "checkpoint_id": "01M98W4NKK7A8T0HJME9DJAK8Z",
   "session_id": "9b912062-3f07-4342-bc09-89408dc40c57",
   "strategy": "manual-commit",
-  "created_at": "2026-12-07T18:27:01.887324Z",
+  "created_at": "2026-12-07T18:27:02.530843Z",
   "branch": "chore/upgrade-all-dependencies",
   "checkpoints_count": 1,
   "files_touched": [
@@ -135,6 +135,8 @@
   "agent": "Antigravity",
   "model": "gemini-4-hydrogen-medium",
   "turn_id": "16344253148d",
+  "checkpoint_transcript_start": 265,
+  "transcript_lines_at_start": 265,
   "redaction": {
     "replacements": 7,
     "layers": {
