@@ -2,7 +2,7 @@ import type { Scope } from "@sentry/core";
 import type { SpanOptions } from "@opentelemetry/api";
 import { Effect, Exit, Layer, Scope as EffectScope } from "effect";
 import type { MeterProviderOptions } from "@opentelemetry/sdk-metrics";
-import type { TracerConfig } from "@opentelemetry/sdk-trace-base";
+import type { TracerProviderOptions } from "@opentelemetry/sdk-trace";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 
@@ -27,7 +27,7 @@ const testDoubles = vi.hoisted(() => ({
 	sentrySetContext: vi.fn(),
 	sentrySetFingerprint: vi.fn(),
 	sentryCaptureException: vi.fn(() => "event-id"),
-	register: vi.fn(),
+	setGlobalContextManager: vi.fn(),
 	setGlobalTracerProvider: vi.fn(),
 	setGlobalMeterProvider: vi.fn(),
 	otlpTraceExporter: vi.fn(),
@@ -40,7 +40,7 @@ const testDoubles = vi.hoisted(() => ({
 	periodicExportingMetricReader: vi.fn(),
 	nodeTracerProvider: vi.fn(),
 	tracerProviderForceFlush: vi.fn(() => Promise.resolve()),
-	nodeTracerProviderOptions: undefined as TracerConfig | undefined,
+	nodeTracerProviderOptions: undefined as TracerProviderOptions | undefined,
 }));
 
 vi.mock("@effect/opentelemetry/OtelTracer", () => ({
@@ -69,6 +69,10 @@ vi.mock("node:crypto", () => ({
 
 vi.mock("@opentelemetry/api", () => ({
 	SpanStatusCode: { ERROR: 2 },
+	context: {
+		active: vi.fn(),
+		setGlobalContextManager: testDoubles.setGlobalContextManager,
+	},
 	trace: {
 		getActiveSpan: vi.fn(() => testDoubles.activeSpan),
 		getTracer: vi.fn(() => ({
@@ -104,23 +108,32 @@ vi.mock("@opentelemetry/resources", () => ({
 	resourceFromAttributes: vi.fn((attributes) => ({ attributes })),
 }));
 
-vi.mock("@opentelemetry/sdk-trace-base", () => ({
-	BatchSpanProcessor: testDoubles.batchSpanProcessor,
-	AlwaysOnSampler: testDoubles.alwaysOnSampler,
-}));
+vi.mock("@opentelemetry/context-async-hooks", () => {
+	class MockAsyncLocalStorageContextManager {
+		enable() {
+			return this;
+		}
+	}
+	return {
+		AsyncLocalStorageContextManager: MockAsyncLocalStorageContextManager,
+	};
+});
 
-vi.mock("@opentelemetry/sdk-trace-node", () => {
-	class MockNodeTracerProvider {
-		constructor(options: TracerConfig) {
+vi.mock("@opentelemetry/sdk-trace", () => {
+	class MockTracerProvider {
+		constructor(options: TracerProviderOptions) {
 			testDoubles.nodeTracerProvider(options);
 			testDoubles.nodeTracerProviderOptions = options;
 		}
-		register = testDoubles.register;
 		forceFlush() {
 			return testDoubles.tracerProviderForceFlush();
 		}
 	}
-	return { NodeTracerProvider: MockNodeTracerProvider };
+	return {
+		BatchSpanProcessor: testDoubles.batchSpanProcessor,
+		AlwaysOnSampler: testDoubles.alwaysOnSampler,
+		TracerProvider: MockTracerProvider,
+	};
 });
 
 vi.mock("@opentelemetry/sdk-metrics", () => {
@@ -367,7 +380,7 @@ describe("telemetry initialization", () => {
 		await loadTelemetry();
 
 		expect(testDoubles.alwaysOnSampler).toHaveBeenCalledOnce();
-		expect(testDoubles.register).toHaveBeenCalledWith();
+		expect(testDoubles.setGlobalContextManager).toHaveBeenCalledOnce();
 
 		const tracerOptions = testDoubles.nodeTracerProviderOptions as {
 			sampler: unknown;

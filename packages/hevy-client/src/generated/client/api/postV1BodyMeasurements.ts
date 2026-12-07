@@ -4,32 +4,51 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  PostV1BodyMeasurementsOptions,
-  PostV1BodyMeasurementsResponses,
-} from "../types/PostV1BodyMeasurements";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { BodyMeasurement } from "../types/BodyMeasurement";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type PostV1BodyMeasurementsResponses = {
+  "201": unknown;
+  "400": {
+    error?: string;
+  };
+  "409": {
+    error?: string;
+  };
+};
 
 /**
+ * `POST /v1/body_measurements`
  * @summary Create a body measurement entry for a given date. Returns 409 if an entry already exists for that date.
- * {@link /v1/body_measurements}
  */
 export function postV1BodyMeasurements<ThrowOnError extends boolean = true>(
-  options: Options<PostV1BodyMeasurementsOptions, ThrowOnError>,
+  options: Options<
+    {
+      body: Omit<NonNullable<BodyMeasurement>, "picture_url">;
+      path?: never;
+      query?: never;
+      headers?: never;
+    },
+    ThrowOnError
+  >,
 ): Unwrappable<RequestResult<PostV1BodyMeasurementsResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<
+    RequestResult<PostV1BodyMeasurementsResponses, ThrowOnError>
+  >(
+    apiClient<PostV1BodyMeasurementsResponses, ThrowOnError>({
       method: "POST",
       url: "/v1/body_measurements",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<RequestResult<PostV1BodyMeasurementsResponses, ThrowOnError>>,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

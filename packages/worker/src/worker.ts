@@ -128,6 +128,14 @@ class FallbackSpan implements Span {
 		return this;
 	}
 
+	addLink(_link: TracingSpanLink): this {
+		return this;
+	}
+
+	addLinks(_links: readonly TracingSpanLink[]): this {
+		return this;
+	}
+
 	end(): void {}
 }
 

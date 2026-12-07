@@ -4,31 +4,50 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  GetV1RoutineFoldersOptions,
-  GetV1RoutineFoldersResponses,
-} from "../types/GetV1RoutineFolders";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { RoutineFolder } from "../types/RoutineFolder";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type GetV1RoutineFoldersResponses = {
+  "200": {
+    page?: number;
+    page_count?: number;
+    routine_folders?: RoutineFolder[];
+  };
+  "400": unknown;
+};
 
 /**
+ * `GET /v1/routine_folders`
  * @summary Get a paginated list of routine folders available on the account.
- * {@link /v1/routine_folders}
  */
 export function getV1RoutineFolders<ThrowOnError extends boolean = true>(
-  options: Options<GetV1RoutineFoldersOptions, ThrowOnError> = {},
+  options: Options<
+    {
+      body?: never;
+      path?: never;
+      query?: {
+        page?: number;
+        pageSize?: number;
+      };
+      headers?: never;
+    },
+    ThrowOnError
+  > = {},
 ): Unwrappable<RequestResult<GetV1RoutineFoldersResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<RequestResult<GetV1RoutineFoldersResponses, ThrowOnError>>(
+    apiClient<GetV1RoutineFoldersResponses, ThrowOnError>({
       method: "GET",
       url: "/v1/routine_folders",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<RequestResult<GetV1RoutineFoldersResponses, ThrowOnError>>,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

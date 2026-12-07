@@ -4,31 +4,43 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  GetV1WorkoutsCountOptions,
-  GetV1WorkoutsCountResponses,
-} from "../types/GetV1WorkoutsCount";
-import { client, withUnwrap } from "../../.kubb/client";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type GetV1WorkoutsCountResponses = {
+  "200": {
+    workout_count?: number;
+  };
+};
 
 /**
+ * `GET /v1/workouts/count`
  * @summary Get the total number of workouts on the account
- * {@link /v1/workouts/count}
  */
 export function getV1WorkoutsCount<ThrowOnError extends boolean = true>(
-  options: Options<GetV1WorkoutsCountOptions, ThrowOnError> = {},
+  options: Options<
+    {
+      body?: never;
+      path?: never;
+      query?: never;
+      headers?: never;
+    },
+    ThrowOnError
+  > = {},
 ): Unwrappable<RequestResult<GetV1WorkoutsCountResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<RequestResult<GetV1WorkoutsCountResponses, ThrowOnError>>(
+    apiClient<GetV1WorkoutsCountResponses, ThrowOnError>({
       method: "GET",
       url: "/v1/workouts/count",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<RequestResult<GetV1WorkoutsCountResponses, ThrowOnError>>,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

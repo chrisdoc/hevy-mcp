@@ -4,31 +4,47 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  GetV1WorkoutsWorkoutidOptions,
-  GetV1WorkoutsWorkoutidResponses,
-} from "../types/GetV1WorkoutsWorkoutid";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { Workout } from "../types/Workout";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type GetV1WorkoutsWorkoutidResponses = {
+  "200": Workout;
+  "404": unknown;
+};
 
 /**
+ * `GET /v1/workouts/{workoutId}`
  * @summary Get a single workout’s complete details by the workoutId
- * {@link /v1/workouts/:workoutId}
  */
 export function getV1WorkoutsWorkoutid<ThrowOnError extends boolean = true>(
-  options: Options<GetV1WorkoutsWorkoutidOptions, ThrowOnError>,
+  options: Options<
+    {
+      body?: never;
+      path: {
+        workoutId: string;
+      };
+      query?: never;
+      headers?: never;
+    },
+    ThrowOnError
+  >,
 ): Unwrappable<RequestResult<GetV1WorkoutsWorkoutidResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<
+    RequestResult<GetV1WorkoutsWorkoutidResponses, ThrowOnError>
+  >(
+    apiClient<GetV1WorkoutsWorkoutidResponses, ThrowOnError>({
       method: "GET",
       url: "/v1/workouts/{workoutId}",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<RequestResult<GetV1WorkoutsWorkoutidResponses, ThrowOnError>>,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

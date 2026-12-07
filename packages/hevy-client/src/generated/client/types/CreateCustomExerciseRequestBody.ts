@@ -12,30 +12,25 @@ export type CreateCustomExerciseRequestBody = {
     /**
      * @description The title of the exercise template.
      * @example Bench Press
-     * @type string | undefined
      */
     title?: string;
     /**
      * @example weight_reps
-     * @type string | undefined
      */
     exercise_type?: CustomExerciseTypeKey;
     /**
      * @description The equipment category of the exercise template.
      * @example barbell
-     * @type string | undefined
      */
     equipment_category?: EquipmentCategoryKey;
     /**
      * @description The muscle group of the exercise template.
      * @example chest
-     * @type string | undefined
      */
     muscle_group?: MuscleGroupKey;
     /**
      * @description The other muscles of the exercise template.
      * @example ["biceps","triceps"]
-     * @type array | undefined
      */
     other_muscles?: MuscleGroupKey[];
   };

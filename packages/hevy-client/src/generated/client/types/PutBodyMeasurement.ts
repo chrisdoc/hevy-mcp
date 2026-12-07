@@ -6,87 +6,70 @@
 export type PutBodyMeasurement = {
   /**
    * @example 80.5
-   * @type number | undefined
    */
   weight_kg?: number | null;
   /**
    * @example 65
-   * @type number | undefined
    */
   lean_mass_kg?: number | null;
   /**
    * @example 18.5
-   * @type number | undefined
    */
   fat_percent?: number | null;
   /**
    * @example 38
-   * @type number | undefined
    */
   neck_cm?: number | null;
   /**
    * @example 115
-   * @type number | undefined
    */
   shoulder_cm?: number | null;
   /**
    * @example 95
-   * @type number | undefined
    */
   chest_cm?: number | null;
   /**
    * @example 35
-   * @type number | undefined
    */
   left_bicep_cm?: number | null;
   /**
    * @example 35.5
-   * @type number | undefined
    */
   right_bicep_cm?: number | null;
   /**
    * @example 28
-   * @type number | undefined
    */
   left_forearm_cm?: number | null;
   /**
    * @example 28.5
-   * @type number | undefined
    */
   right_forearm_cm?: number | null;
   /**
    * @example 85
-   * @type number | undefined
    */
   abdomen?: number | null;
   /**
    * @example 80
-   * @type number | undefined
    */
   waist?: number | null;
   /**
    * @example 95
-   * @type number | undefined
    */
   hips?: number | null;
   /**
    * @example 55
-   * @type number | undefined
    */
   left_thigh?: number | null;
   /**
    * @example 55.5
-   * @type number | undefined
    */
   right_thigh?: number | null;
   /**
    * @example 37
-   * @type number | undefined
    */
   left_calf?: number | null;
   /**
    * @example 37.5
-   * @type number | undefined
    */
   right_calf?: number | null;
 };

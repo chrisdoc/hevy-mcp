@@ -31,42 +31,35 @@ export type PostWorkoutsRequestSet = {
   /**
    * @description The type of the set.
    * @example normal
-   * @type string | undefined
    */
   type?: PostWorkoutsRequestSetTypeEnumKey;
   /**
    * @description The weight in kilograms.
    * @example 100
-   * @type number | undefined
    */
   weight_kg?: number | null;
   /**
    * @description The number of repetitions.
    * @example 10
-   * @type integer | undefined
    */
   reps?: number | null;
   /**
    * @description The distance in meters.
    * @example null
-   * @type integer | undefined
    */
   distance_meters?: number | null;
   /**
    * @description The duration in seconds.
    * @example null
-   * @type integer | undefined
    */
   duration_seconds?: number | null;
   /**
    * @description A custom metric for the set. Currently used for steps and floors.
    * @example null
-   * @type number | undefined
    */
   custom_metric?: number | null;
   /**
    * @description The Rating of Perceived Exertion (RPE).
-   * @type number | undefined
    */
   rpe?: PostWorkoutsRequestSetRpeEnumKey | null;
 };

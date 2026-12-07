@@ -22,7 +22,12 @@ export default defineConfig({
 	storage: {
 		...baseStorage,
 		writeItem(key, value) {
-			if (key.endsWith(".kubb/client.ts") || key.endsWith(".kubb/client.js")) {
+			if (
+				key.endsWith(".kubb/client.ts") ||
+				key.endsWith(".kubb/client.js") ||
+				key.endsWith(".kubb/core.ts") ||
+				key.endsWith(".kubb/core.js")
+			) {
 				// Cloudflare Workers RequestInit intentionally does not define `credentials`.
 				// Cast init to any so .kubb/client.ts compiles in Cloudflare Worker environments.
 				const patched = value.replace(

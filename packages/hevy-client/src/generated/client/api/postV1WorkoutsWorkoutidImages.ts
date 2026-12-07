@@ -4,38 +4,86 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  PostV1WorkoutsWorkoutidImagesOptions,
-  PostV1WorkoutsWorkoutidImagesResponses,
-} from "../types/PostV1WorkoutsWorkoutidImages";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { Workout } from "../types/Workout";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type PostV1WorkoutsWorkoutidImagesPath = {
+  workoutId: string;
+};
+
+type PostV1WorkoutsWorkoutidImagesResponses = {
+  "201": Workout;
+  "400": {
+    error?: string;
+  };
+  "404": unknown;
+  "413": unknown;
+  "415": unknown;
+};
 
 /**
+ * `POST /v1/workouts/{workoutId}/images`
  * @summary Upload an image to a workout. The image is added after the workout's existing media. A workout can have up to 3 images and videos in total.
- * {@link /v1/workouts/:workoutId/images}
  */
 export function postV1WorkoutsWorkoutidImages<
   ThrowOnError extends boolean = true,
 >(
-  options: Options<PostV1WorkoutsWorkoutidImagesOptions, ThrowOnError>,
+  options: Options<
+    | {
+        body: Blob;
+        path: PostV1WorkoutsWorkoutidImagesPath;
+        query?: never;
+        headers?: never;
+        contentType?:
+          | "image/jpeg"
+          | {
+              request: "image/jpeg";
+            };
+      }
+    | {
+        body: Blob;
+        path: PostV1WorkoutsWorkoutidImagesPath;
+        query?: never;
+        headers?: never;
+        contentType:
+          | "image/png"
+          | {
+              request: "image/png";
+            };
+      }
+    | {
+        body: Blob;
+        path: PostV1WorkoutsWorkoutidImagesPath;
+        query?: never;
+        headers?: never;
+        contentType:
+          | "image/webp"
+          | {
+              request: "image/webp";
+            };
+      },
+    ThrowOnError
+  >,
 ): Unwrappable<
   RequestResult<PostV1WorkoutsWorkoutidImagesResponses, ThrowOnError>
 > {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request<PostV1WorkoutsWorkoutidImagesOptions["body"]>({
+  return withUnwrap<
+    RequestResult<PostV1WorkoutsWorkoutidImagesResponses, ThrowOnError>
+  >(
+    apiClient<PostV1WorkoutsWorkoutidImagesResponses, ThrowOnError>({
       method: "POST",
       url: "/v1/workouts/{workoutId}/images",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       contentType: { request: "image/jpeg" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<
-      RequestResult<PostV1WorkoutsWorkoutidImagesResponses, ThrowOnError>
-    >,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

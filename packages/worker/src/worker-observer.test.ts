@@ -53,6 +53,8 @@ function createTracingDouble() {
 		recordException: vi.fn(),
 		updateName: vi.fn(),
 		setStatus: vi.fn(),
+		addLink: vi.fn(),
+		addLinks: vi.fn(),
 		end: vi.fn(),
 	};
 	const tracing: NonNullable<WorkerToolObserverOptions["tracing"]> = {

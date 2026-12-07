@@ -11,7 +11,7 @@ module.exports = {
 			name: "no-circular",
 			comment: "Workspace packages must not contain circular dependencies.",
 			severity: "error",
-			from: {},
+			from: { pathNot: "^packages/hevy-client/src/generated/\\.kubb/" },
 			to: { circular: true },
 		},
 		{

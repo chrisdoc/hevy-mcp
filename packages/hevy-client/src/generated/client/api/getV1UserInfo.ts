@@ -4,31 +4,43 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  GetV1UserInfoOptions,
-  GetV1UserInfoResponses,
-} from "../types/GetV1UserInfo";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { UserInfoResponse } from "../types/UserInfoResponse";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type GetV1UserInfoResponses = {
+  "200": UserInfoResponse;
+  "404": unknown;
+};
 
 /**
+ * `GET /v1/user/info`
  * @summary Get user info
- * {@link /v1/user/info}
  */
 export function getV1UserInfo<ThrowOnError extends boolean = true>(
-  options: Options<GetV1UserInfoOptions, ThrowOnError> = {},
+  options: Options<
+    {
+      body?: never;
+      path?: never;
+      query?: never;
+      headers?: never;
+    },
+    ThrowOnError
+  > = {},
 ): Unwrappable<RequestResult<GetV1UserInfoResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<RequestResult<GetV1UserInfoResponses, ThrowOnError>>(
+    apiClient<GetV1UserInfoResponses, ThrowOnError>({
       method: "GET",
       url: "/v1/user/info",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<RequestResult<GetV1UserInfoResponses, ThrowOnError>>,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

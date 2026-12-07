@@ -39,7 +39,7 @@ function singleObjectProperty(
 		return null;
 	}
 
-	return property;
+	return property as ESTree.ObjectProperty;
 }
 
 function conditionalEmptyObjectSpread(

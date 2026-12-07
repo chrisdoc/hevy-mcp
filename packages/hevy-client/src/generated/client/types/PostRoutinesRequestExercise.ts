@@ -9,25 +9,21 @@ export type PostRoutinesRequestExercise = {
   /**
    * @description The ID of the exercise template.
    * @example D04AC939
-   * @type string | undefined
    */
   exercise_template_id?: string;
   /**
    * @description The ID of the superset.
    * @example null
-   * @type integer | undefined
    */
   superset_id?: number | null;
   /**
    * @description The rest time in seconds.
    * @example 90
-   * @type integer | undefined
    */
   rest_seconds?: number | null;
   /**
    * @description Additional notes for the exercise.
    * @example Stay slow and controlled.
-   * @type string | undefined
    */
   notes?: string | null;
   sets?: PostRoutinesRequestSet[];

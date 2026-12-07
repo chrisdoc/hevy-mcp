@@ -4,32 +4,51 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  PutV1WorkoutsWorkoutidOptions,
-  PutV1WorkoutsWorkoutidResponses,
-} from "../types/PutV1WorkoutsWorkoutid";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { PostWorkoutsRequestBody } from "../types/PostWorkoutsRequestBody";
+import type { Workout } from "../types/Workout";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type PutV1WorkoutsWorkoutidResponses = {
+  "200": Workout;
+  "400": {
+    error?: string;
+  };
+};
 
 /**
+ * `PUT /v1/workouts/{workoutId}`
  * @summary Update an existing workout
- * {@link /v1/workouts/:workoutId}
  */
 export function putV1WorkoutsWorkoutid<ThrowOnError extends boolean = true>(
-  options: Options<PutV1WorkoutsWorkoutidOptions, ThrowOnError>,
+  options: Options<
+    {
+      body: PostWorkoutsRequestBody;
+      path: {
+        workoutId: string;
+      };
+      query?: never;
+      headers?: never;
+    },
+    ThrowOnError
+  >,
 ): Unwrappable<RequestResult<PutV1WorkoutsWorkoutidResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<
+    RequestResult<PutV1WorkoutsWorkoutidResponses, ThrowOnError>
+  >(
+    apiClient<PutV1WorkoutsWorkoutidResponses, ThrowOnError>({
       method: "PUT",
       url: "/v1/workouts/{workoutId}",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<RequestResult<PutV1WorkoutsWorkoutidResponses, ThrowOnError>>,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

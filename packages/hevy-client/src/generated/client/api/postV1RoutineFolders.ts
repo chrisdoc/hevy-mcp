@@ -4,32 +4,49 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  PostV1RoutineFoldersOptions,
-  PostV1RoutineFoldersResponses,
-} from "../types/PostV1RoutineFolders";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { PostRoutineFolderRequestBody } from "../types/PostRoutineFolderRequestBody";
+import type { RoutineFolder } from "../types/RoutineFolder";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type PostV1RoutineFoldersResponses = {
+  "201": {
+    routine_folder?: RoutineFolder;
+  };
+  "400": {
+    error?: string;
+  };
+};
 
 /**
+ * `POST /v1/routine_folders`
  * @summary Create a new routine folder. The folder will be created at index 0, and all other folders will have their indexes incremented.
- * {@link /v1/routine_folders}
  */
 export function postV1RoutineFolders<ThrowOnError extends boolean = true>(
-  options: Options<PostV1RoutineFoldersOptions, ThrowOnError>,
+  options: Options<
+    {
+      body: PostRoutineFolderRequestBody;
+      path?: never;
+      query?: never;
+      headers?: never;
+    },
+    ThrowOnError
+  >,
 ): Unwrappable<RequestResult<PostV1RoutineFoldersResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<RequestResult<PostV1RoutineFoldersResponses, ThrowOnError>>(
+    apiClient<PostV1RoutineFoldersResponses, ThrowOnError>({
       method: "POST",
       url: "/v1/routine_folders",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<RequestResult<PostV1RoutineFoldersResponses, ThrowOnError>>,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }

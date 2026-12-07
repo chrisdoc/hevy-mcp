@@ -8,98 +8,79 @@ export type BodyMeasurement = {
    * @description
    * Format: `date`
    * @example 2024-08-14
-   * @type string
    */
   date: string;
   /**
    * @example 80.5
-   * @type number | undefined
    */
   weight_kg?: number | null;
   /**
    * @example 65
-   * @type number | undefined
    */
   lean_mass_kg?: number | null;
   /**
    * @example 18.5
-   * @type number | undefined
    */
   fat_percent?: number | null;
   /**
    * @example 38
-   * @type number | undefined
    */
   neck_cm?: number | null;
   /**
    * @example 115
-   * @type number | undefined
    */
   shoulder_cm?: number | null;
   /**
    * @example 95
-   * @type number | undefined
    */
   chest_cm?: number | null;
   /**
    * @example 35
-   * @type number | undefined
    */
   left_bicep_cm?: number | null;
   /**
    * @example 35.5
-   * @type number | undefined
    */
   right_bicep_cm?: number | null;
   /**
    * @example 28
-   * @type number | undefined
    */
   left_forearm_cm?: number | null;
   /**
    * @example 28.5
-   * @type number | undefined
    */
   right_forearm_cm?: number | null;
   /**
    * @example 85
-   * @type number | undefined
    */
   abdomen?: number | null;
   /**
    * @example 80
-   * @type number | undefined
    */
   waist?: number | null;
   /**
    * @example 95
-   * @type number | undefined
    */
   hips?: number | null;
   /**
    * @example 55
-   * @type number | undefined
    */
   left_thigh?: number | null;
   /**
    * @example 55.5
-   * @type number | undefined
    */
   right_thigh?: number | null;
   /**
    * @example 37
-   * @type number | undefined
    */
   left_calf?: number | null;
   /**
    * @example 37.5
-   * @type number | undefined
    */
   right_calf?: number | null;
   /**
    * @description URL of the progress picture. Upload one with PUT /v1/body_measurements/{date}/image.
    * @example https://d2l9nsnmtah87f.cloudfront.net/profile-images/username-0b9f4d6e-6a0f-4c8e-9f5d-2a1b3c4d5e6f.jpg
-   * @type string | undefined
    */
   readonly picture_url?: string | null;
 };

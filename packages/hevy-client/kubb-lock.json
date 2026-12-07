@@ -1,0 +1,495 @@
+{
+	"lockfileVersion": 1,
+	"inputs": {
+		"src/generated": {
+			"hash": "1ddc9fe39c1affe9d6b71509a5e9e6832d7dea9a44882bffb23f86916e320293",
+			"sources": ["../../openapi-spec.json"]
+		}
+	},
+	"files": {
+		"src/generated/.kubb/auth.ts": {
+			"source": "5a9f613ef5bbef0606396a92a0b95daf125e7f5330a01d3652c9cb2b5dd8a1c9",
+			"output": "5c6028d46a485a3879bfb45bb16a3b9ff98b2a7f59e3fa1917542562a0425b34"
+		},
+		"src/generated/.kubb/client.ts": {
+			"source": "70e337168d8f72826c2eae589e103e8af435ba21963eb0b858d34db32bf64165",
+			"output": "5cbe5da111385a00100354f506919a9f8c64cccfa4967f702e749a95cda4da3c"
+		},
+		"src/generated/.kubb/config.ts": {
+			"source": "14ce1bb74912ec8363ecd2c8c53c91751b59f5408c107e8ad4d3998ec58a5a22",
+			"output": "1aea82dfbc631b2026f0d025f1600ce574b34196d9c6a5e6847dc545385a21d7"
+		},
+		"src/generated/.kubb/core.ts": {
+			"source": "baa877bf0d3ffb2e7646b7ce14cf82dd7c7d0b4a14d763a02da4de51c3f66b2f",
+			"output": "5f60266efb1bd6b3c93ac82157bd6a67096ea410691a29e8dd62eac8b31e3775"
+		},
+		"src/generated/.kubb/mediaTypes.ts": {
+			"source": "ed4fdd9e186fd29aec0cc3593907b3078ee272ab2e2359fa541353df5b200fb8",
+			"output": "9f8a79be36149d25306b1826e4d63a286120cd01738df97c9de6a7126e45be1c"
+		},
+		"src/generated/.kubb/retry.ts": {
+			"source": "be0328b82225593af47ba7bced5f6689b346cdbd3201187c830df6749fafeee0",
+			"output": "d254e8dd621ac53233cb1c41fa0c1b17cc7276e8756437a4d313cc123ba0f2b4"
+		},
+		"src/generated/.kubb/serializers.ts": {
+			"source": "cadd8471b1434c93978ae30987f3115be4d78b7d33a031cea9a71305b0baf2dd",
+			"output": "5efa7d998d67f19662c72c12fdeff527231133f0cbebdea8050df3de7f1c245e"
+		},
+		"src/generated/.kubb/serializers/path.ts": {
+			"source": "a4b22f7235c3d86fe456a1c22b9c1bb498a550ee365c7485e4ee5edb950b0a86",
+			"output": "ce589bf98bc43a94632bea3f2f43e8db650ffcda2e6e2fa33d6a1415d677a020"
+		},
+		"src/generated/.kubb/serializers/query.ts": {
+			"source": "51854b1abd847bd77f1554ff7015ee6b636ffe03bb0f3629cb715b9caa500d27",
+			"output": "ca92fba814bc63ce7331c5a3cfba01cd987b46c22f70c849d60a710a7d8f859a"
+		},
+		"src/generated/.kubb/standardSchema.ts": {
+			"source": "54dc00c98eff1279aae087236d94e8389737176a3b655d0548ca58f90b20ddda",
+			"output": "ad30140d6ca9f564ef43d83ab2a03b797e3b1b173c403b62bd31a0b180123f95"
+		},
+		"src/generated/.kubb/types.ts": {
+			"source": "891dfeeb58f7be2e71ba890e2fade7cb229a883f655dbede0025312bdd881ba9",
+			"output": "d9307fe692e55bedc7961c48638c99e27f97e72e74e7e40519d0d4cec261c17d"
+		},
+		"src/generated/client/api/getV1BodyMeasurements.ts": {
+			"source": "ade7a1944314908447c1a47494278f141371ec5ddd24e820b27f53820aae21f9",
+			"output": "1e0b2143bf95065973483de6ea3fc94988e029884949872f890e89f583b92c24"
+		},
+		"src/generated/client/api/getV1BodyMeasurementsDate.ts": {
+			"source": "a659b04d8ee8dea5353494a48a222569aff589084f75e8b14dbd9f79e3f387dc",
+			"output": "2812328ffd4fe44ce72f381db4e3a8d76c005317ee79d4697be25124f947c24c"
+		},
+		"src/generated/client/api/getV1ExerciseHistoryExercisetemplateid.ts": {
+			"source": "b85e8ee1e3c5f5be8a6d81faf5e9aeb8924a9e96b956389e9fd94da36e2fe32a",
+			"output": "d65635676e2f1eb2fc80729c0676b6aea9305925b2fa230b5ab9b409f27ed791"
+		},
+		"src/generated/client/api/getV1ExerciseTemplates.ts": {
+			"source": "1de069a0576d9c09f9a6dc06bdcf09c9f9428a48ce7b356fb189c7dd493bcafb",
+			"output": "915ae88986f03759d3112a9e2e8c95c4ae5e19419bb7cc6307a39f58474ca753"
+		},
+		"src/generated/client/api/getV1ExerciseTemplatesExercisetemplateid.ts": {
+			"source": "71ad8267776745fcf3a59604b1dc66529a83bab448d5d0ac116d832a679bff48",
+			"output": "57a65bad646459b1cb87d8bc6a09afbd95ab977560da3390dd9bc9ce6f4ee9d2"
+		},
+		"src/generated/client/api/getV1RoutineFolders.ts": {
+			"source": "491b1297d879ff27d9470a2cbfeaaf8c108f42d05d77fa4abd1aedb9577a6396",
+			"output": "307148eec7736296a69912901c2d3fb27dce339686d7cf4d7900098c22526a40"
+		},
+		"src/generated/client/api/getV1RoutineFoldersFolderid.ts": {
+			"source": "045c66994c904e07ea89c6e4d1a04574f8f8be3967386da9aa8b7aabc6b91a0a",
+			"output": "dd25f2aa9b415ec607182ecd5245dd4c8fccedff92996e86b4c24284bb614f12"
+		},
+		"src/generated/client/api/getV1Routines.ts": {
+			"source": "3f8a4972118ba6970826e1384fa61ccfdeb8bb834200c3d8fe68d1a64f49c539",
+			"output": "61db36928a0f334a38c70931d8034525ae24713969162412ad05864031c90468"
+		},
+		"src/generated/client/api/getV1RoutinesRoutineid.ts": {
+			"source": "34465b18fc677b71461b09d7992782d983e2f5fcc872a76b94d9cbbe0f1471d8",
+			"output": "e8e147f52a2ca01e03209d326fbb06d0161e835644f03a2b5aa6c75a9d4d8a6c"
+		},
+		"src/generated/client/api/getV1UserInfo.ts": {
+			"source": "73dfb3beaee10e460e3fab8d3d54a624ede47aebe9bb4b03fa9289336fd347a7",
+			"output": "e718f74d830f60bf6e8d53de40a1d162e07cfa2d1f247379131dd18264d441df"
+		},
+		"src/generated/client/api/getV1Workouts.ts": {
+			"source": "52bdbb100da9963fbe42537810f121687db90125248b3b90c4d002ed4c2e09fd",
+			"output": "fca7818d5cd18014d4d02859ab38c522122fba138ac13985d44183a3227459f3"
+		},
+		"src/generated/client/api/getV1WorkoutsCount.ts": {
+			"source": "aaf6dcfca20243061e82f690ff6e810779124e51cbac04ba3425a4027ceb0891",
+			"output": "2afc76f3f79f74601ab6c153e3310ef4d763b6acec919b94764a1cfd56273e80"
+		},
+		"src/generated/client/api/getV1WorkoutsEvents.ts": {
+			"source": "4c9f4757bb624ff9a456c5bb136631d37d745dc97bf74dcca27f5271372de3a8",
+			"output": "5f197735414131e61346f852d215d77b393492c544913b5b7d61877df143b7a6"
+		},
+		"src/generated/client/api/getV1WorkoutsWorkoutid.ts": {
+			"source": "6acbbd35839ae73d7eb426c5065393e68009bd96fa0dd60c1797cf4f523304a9",
+			"output": "ef3354ce893c26fd17ab1211f8fa43cceb03e6c3fb65d3efac74ece407b43b05"
+		},
+		"src/generated/client/api/index.ts": {
+			"source": "0baf324c1447f407b31fabf56a96b0a0f26380e0a6d4d3cc9303aeb1a880ddb2",
+			"output": "a492fbd3d087d3772099173b6fc62060c8dda2324727750a178ac564ccbf13c9"
+		},
+		"src/generated/client/api/postV1BodyMeasurements.ts": {
+			"source": "e82644b8247cfce22d773bb7e0ab8cc112891cb2b34f8a3cc9743b05f30c2236",
+			"output": "20e11b45cbb789cb642e668d9f0138c99678d50320eae91e970112ffabdf7a49"
+		},
+		"src/generated/client/api/postV1ExerciseTemplates.ts": {
+			"source": "aaf864c444d76523663663e3612e177df3b32a8c45da2efff9969a67209a7e6d",
+			"output": "ff68bb796bdbef9406a602b3f0f37e5089b793e2385598e54bb92647a1c1986b"
+		},
+		"src/generated/client/api/postV1RoutineFolders.ts": {
+			"source": "bfe3fd1bfdc18e39f90c8920a22fab06255317ff933b1adca85a8f3364842dda",
+			"output": "9f871e9f99c7b71d8166b0e77e1b2c7c8e0bfc8384a209c31ab431777cbb9513"
+		},
+		"src/generated/client/api/postV1Routines.ts": {
+			"source": "1339a05063cdcfc06a616021eb83f1d5761652d2c9209b3b9264f1a5fdb2a81d",
+			"output": "b9e4ca3ca879fa0829f331ccaab7872356553c198b2c711d9fb133ab246e71a7"
+		},
+		"src/generated/client/api/postV1Workouts.ts": {
+			"source": "eff990f5b2ded48a9c863b95be36b164d4766e75a2c1bf878035337201f7ae65",
+			"output": "058cb75981f9ac237a00f94d6706559da1fc8448da9e345ca3e97199e3d61173"
+		},
+		"src/generated/client/api/postV1WorkoutsWorkoutidImages.ts": {
+			"source": "008f2e497c461108811b151b3ec49757fc88dadfad681bd182d467d50d3993e3",
+			"output": "e23556b6d44c70b96f81dcf8bb6bcc99c4eeb31470cf8b4a5fd8118cb795cda7"
+		},
+		"src/generated/client/api/putV1BodyMeasurementsDate.ts": {
+			"source": "393acd0b3e4568a8ba25c3cb59f1c537b0fa75deb4e5e675dfb1f13823f0dbe8",
+			"output": "3e17551b9d2366745569dddee281a0ce16f35ec74385140cd336f49846a3f799"
+		},
+		"src/generated/client/api/putV1BodyMeasurementsDateImage.ts": {
+			"source": "096bbd6ce08c42e335f3edaf9fd820e5003814fefb76d05d38a89bb8493b9bd9",
+			"output": "6d2e9acbc7bac96002bde5f248013e7bec73d1ff6addf7cec6cc70a7b3e54239"
+		},
+		"src/generated/client/api/putV1RoutinesRoutineid.ts": {
+			"source": "025aed399d82723876f1def4122b1ac687f01b6eac46feb39e1b7ea99a8ac1ca",
+			"output": "0e369ddd38ba0028b4860b32a6c3c832bdfd3fa992925b38efcfafdf036ac063"
+		},
+		"src/generated/client/api/putV1WorkoutsWorkoutid.ts": {
+			"source": "fe8b2bd658d79ce13b151c701b574bda1508767aaad27a84ef6e7cf24aa3b2dc",
+			"output": "383113102e65ec6ca6008a838d202feb9420e6149e1b4d93ea2ff3af8a27f1ae"
+		},
+		"src/generated/client/schemas/bodyMeasurementSchema.ts": {
+			"source": "b5ce1ba55cd2b79f939be44e75829e4caec7b0a0cf15391a01e32adc80fb8e7a",
+			"output": "6f19961f37ea45ef870487bc822d4c1eb986f01b49b798e16385037528f6bab2"
+		},
+		"src/generated/client/schemas/createCustomExerciseRequestBodySchema.ts": {
+			"source": "1b8800c832ccfeccf560ecb349db30bdce379768a99c896816466e4a12c43710",
+			"output": "ebd3c1e676517fddca7bffa464c61fe3da495b5bee9d56681c274a83be6cbdb9"
+		},
+		"src/generated/client/schemas/customExerciseTypeSchema.ts": {
+			"source": "e2cd938bda302b74de2c6db7e34d8dac742169bfc9463a04316e5e0cb7031a81",
+			"output": "d81284de8b14aa9162158f6827a825eb5f860c107e001d93c29940e229a06a5e"
+		},
+		"src/generated/client/schemas/deletedWorkoutSchema.ts": {
+			"source": "01a7c15413d1c6f8e436bc2778f0390d97ad6e8cc7a9ab7d9ae8b4c47889611f",
+			"output": "b9e5b2647bf9ae31df5b5578d58ed49b428492b16a448396560b5f9bafc0be39"
+		},
+		"src/generated/client/schemas/equipmentCategorySchema.ts": {
+			"source": "f67821abfff5292a6bced534840a97c298c8adaa11724ee4f8d80af96236de99",
+			"output": "940fa9879435b379f8635ba02c56e889d2c08c3c7b6dfee98f08bf563f489f2e"
+		},
+		"src/generated/client/schemas/exerciseHistoryEntrySchema.ts": {
+			"source": "000f0bbb631dec0e6d9e7143828dc90b4a203c3e2e3c6f56a797cb4feb461879",
+			"output": "a419b72935c60ac9ce0467866c913d1550eda9cb2ce0e0515d7c0335e8eb7bbb"
+		},
+		"src/generated/client/schemas/exerciseSchema.ts": {
+			"source": "b65097c689109422a3ed774903bc0cc4bde62f5756ed940c652d0400b8488129",
+			"output": "d662d23804bd367a8c5b6356a4317e4f8d6e556aeef45e7d79b40bb8d0a59bd0"
+		},
+		"src/generated/client/schemas/exerciseTemplateSchema.ts": {
+			"source": "246d3956ae2bb754cb1217bca17eb297d96ddb83e5ee161209a183682478f8a3",
+			"output": "224a2e4d3580d6e65055a48a7a28ef1ab1dcebf2176028b0c9e12481beee9c78"
+		},
+		"src/generated/client/schemas/getV1BodyMeasurementsDateSchema.ts": {
+			"source": "31d8fb863be597d2ac6bb65e5f371d0fb684dca11cb964dc7651623b1058b2d1",
+			"output": "788f65c8e6e0007a723c554cacb05e2fee3e342290546a7b67de87b392fc50b7"
+		},
+		"src/generated/client/schemas/getV1BodyMeasurementsSchema.ts": {
+			"source": "f980e75aa5fdee575f957e6c600294fd50b29bc715b962f8096a1115b4189442",
+			"output": "b6990f0cc7ec90232dcb5a94507804bfe00b398369f81c51d5ec7b224e956d07"
+		},
+		"src/generated/client/schemas/getV1ExerciseHistoryExercisetemplateidSchema.ts": {
+			"source": "38945053cc0e96c7138d0a364479a2d6b5b03780d8ae3a134712bbf1bdf5e2c5",
+			"output": "99bc8ad4ef99c6f5136e2a8cacd959289fba27f5928f13da3b07d6d2309a7c96"
+		},
+		"src/generated/client/schemas/getV1ExerciseTemplatesExercisetemplateidSchema.ts": {
+			"source": "fa5c57ed2f79cde11cb12dfd2b3db7f5ba4044fa4429c8dd8967c0b768af2e3a",
+			"output": "4d5ec7bbb80831eb3cb74f0fa2ebfe58fe8ee2cecb3e1f40d6321c0f70a2942a"
+		},
+		"src/generated/client/schemas/getV1ExerciseTemplatesSchema.ts": {
+			"source": "46c82157215315066d42c79d7d876c3c51039e0122567efa5d111f26d00fecbf",
+			"output": "adf74dee52537101f2e55bddfa9b705766e4c972f3a7e3b7b5c687b6eaa17d0c"
+		},
+		"src/generated/client/schemas/getV1RoutineFoldersFolderidSchema.ts": {
+			"source": "58fb42bdab1baa16f00b8e119d35ea765bf5449fd3e05eab3a1566e70e7485a5",
+			"output": "cb3b937a398284e6396d9519c83057cc098e6d1c1ff84e336842f5122749b486"
+		},
+		"src/generated/client/schemas/getV1RoutineFoldersSchema.ts": {
+			"source": "9a3cb8d3827f09d850448a782f17fdf5fadbc4195ab667f0e5a65e906e37b7b4",
+			"output": "5f4a014a887864023328622109ffba92a01cb49c60a75ff7f956bf59641276b4"
+		},
+		"src/generated/client/schemas/getV1RoutinesRoutineidSchema.ts": {
+			"source": "70269d87e3bf1154a19f12b68559ed159a18da331ac879bf669138dd50dea74e",
+			"output": "7723aa6aec1f1937aaa736eae234001baa6e7021fa959f6e488238e5334aa1e0"
+		},
+		"src/generated/client/schemas/getV1RoutinesSchema.ts": {
+			"source": "807d554ce5f6f423ab6c967053cca609403ea9e8e2f0be00c42de43d9528a497",
+			"output": "c7d557a55ad657f775a4a486028f60b857dbea600e7845a94bfe60fdbd1ffbe1"
+		},
+		"src/generated/client/schemas/getV1UserInfoSchema.ts": {
+			"source": "cd9e1a06349c5a7e49d684240f1d6ae45747725de4436c3b9d6608a7e6b8c0ba",
+			"output": "60c0a72e83d8260d42473d7da479d4d750f69124472985d6b280ce485697cfbb"
+		},
+		"src/generated/client/schemas/getV1WorkoutsCountSchema.ts": {
+			"source": "419f5c3eae3cbb85b95f1d2a1aeb6028b39472d402f0fb92eced771cbd2f839c",
+			"output": "c53333dabdc62096a902ea100265fa50014cc3ad5c32474633f89e1516c2970c"
+		},
+		"src/generated/client/schemas/getV1WorkoutsEventsSchema.ts": {
+			"source": "fde5303f64cb3e82004b72251f7dd1ed92ca57229f5c335e772433e8d9ba70ba",
+			"output": "60f9f3fc18bc268db045a8246faf38f0f6a2fb06f9baf95a4af4efcc91eb8de3"
+		},
+		"src/generated/client/schemas/getV1WorkoutsSchema.ts": {
+			"source": "4a398ac0bff7358ba06c1bea7ff6b2e7733680b72304f2d0d1ae1575a0f86e1f",
+			"output": "89b204aa0061e072e24332bb86e0742167c7481d7241cfa06e6b6b14e3ca665c"
+		},
+		"src/generated/client/schemas/getV1WorkoutsWorkoutidSchema.ts": {
+			"source": "949395a5c6b8f6fcfe5d41da37a3c9957a2a1d084c4641d69679426ac71dc74a",
+			"output": "61306dfb84adb23e36e14ed0ea31d0a0fc4c6031df42e8e25a7ec8df6108c91d"
+		},
+		"src/generated/client/schemas/index.ts": {
+			"source": "905b5fdede94e39dce1923f978082df82dfb45931db74d3c87e78d7ed6a1bb64",
+			"output": "9d1e620b76d337a6b21a2c369ab1e27c59fd21b5bd0390d30cee0270a8a2f101"
+		},
+		"src/generated/client/schemas/muscleGroupSchema.ts": {
+			"source": "59ed81452fe2c42e10f4d796aa6817c2c20b357568139ba4336c122aec9b1021",
+			"output": "5067f0f15c6f0cf0b21ae90ba94d980e4c697472fdbd49e5b1099d7308acb7ca"
+		},
+		"src/generated/client/schemas/paginatedWorkoutEventsSchema.ts": {
+			"source": "f6ef2b71103ce8334c4c77b8ad1cecfe0b6b9fd75cf06d71c6500563e6d8f514",
+			"output": "fcbf8f83953896ba01e07bef057e8b942ea60f9bca88c2cdfea2440797f40c33"
+		},
+		"src/generated/client/schemas/postRoutineFolderRequestBodySchema.ts": {
+			"source": "a810724caa1266d27f9deb921971486142e9db530fea17dbfe947e492125694f",
+			"output": "faa4e84205ed805ab284dad9b867694ae74869b17e3cd3be5806672c8d454616"
+		},
+		"src/generated/client/schemas/postRoutinesRequestBodySchema.ts": {
+			"source": "0e620b3d455d4ac849cbd759d4c74565f3848679b759fa3b6c7154c8e1480204",
+			"output": "bae4252d3459da8265899620450274bef6aecd732caac71aaefac5d880484267"
+		},
+		"src/generated/client/schemas/postRoutinesRequestExerciseSchema.ts": {
+			"source": "2e838a955086073e96e1056db0307bdf26b84f697c25b7c2a55a2ab1e1353a44",
+			"output": "47c48fd0cad442407989b3961535287b73179d7bf58fdcc9c331d48f11a21b20"
+		},
+		"src/generated/client/schemas/postRoutinesRequestSetSchema.ts": {
+			"source": "9092ef6bdff07d1a02f930206576ccc62498862620c6c6d7297c09c62371094f",
+			"output": "5dd5bb31df3d5076c28899f018573063b39dfa1a9baf4724a954bf2091c8f61d"
+		},
+		"src/generated/client/schemas/postV1BodyMeasurementsSchema.ts": {
+			"source": "f2194bf6d8ce728da7346d009bfedcfc9715283fc208136f34d636b63190c4df",
+			"output": "0c8692aa00579943596595ca19cbaab509815b7598c87ec1214dcccf2e401dc8"
+		},
+		"src/generated/client/schemas/postV1ExerciseTemplatesSchema.ts": {
+			"source": "5931b21dd13f75e6232623c6f0682ba235c696280796c39a3f12d4bd7e039159",
+			"output": "847bc86d8ebdba479ddb13b0ec13901ef9fa1a66853d1b354b3936e56b570eff"
+		},
+		"src/generated/client/schemas/postV1RoutineFoldersSchema.ts": {
+			"source": "404483b314c7703918b8df0b7b180325b3b61c76e3c487b5a627dd4fc6a2e33e",
+			"output": "a7f3ffbcc98c4bd2cc17846cc87fc286ba75e4a0734f4624761c5b6128f727cd"
+		},
+		"src/generated/client/schemas/postV1RoutinesSchema.ts": {
+			"source": "afefb5a8c2c53e3e8ed7131ab10917489ed86f4002fcb01780183f7ba79c3077",
+			"output": "5df57beb9a31927c2a91dce6736fde7b59619693a2026235002d651da738bb8a"
+		},
+		"src/generated/client/schemas/postV1WorkoutsSchema.ts": {
+			"source": "323f008854646875fff9040b12d146fd07ccea3e27739874e63855432bb95343",
+			"output": "b599b5a8aed6a0f49322a85f78bf9893a1b859ed9e8f1cbcd7bff50ea98a94ce"
+		},
+		"src/generated/client/schemas/postV1WorkoutsWorkoutidImagesSchema.ts": {
+			"source": "cb13dccf4fa8dd30ae386ecc26d76a469139bfa2f1989d6f01872387144830d2",
+			"output": "5083d9896c5dd8b88b9f47b87ec17c20d77d01f64938c0fbecd59dddcc119eda"
+		},
+		"src/generated/client/schemas/postWorkoutsRequestBodySchema.ts": {
+			"source": "3d73f3924c4b4e7b8a4193d44054abe58be7ee154e6410edb728e53c8a4fb137",
+			"output": "1f8ef0178475ae0956e04d6df3d35543b9ab9b7a884be20abdfccf3e280d66e9"
+		},
+		"src/generated/client/schemas/postWorkoutsRequestExerciseSchema.ts": {
+			"source": "84bc5746572f2fb7e371f9d77a00eb4170d7c694bda3cf028b07692cc8433dce",
+			"output": "1fe414eb490e0dfc9a2706db4eca061240f44d9fad302d947b7e030ef95a64cc"
+		},
+		"src/generated/client/schemas/postWorkoutsRequestSetSchema.ts": {
+			"source": "0fc5b7959789fbf518397dbf6356f2d5abf62f240bca6d4bcf311ddbc5117722",
+			"output": "50a342cb32409eeae75325c31906c77ae1c2e48641c0aeb6490c2af958be1fd7"
+		},
+		"src/generated/client/schemas/putBodyMeasurementSchema.ts": {
+			"source": "e3cbb880c85f664f0be8f3229a6b2a12947788d3b041fad228dfc431c581015d",
+			"output": "d09f615a09bc65b13fc35292be47a84baac5eeeeb94be1b421ce829eeff6829b"
+		},
+		"src/generated/client/schemas/putRoutinesRequestBodySchema.ts": {
+			"source": "236fa51d591eb8f19a4f2c65c49144720cf3c76a799abd239896c1514f473b7f",
+			"output": "a4d162e61b4b77e0844e4b26bc75824935924e485209b51fd6869d6552a9772d"
+		},
+		"src/generated/client/schemas/putRoutinesRequestExerciseSchema.ts": {
+			"source": "6b2f3ed797e7bb5a0ebce6b50a1cfbec020fb57cb0e55c5d1734b385d8cbf9db",
+			"output": "5ea3cdfdeeed90d0b448f890a3804c4f2450d2298f1b92041e65869497735961"
+		},
+		"src/generated/client/schemas/putRoutinesRequestSetSchema.ts": {
+			"source": "52039163695951ec2457c3ed4b13b5a1bf76c8d600d9dd74dc1cdc7dfb35e1c0",
+			"output": "f45e7bbfd991bd4b9ed3b180d38f3cc0d374acf7d329c91de5f7dce1f9023dd9"
+		},
+		"src/generated/client/schemas/putV1BodyMeasurementsDateImageSchema.ts": {
+			"source": "2fa7379131d2fe692e2ffea34c2fb14dac537db607b899254143544b6359563e",
+			"output": "f94a9c927d1a3fe7d75b81a7fdfdccf4d4f27608f1e9268c02db3a68ca9d6735"
+		},
+		"src/generated/client/schemas/putV1BodyMeasurementsDateSchema.ts": {
+			"source": "5a8e4f890de85a63c405485fc609c71d2853325651444e0e4f853b4fae629c34",
+			"output": "4267a8db1e9d252115424b74693ef71640bb45596394c4d5e4163e5e5d489908"
+		},
+		"src/generated/client/schemas/putV1RoutinesRoutineidSchema.ts": {
+			"source": "6bcc84e6fd91e26579b91e4c9b6c7f4f9e781ee2a196c707a4303aa60818645e",
+			"output": "76b8e13f2923aab2e2134cc13f2bef1934ad92fe68b7d8e9b2d55b2c0a22b118"
+		},
+		"src/generated/client/schemas/putV1WorkoutsWorkoutidSchema.ts": {
+			"source": "e14f47aa0058797b189f794b7bd394edbe8d3d1b5195ce875d646e1b299a1499",
+			"output": "7c102605279ca05b7976b99ac504437482171e2e2c7f5386631f0224a74274f7"
+		},
+		"src/generated/client/schemas/routineFolderSchema.ts": {
+			"source": "c62f87c728d99f1dbeba6b58d9eae1f7e5407225b96c7af6b19d6b8a5dac404d",
+			"output": "76b51ecd49a9928adcc49f487a627d52c8958313fe9a34b32f59108bc6165fee"
+		},
+		"src/generated/client/schemas/routineSchema.ts": {
+			"source": "e9c2cd5dff95aeba6a8c471de614dfe6ef14e62b63a3c19c46bfd6ce3c55ed99",
+			"output": "224c4561c1cb8d7aed1347fa0175ed1f05e67289482bca5ba666d397ef0995f3"
+		},
+		"src/generated/client/schemas/setSchema.ts": {
+			"source": "acdbc2394fd109f43c464b05c26f187eafe5120154623dd2866c2d207190ed93",
+			"output": "dd64ed15d9e2ecb36a626bbd510f9c7c47744840001979cdcedb3ad5a106aae8"
+		},
+		"src/generated/client/schemas/updatedWorkoutSchema.ts": {
+			"source": "c59325bccdda99475f8e991138b1e219ef07f91a23778c36027534fc17cdde6e",
+			"output": "09d4e818ffed216d1735a1d9a8dde19c434254a07722cfa2b40bc6ce60b4cb44"
+		},
+		"src/generated/client/schemas/userInfoResponseSchema.ts": {
+			"source": "13f475cfa8d926a4d512825211acda0a32006b99addc1239005505d12ec11fa7",
+			"output": "4bcdf7ac635bde19cdace41998e597267ed4d0d4fc1df67b87fc8f13c7451ece"
+		},
+		"src/generated/client/schemas/userInfoSchema.ts": {
+			"source": "744fa80001e790128b20ff8f84ec8340e430dd5a7184f20f9338a3b26f528d2b",
+			"output": "d316b1083769120c21e3ec4c375b325229ddc6153a731499daddfb8695f42a5a"
+		},
+		"src/generated/client/schemas/workoutMediaSchema.ts": {
+			"source": "3c336e01ac203e846e8903923ad1e32056c8957a3c35cab1953e97b85818a3d4",
+			"output": "de517eb0c63ae5ad4fa46e8fa56dfdc386cb1023364a26b00c93906165ade55e"
+		},
+		"src/generated/client/schemas/workoutSchema.ts": {
+			"source": "6ad5a84123ecce47f725c49f14f9c33e649130d6bcdb9d4cb6d48bfd61d267df",
+			"output": "b6dbf288b2a99497e1fb559378fb0cf86944f6363c0e51ce782c0e2252e605da"
+		},
+		"src/generated/client/types/BodyMeasurement.ts": {
+			"source": "b21b2a8f873fd0c1fc1606ec438a90d32c03e49b60ff6ddabc9fab77b0159955",
+			"output": "6fcbc4472ba7b133f121e3cf74f4d8d8492de4f917d47605ae8ec0a8b2b853d2"
+		},
+		"src/generated/client/types/CreateCustomExerciseRequestBody.ts": {
+			"source": "d268b3e07153f8eef920cecb09cfa4e51aa1ff149cf0a51d74f9f0052522a948",
+			"output": "475783edc057fa0fcc9329a4403f64e2ec0392260268dfe244af9601d679966e"
+		},
+		"src/generated/client/types/CustomExerciseType.ts": {
+			"source": "24fac8b57cd358410208ae436a52291af228df52d66db7bc6c9b87714cc3aabd",
+			"output": "bdcabc397a25b22e2af2642df27776177bbb228239ccfc2c4d7599d4c067f53d"
+		},
+		"src/generated/client/types/DeletedWorkout.ts": {
+			"source": "95102a3d7eb57936133930f6a1012d7be38d122f7b1cee8159f6baec5c28bd9e",
+			"output": "9f1614489f358d8be6459b59cc9c98c82338c0f2513f28eddc971f7f5215b6dd"
+		},
+		"src/generated/client/types/EquipmentCategory.ts": {
+			"source": "c2ef1883fe481293966e17563b67046c7c46dfd720df9a56b1d68bd53d7ea4de",
+			"output": "268d9dbdf7de11d3cb3ee7069133230b6085d9f9f892c20e684d03bbc16eb054"
+		},
+		"src/generated/client/types/Exercise.ts": {
+			"source": "6948a6b30b40f35bd14e4e0e0a9aa99673293bbd9ef35d85a3de5b4b16fa5feb",
+			"output": "f17709217d409c0aff9ceaecf8726aa2a6f4ee4beefcb9fc36b46451b3ba9298"
+		},
+		"src/generated/client/types/ExerciseHistoryEntry.ts": {
+			"source": "d7888de33725a8a273dfdacd5c268a87451b3d78af5e75f4f0e1847e57380227",
+			"output": "60d5606310e0d6523aef20fd7ca4800bc50199b604e05a3db744b09fb318cfcb"
+		},
+		"src/generated/client/types/ExerciseTemplate.ts": {
+			"source": "5e330e26c50151845cb42c28b8fc607e1e6a3dd559fd45832f84119aa2e2926a",
+			"output": "2da330082a2becfddd1d7423a033de834c95c86c935f2f2f050d15a66150c646"
+		},
+		"src/generated/client/types/MuscleGroup.ts": {
+			"source": "11b8d555e15229cf30d62bc0a2c7e7bee56ca3b278bee75ec5da0d8067c63351",
+			"output": "098524b06f8de3d087558d4dd3b53a7dc4ac1c816655c8f1f8b37132096e5940"
+		},
+		"src/generated/client/types/PaginatedWorkoutEvents.ts": {
+			"source": "30e1c95d91cad990da8bfe569a060d03bd59ae39d845ac5448f59004af9796ec",
+			"output": "eaeee7116f2b62b58ea224bf30dd06d9dd56f2c286b128e87c9a70e0e1bbd06e"
+		},
+		"src/generated/client/types/PostRoutineFolderRequestBody.ts": {
+			"source": "75b8836e06a181d3dbdfd0505a6a06f11ba1328e256ab85eb63acd1e1633e2c3",
+			"output": "c44de1af504a27451abd9869499862c31b85b8c413044820fcd5a9d6c9ca1d26"
+		},
+		"src/generated/client/types/PostRoutinesRequestBody.ts": {
+			"source": "1b43ba43f3784525f67b29c2c0c30ecc45925bae18192d34c9feff34c4b8c750",
+			"output": "be81148c97df71b5c2091814c0cd013bfaa77500981062776a7dbb936a6586d1"
+		},
+		"src/generated/client/types/PostRoutinesRequestExercise.ts": {
+			"source": "946df7ab473b2b8645f46f3a125c302350e31d2d91529d0538063e74ad9ba76f",
+			"output": "67793c81be8e999b33873c3625e2f27b9f828ca3a74c80758cc772a7a8f52961"
+		},
+		"src/generated/client/types/PostRoutinesRequestSet.ts": {
+			"source": "dfac31b8e796ce03f4ff06f8efae0f5e41058cda85a4a8b20d6174f40ec6f8a8",
+			"output": "c33213ecdcb0a43e045517b40cde40c3a2b1cf6df4b4d47db07ab70930ee4ef6"
+		},
+		"src/generated/client/types/PostWorkoutsRequestBody.ts": {
+			"source": "9b310a04a46c70a9306ab4989f938caa6b4f5d42c7501fd6df555fa940518a9b",
+			"output": "1b94b65d89eaa02260d355025bc5d89fd3385f52394c755a5ea4bc38b5ad1016"
+		},
+		"src/generated/client/types/PostWorkoutsRequestExercise.ts": {
+			"source": "78237ba20fac62b3594d82f8fb6b71cb7d371913ec08815f1591d4a9f178044a",
+			"output": "177c8693039abc32fc7d0210cbbb0cab4f7f11e5edd9da219bfeae8fe6ddaad2"
+		},
+		"src/generated/client/types/PostWorkoutsRequestSet.ts": {
+			"source": "c868dc73e607fe2715abaf8a1fef0c4563f3d516407a66b163a713f6098810f0",
+			"output": "5def46b74b1bceae1500e1a8f5d7b8a396b509eb7b9009da4d6bd05966797660"
+		},
+		"src/generated/client/types/PutBodyMeasurement.ts": {
+			"source": "f5a8f48a85a3cf4fbb3acdb667b066e4a65ff3c5d690d533a7344e0e0f8871a9",
+			"output": "2bd1acb6e012580b64a0e2880bdd50f0e303c8ffea5959b42686729bdfc58fb7"
+		},
+		"src/generated/client/types/PutRoutinesRequestBody.ts": {
+			"source": "494cb0b938d76ce775fbd5a0b53e8279e6ff8c2faa1db4d6db0c693ddb82ee82",
+			"output": "0a39484747c92d178df3e14f7069d692b72adccb9a31f917beb7f918e2a57197"
+		},
+		"src/generated/client/types/PutRoutinesRequestExercise.ts": {
+			"source": "789388303636fd8cdee9cbe683e548c73626259de915746113ffd15ad729a73f",
+			"output": "10fb42763fb91902a4978e70c4eb73584483031db2a8805f9ed6aeb19634781c"
+		},
+		"src/generated/client/types/PutRoutinesRequestSet.ts": {
+			"source": "d68dbac484eb9a6dfa0ea2a781ebdd0fbb7c2bc533602d76ea521368968ea0b9",
+			"output": "1714b2dccc5699fa0e97ef7819fffa64fcbf9cf5332ec522418eae99a10b2fe4"
+		},
+		"src/generated/client/types/Routine.ts": {
+			"source": "33679c6ad1f77fadbc349cc4aa5c1a5854264e8003eace15e5a68a5662473bd2",
+			"output": "d39b3184c9d03b75cc0c68ce057c9b41c3c3b99b456159be2c9b41c13b84387a"
+		},
+		"src/generated/client/types/RoutineFolder.ts": {
+			"source": "d89548e180df9614c67ee2f4c583e59cd7b16c38e7db84a83b70dcd96aade6c4",
+			"output": "5fed92b003e0d7cd8e81cb1b646163299c0ae5d7b0ac72345a67af1ab3586833"
+		},
+		"src/generated/client/types/Set.ts": {
+			"source": "4828b76002c325b8600473adad4dace5aa87ac23864755bb8308c8170ca2f453",
+			"output": "bec2c67dab6df5463624e4da133ede7451ce68c32c6a7cb2a2abcf6f0daad752"
+		},
+		"src/generated/client/types/UpdatedWorkout.ts": {
+			"source": "de50f967d31996893241ecf6add0e5b7cb2ca5fa078e2618da1eb4f9f8e057fe",
+			"output": "9e2bfc33104cc6d1bbc2f59b4cb83f2701d41bd4a329fe69b51ae1906237fcab"
+		},
+		"src/generated/client/types/UserInfo.ts": {
+			"source": "ed9b979b3495d2c6834e5a13bfa0a9249803fbc8a88a3f59b997dd89388f28f9",
+			"output": "c538ab3ed64e3072cdc3e81025bbb54b1e6d9c8edb6871581024c64a106f8248"
+		},
+		"src/generated/client/types/UserInfoResponse.ts": {
+			"source": "0a3ae2808eb128af73c217d4fc96083a622f9cbf98fc7fc7969fbea1fabf0ae2",
+			"output": "8e8f54bda8b500585a1f674f12c469cf73c049ecb66fb52a6f18ff41a6247101"
+		},
+		"src/generated/client/types/Workout.ts": {
+			"source": "867acb71a2dffe3e8f244185e121b2c75d080ed5fb3b039944ef4ae7c3288063",
+			"output": "9ea8cfb4245e1345a393c1559c329df86d17acf40bcd7f4cd9e9d3937606373b"
+		},
+		"src/generated/client/types/WorkoutMedia.ts": {
+			"source": "49397568d98d6a39c4018daafac7c0a0b10516117c41f5db762fd19f7e72de17",
+			"output": "4b6746d1c9bce66cfd11b4ad66f099ad7a566c1febbeb0c9765e1ad6bd6fc0a3"
+		},
+		"src/generated/client/types/index.ts": {
+			"source": "f00a2d6df0aae036e5f7440ac5580d9fd2efbd6eaf5fd0675d20c37bef0148f2",
+			"output": "6d95c302cc3b282a661dbc6148769506e2b84084b4ff8ed48bb85fbc6e21c5bd"
+		},
+		"src/generated/index.ts": {
+			"source": "da200ab51f8c90b5d7140c60b92ee954ea15eb5213a3685c138b8e725319492c",
+			"output": "8f976945b0b64ca5d730711973cc0198051a3cf10d0d0a2c327dce0cd170da87"
+		}
+	}
+}

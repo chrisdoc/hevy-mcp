@@ -4,34 +4,54 @@
  */
 
 import type { Options, Unwrappable, RequestResult } from "../../.kubb/client";
-import type {
-  PostV1ExerciseTemplatesOptions,
-  PostV1ExerciseTemplatesResponses,
-} from "../types/PostV1ExerciseTemplates";
-import { client, withUnwrap } from "../../.kubb/client";
+import type { CreateCustomExerciseRequestBody } from "../types/CreateCustomExerciseRequestBody";
+import {
+  client,
+  withUnwrap,
+  resolveThrowOnError,
+  securitySchemes,
+} from "../../.kubb/client";
+
+type PostV1ExerciseTemplatesResponses = {
+  "200": {
+    id?: number;
+  };
+  "400": {
+    error?: string;
+  };
+  "403": {
+    error?: string;
+    message?: string;
+  };
+};
 
 /**
+ * `POST /v1/exercise_templates`
  * @summary Create a new custom exercise template.
- * {@link /v1/exercise_templates}
  */
 export function postV1ExerciseTemplates<ThrowOnError extends boolean = true>(
-  options: Options<PostV1ExerciseTemplatesOptions, ThrowOnError>,
+  options: Options<
+    {
+      body: CreateCustomExerciseRequestBody;
+      path?: never;
+      query?: never;
+      headers?: never;
+    },
+    ThrowOnError
+  >,
 ): Unwrappable<RequestResult<PostV1ExerciseTemplatesResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
-  return withUnwrap(
-    request({
+  return withUnwrap<
+    RequestResult<PostV1ExerciseTemplatesResponses, ThrowOnError>
+  >(
+    apiClient<PostV1ExerciseTemplatesResponses, ThrowOnError>({
       method: "POST",
       url: "/v1/exercise_templates",
-      security: [
-        { type: "apiKey", name: "api-key", in: "header" },
-        { type: "http", scheme: "bearer" },
-      ],
+      security: [securitySchemes.apiKey, securitySchemes.oauth],
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
-    }) as Promise<
-      RequestResult<PostV1ExerciseTemplatesResponses, ThrowOnError>
-    >,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
+    }),
   );
 }
