@@ -1,9 +1,0 @@
-work on this issue https://github.com/chrisdoc/hevy-mcp/issues/1305
-
----
-
-use cf cli
-
----
-
-yes do 1 and 2

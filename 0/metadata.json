@@ -1,9 +1,9 @@
 {
-  "cli_version": "0.13.6",
+  "cli_version": "0.12.2",
   "checkpoint_id": "01M9FN5301G4GA2PW06C2NP35M",
   "session_id": "29f80131-60db-4ffb-a1fe-a33cb982b45f",
   "strategy": "manual-commit",
-  "created_at": "2026-12-10T09:39:36.659595Z",
+  "created_at": "2026-12-10T09:39:37.603878Z",
   "branch": "fix/issue-1305-oauth-authorize-diagnostics",
   "checkpoints_count": 2,
   "save_step_count": 2,
@@ -11,20 +11,8 @@
   "agent": "Antigravity",
   "model": "gemini-4-neon-high",
   "turn_id": "70d88da5718d",
-  "token_usage": {
-    "input_tokens": 571234,
-    "cache_creation_tokens": 0,
-    "cache_read_tokens": 15008593,
-    "output_tokens": 80796,
-    "api_call_count": 80
-  },
-  "session_token_usage": {
-    "input_tokens": 571234,
-    "cache_creation_tokens": 0,
-    "cache_read_tokens": 15008593,
-    "output_tokens": 80796,
-    "api_call_count": 80
-  },
+  "checkpoint_transcript_start": 222,
+  "transcript_lines_at_start": 222,
   "redaction": {
     "replacements": 108,
     "layers": {
