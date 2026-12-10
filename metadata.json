@@ -1,0 +1,37 @@
+{
+  "cli_version": "0.13.6",
+  "checkpoint_id": "01M9FN5301G4GA2PW06C2NP35M",
+  "strategy": "manual-commit",
+  "branch": "fix/issue-1305-oauth-authorize-diagnostics",
+  "checkpoints_count": 2,
+  "files_touched": null,
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 571234,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 15008593,
+    "output_tokens": 80796,
+    "api_call_count": 80
+  },
+  "redaction": {
+    "replacements": 108,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 8,
+      "credentialed_uri": 0,
+      "entropy": 100,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
