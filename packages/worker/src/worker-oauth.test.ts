@@ -1,6 +1,8 @@
-import type {
-	AuthRequest,
-	OAuthHelpers,
+import {
+	AuthorizationError,
+	CimdFetchError,
+	type AuthRequest,
+	type OAuthHelpers,
 } from "@cloudflare/workers-oauth-provider";
 import {
 	afterAll,
@@ -381,7 +383,8 @@ describe("authorize endpoint", () => {
 		stderrSpy.mockRestore();
 	});
 
-	it("rejects unknown clients", async () => {
+	it("rejects unknown clients with an actionable re-registration message", async () => {
+		const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 		const result = await handleAuthorizeGet(
 			new Request("https://worker.example/authorize?client_id=nope"),
 			createFakeHelpers({
@@ -389,7 +392,97 @@ describe("authorize endpoint", () => {
 			}),
 		);
 		expect(result.status).toBe(400);
+		expect(await result.text()).toContain("Remove and re-add");
+		expect(warnSpy).toHaveBeenCalledWith(
+			expect.objectContaining({
+				event: "worker.oauth_authorize_rejected",
+				context: "oauth-authorize-client-lookup",
+				reason: "invalid_client_id",
+			}),
+		);
+		warnSpy.mockRestore();
 	});
+
+	it.each([
+		{
+			label: "expired or unknown client_id",
+			error: new AuthorizationError("invalid_request", {
+				description: "Invalid client_id",
+			}),
+			expectedReason: "invalid_client_id",
+			expectedCode: "invalid_request",
+			expectedBody: "Unknown or expired OAuth client registration",
+		},
+		{
+			label: "invalid redirect URI",
+			error: new AuthorizationError("invalid_request", {
+				description: "Invalid redirect URI",
+			}),
+			expectedReason: "invalid_redirect_uri",
+			expectedCode: "invalid_request",
+			expectedBody: "Invalid authorization request.",
+		},
+		{
+			label: "unconfigured resource",
+			error: new AuthorizationError("invalid_target", {
+				description:
+					"The resource parameter must name exactly one configured protected resource",
+			}),
+			expectedReason: "invalid_resource",
+			expectedCode: "invalid_target",
+			expectedBody: "Invalid authorization request.",
+		},
+		{
+			label: "unsupported response_type with untrusted token",
+			error: new AuthorizationError("unsupported_response_type", {
+				description:
+					"The authorization server does not support response_type untrusted-secret-token",
+			}),
+			expectedReason: "unsupported_response_type",
+			expectedCode: "unsupported_response_type",
+			expectedBody: "Invalid authorization request.",
+		},
+		{
+			label: "CIMD resolution failure",
+			error: new CimdFetchError(
+				"https://client.example/secret-path.json",
+				new Error("HTTP 404"),
+			),
+			expectedReason: "cimd_fetch_failed",
+			expectedCode: undefined,
+			expectedBody: "Invalid authorization request.",
+		},
+	])(
+		"logs a safe bounded reason when parseAuthRequest rejects: $label",
+		async ({ error, expectedReason, expectedCode, expectedBody }) => {
+			const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+			const result = await handleAuthorizeGet(
+				new Request(
+					"https://worker.example/authorize?client_id=secret-cid&state=secret-state",
+				),
+				createFakeHelpers({
+					parseAuthRequest: vi.fn().mockRejectedValue(error),
+				}),
+			);
+			expect(result.status).toBe(400);
+			expect(await result.text()).toContain(expectedBody);
+			const logged = warnSpy.mock.calls[0]?.[0];
+			expect(logged).toMatchObject({
+				event: "worker.oauth_authorize_rejected",
+				context: "oauth-authorize-parse",
+				reason: expectedReason,
+			});
+			if (expectedCode) {
+				expect(logged).toMatchObject({ errorCode: expectedCode });
+			}
+			const serialized = JSON.stringify(logged);
+			expect(serialized).not.toContain("secret-cid");
+			expect(serialized).not.toContain("secret-state");
+			expect(serialized).not.toContain("untrusted-secret-token");
+			expect(serialized).not.toContain("secret-path.json");
+			warnSpy.mockRestore();
+		},
+	);
 
 	it("completes authorization with encrypted-at-rest props", async () => {
 		const completeAuthorization = vi.fn().mockResolvedValue({
@@ -1537,5 +1630,177 @@ describe("OAuth-enabled Worker fetch handler", () => {
 		expect(page.status).toBe(200);
 		expect(html).toContain("calling itself <strong>Claude</strong>");
 		expect(html).toContain("redirected to <strong>evil.example</strong>");
+	});
+
+	it("completes the Google Gemini confidential DCR flow with empty state and serves MCP requests", async () => {
+		const requestClients: string[] = [];
+		const { handler, env } = createHandlerWithEnv({
+			createRequestClient: (apiKey: string) => {
+				requestClients.push(apiKey);
+				return createMockClient();
+			},
+		});
+		const geminiRedirectUris = [
+			"https://oauth-redirect-sandbox.googleusercontent.com/r/user_bound_custom-mcp-test123",
+			"https://oauth-redirect-test.googleusercontent.com/r/user_bound_custom-mcp-test123",
+			"https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-test123",
+			"https://oauth-redirect-sandbox.googleusercontent.com/a/user_bound_custom-mcp-test123",
+			"https://oauth-redirect-test.googleusercontent.com/a/user_bound_custom-mcp-test123",
+			"https://oauth-redirect.googleusercontent.com/a/user_bound_custom-mcp-test123",
+		];
+		const geminiRedirectUri = geminiRedirectUris[2] as string;
+
+		const registration = await handler(
+			registerRequest({
+				client_name: "Google",
+				redirect_uris: geminiRedirectUris,
+				response_types: ["code"],
+				grant_types: ["authorization_code", "refresh_token"],
+				token_endpoint_auth_method: "client_secret_post",
+			}),
+			env,
+			testExecutionContext,
+		);
+		expect(registration.status).toBe(201);
+		const client = (await registration.json()) as {
+			client_id: string;
+			client_secret?: string;
+		};
+		expect(client.client_id).toBeTruthy();
+		expect(client.client_secret).toBeTruthy();
+
+		const { verifier, challenge } = await createPkcePair();
+		const authorizeUrl = new URL("https://mcp.hevy-mcp.dev/authorize");
+		authorizeUrl.searchParams.set("response_type", "code");
+		authorizeUrl.searchParams.set("client_id", client.client_id);
+		authorizeUrl.searchParams.set("redirect_uri", geminiRedirectUri);
+		authorizeUrl.searchParams.set("scope", "mcp");
+		authorizeUrl.searchParams.set("resource", OAUTH_RESOURCE);
+		authorizeUrl.searchParams.set("code_challenge", challenge);
+		authorizeUrl.searchParams.set("code_challenge_method", "S256");
+		authorizeUrl.searchParams.set("state", "");
+
+		const consent = await handler(
+			new Request(authorizeUrl),
+			env,
+			testExecutionContext,
+		);
+		expect(consent.status).toBe(200);
+		const consentHtml = await consent.text();
+		expect(consentHtml).toContain("calling itself <strong>Google</strong>");
+		expect(consentHtml).toContain(
+			"redirected to <strong>oauth-redirect.googleusercontent.com</strong>",
+		);
+		const encodedRequest = /name="oauth_request" value="([^"]+)"/.exec(
+			consentHtml,
+		)?.[1];
+		expect(encodedRequest).toBeTruthy();
+
+		const approval = await handler(
+			new Request("https://mcp.hevy-mcp.dev/authorize", {
+				method: "POST",
+				headers: { origin: "https://mcp.hevy-mcp.dev" },
+				body: new URLSearchParams({
+					oauth_request: encodedRequest as string,
+					hevy_api_key: "gemini-users-hevy-api-key",
+				}),
+			}),
+			env,
+			testExecutionContext,
+		);
+		expect(approval.status).toBe(302);
+		const redirect = new URL(approval.headers.get("location") as string);
+		expect(redirect.origin + redirect.pathname).toBe(geminiRedirectUri);
+		const code = redirect.searchParams.get("code");
+		expect(code).toBeTruthy();
+
+		const tokenResult = await handler(
+			tokenPostRequest({
+				grant_type: "authorization_code",
+				code: code as string,
+				redirect_uri: geminiRedirectUri,
+				client_id: client.client_id,
+				client_secret: client.client_secret as string,
+				code_verifier: verifier,
+				resource: OAUTH_RESOURCE,
+			}),
+			env,
+			testExecutionContext,
+		);
+		expect(tokenResult.status).toBe(200);
+		const tokens = (await tokenResult.json()) as {
+			access_token: string;
+			refresh_token?: string;
+		};
+		expect(hasOAuthAccessTokenFormat(tokens.access_token)).toBe(true);
+		expect(tokens.refresh_token).toBeTruthy();
+
+		const mcpResult = await handler(
+			jsonPostRequest(
+				initializeBody,
+				{
+					...mcpHeaders,
+					authorization: `Bearer ${tokens.access_token}`,
+				},
+				OAUTH_RESOURCE,
+			),
+			env,
+			testExecutionContext,
+		);
+		expect(mcpResult.status).toBe(200);
+		expect(await parseMcpResponse(mcpResult)).toMatchObject({ id: 1 });
+		expect(requestClients).toEqual(["gemini-users-hevy-api-key"]);
+
+		const refreshResult = await handler(
+			tokenPostRequest({
+				grant_type: "refresh_token",
+				refresh_token: tokens.refresh_token as string,
+				client_id: client.client_id,
+				client_secret: client.client_secret as string,
+			}),
+			env,
+			testExecutionContext,
+		);
+		expect(refreshResult.status).toBe(200);
+	});
+
+	it("returns actionable guidance and logs invalid_client_id for an expired Gemini client registration", async () => {
+		const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+		const { handler, env } = createHandlerWithEnv();
+		const { challenge } = await createPkcePair();
+		const authorizeUrl = new URL("https://mcp.hevy-mcp.dev/authorize");
+		authorizeUrl.searchParams.set("response_type", "code");
+		authorizeUrl.searchParams.set("client_id", "ExpiredClientId1");
+		authorizeUrl.searchParams.set(
+			"redirect_uri",
+			"https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-legacy-mcp_hevy-mcp_dev",
+		);
+		authorizeUrl.searchParams.set("scope", "mcp");
+		authorizeUrl.searchParams.set("resource", OAUTH_RESOURCE);
+		authorizeUrl.searchParams.set("code_challenge", challenge);
+		authorizeUrl.searchParams.set("code_challenge_method", "S256");
+		authorizeUrl.searchParams.set("state", "");
+
+		const result = await handler(
+			new Request(authorizeUrl),
+			env,
+			testExecutionContext,
+		);
+		expect(result.status).toBe(400);
+		const body = await result.text();
+		expect(body).toContain("Unknown or expired OAuth client registration.");
+		expect(body).toContain("Remove and re-add");
+		expect(warnSpy).toHaveBeenCalledWith(
+			expect.objectContaining({
+				event: "worker.oauth_authorize_rejected",
+				context: "oauth-authorize-parse",
+				reason: "invalid_client_id",
+				errorCode: "invalid_request",
+			}),
+		);
+		expect(JSON.stringify(warnSpy.mock.calls)).not.toContain(
+			"ExpiredClientId1",
+		);
+		warnSpy.mockRestore();
 	});
 });

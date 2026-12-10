@@ -2,6 +2,8 @@
 
 import {
 	type AuthRequest,
+	AuthorizationError,
+	CimdFetchError,
 	OAuthProvider,
 	type OAuthHelpers,
 } from "@cloudflare/workers-oauth-provider";
@@ -35,6 +37,9 @@ export type HevyApiKeyValidation = "valid" | "invalid";
 type HevyOAuthValidation = HevyApiKeyValidation | "config-error";
 
 const WORKER_CONFIGURATION_ERROR = "Worker configuration error";
+const EXPIRED_OR_UNKNOWN_CLIENT_MESSAGE =
+	"Unknown or expired OAuth client registration. Remove and re-add the " +
+	"Hevy MCP connector in your client to re-register, then try again.";
 
 /**
  * Hevy-specific behavior injected by the Worker entrypoint so this module
@@ -340,6 +345,99 @@ function jsonConfigErrorResponse(): Response {
 	);
 }
 
+type AuthorizeRejectionReason =
+	| "invalid_client_id"
+	| "missing_client_id"
+	| "invalid_redirect_uri"
+	| "invalid_resource"
+	| "missing_response_type"
+	| "unsupported_response_type"
+	| "unauthorized_client"
+	| "invalid_pkce"
+	| "unconfigured_endpoint"
+	| "cimd_fetch_failed"
+	| "invalid_request"
+	| "unexpected_error";
+
+interface AuthorizeParseRejection {
+	reason: AuthorizeRejectionReason;
+	errorCode?: string;
+	message: string;
+}
+
+function classifyAuthorizeParseError<T>(error: T): AuthorizeParseRejection {
+	if (error instanceof CimdFetchError) {
+		return {
+			reason: "cimd_fetch_failed",
+			message: "Invalid authorization request.",
+		};
+	}
+	if (error instanceof AuthorizationError) {
+		if (error.description === "Invalid client_id") {
+			return {
+				reason: "invalid_client_id",
+				errorCode: error.code,
+				message: EXPIRED_OR_UNKNOWN_CLIENT_MESSAGE,
+			};
+		}
+		let reason: AuthorizeRejectionReason = "invalid_request";
+		if (error.description === "client_id is required") {
+			reason = "missing_client_id";
+		} else if (error.description === "Invalid redirect URI") {
+			reason = "invalid_redirect_uri";
+		} else if (error.code === "invalid_target") {
+			reason = "invalid_resource";
+		} else if (error.description === "response_type is required") {
+			reason = "missing_response_type";
+		} else if (error.code === "unsupported_response_type") {
+			reason = "unsupported_response_type";
+		} else if (error.code === "unauthorized_client") {
+			reason = "unauthorized_client";
+		} else if (
+			error.description.includes("PKCE") ||
+			error.description.includes("code_challenge")
+		) {
+			reason = "invalid_pkce";
+		} else if (error.description.includes("unconfigured endpoint")) {
+			reason = "unconfigured_endpoint";
+		}
+		return {
+			reason,
+			errorCode: error.code,
+			message: "Invalid authorization request.",
+		};
+	}
+	return {
+		reason: "unexpected_error",
+		message: "Invalid authorization request.",
+	};
+}
+
+interface OAuthAuthorizeRejectedLog {
+	event: "worker.oauth_authorize_rejected";
+	context: "oauth-authorize-parse" | "oauth-authorize-client-lookup";
+	reason: AuthorizeRejectionReason;
+	errorCode?: string;
+}
+
+function logOAuthAuthorizeRejection<T>(
+	context: "oauth-authorize-parse" | "oauth-authorize-client-lookup",
+	rejection: AuthorizeParseRejection,
+	error?: T,
+): void {
+	const base: OAuthAuthorizeRejectedLog = {
+		event: "worker.oauth_authorize_rejected",
+		context,
+		reason: rejection.reason,
+	};
+	if (rejection.errorCode) base.errorCode = rejection.errorCode;
+	if (rejection.reason === "unexpected_error") {
+		console.warn({ ...base, ...createSafeErrorDiagnostic(error) });
+		return;
+	}
+	console.warn(base);
+}
+
 export async function handleAuthorizeGet(
 	request: Request,
 	helpers: OAuthHelpers,
@@ -347,8 +445,10 @@ export async function handleAuthorizeGet(
 	let parsedRequest: AuthRequest;
 	try {
 		parsedRequest = await helpers.parseAuthRequest(request);
-	} catch {
-		return authorizeErrorResponse("Invalid authorization request.", 400);
+	} catch (error) {
+		const rejection = classifyAuthorizeParseError(error);
+		logOAuthAuthorizeRejection("oauth-authorize-parse", rejection, error);
+		return authorizeErrorResponse(rejection.message, 400);
 	}
 	const authRequest = validateAuthRequest(parsedRequest);
 	if (!authRequest) {
@@ -360,7 +460,11 @@ export async function handleAuthorizeGet(
 	}
 	const client = await helpers.lookupClient(authRequest.clientId);
 	if (!client) {
-		return authorizeErrorResponse("Unknown OAuth client.", 400);
+		logOAuthAuthorizeRejection("oauth-authorize-client-lookup", {
+			reason: "invalid_client_id",
+			message: EXPIRED_OR_UNKNOWN_CLIENT_MESSAGE,
+		});
+		return authorizeErrorResponse(EXPIRED_OR_UNKNOWN_CLIENT_MESSAGE, 400);
 	}
 	return htmlResponse(
 		renderAuthorizePage({
@@ -393,7 +497,11 @@ export async function handleAuthorizePost<Env>(
 	}
 	const client = await helpers.lookupClient(authRequest.clientId);
 	if (!client) {
-		return authorizeErrorResponse("Unknown OAuth client.", 400);
+		logOAuthAuthorizeRejection("oauth-authorize-client-lookup", {
+			reason: "invalid_client_id",
+			message: EXPIRED_OR_UNKNOWN_CLIENT_MESSAGE,
+		});
+		return authorizeErrorResponse(EXPIRED_OR_UNKNOWN_CLIENT_MESSAGE, 400);
 	}
 	const clientName = client.clientName?.trim() || client.clientId;
 	const rerender = (error: string, status: number): Response =>
