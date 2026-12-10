@@ -1,5 +1,11 @@
 # @hevy-mcp/worker
 
+## 0.3.15
+
+### Patch Changes
+
+- [#1311](https://github.com/chrisdoc/hevy-mcp/pull/1311) [`c877724`](https://github.com/chrisdoc/hevy-mcp/commit/c87772453fbc42f52c520309a5d40c51add3bfe0) Thanks [@chrisdoc](https://github.com/chrisdoc)! - Log safe bounded rejection reasons when OAuth `/authorize` requests fail validation, return actionable re-registration guidance for unknown or expired OAuth client IDs, and add regression coverage for Google Gemini's confidential DCR OAuth flow.
+
 ## 0.3.14
 
 ### Patch Changes
