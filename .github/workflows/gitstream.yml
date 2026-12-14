@@ -40,7 +40,7 @@ jobs:
     name: gitStream workflow automation
     steps:
       - name: Evaluate Rules
-        uses: linear-b/gitstream-github-action@57ef05dd8b1afd3b149e2186e5e612ca05a9b980 # 2.0.282
+        uses: linear-b/gitstream-github-action@360df5c7a5dd396dfd1d1a3fb7ccad2432018212 # 2.0.284
         id: rules-engine
         with:
           full_repository: ${{ github.event.inputs.full_repository }}
