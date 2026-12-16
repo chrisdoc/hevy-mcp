@@ -1,5 +1,6 @@
 /// <reference types="@cloudflare/workers-types" />
 
+import type { HevyOAuthAppEnv } from "./worker-hevy-oauth.js";
 import { z } from "zod";
 
 function isObjectLike<T>(value: T): value is T & object {
@@ -52,7 +53,7 @@ export const CORS_ALLOWED_HEADERS =
 	"Authorization, Content-Type, Accept, MCP-Protocol-Version";
 export const CORS_ALLOWED_METHODS = "POST, OPTIONS";
 
-export interface WorkerEnv {
+export interface WorkerEnv extends HevyOAuthAppEnv {
 	// Trusted deployment/test binding; invalid values fail closed before auth.
 	HEVY_API_BASE_URL?: string;
 	// Optional comma-separated exact-origin override. When omitted, the known

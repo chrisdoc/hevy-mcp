@@ -12,7 +12,8 @@ interface WorkerObservability {
 interface WorkerEnvironmentBindings {
 	[key: string]:
 		| ReturnType<typeof bindings.kv>
-		| ReturnType<typeof bindings.text>;
+		| ReturnType<typeof bindings.text>
+		| ReturnType<typeof bindings.secret>;
 	OAUTH_KV: ReturnType<typeof bindings.kv>;
 }
 
@@ -65,6 +66,19 @@ export default defineConfig({
 				);
 		}
 		if (oauthResource) env.OAUTH_RESOURCE = bindings.text(oauthResource);
+		// Local development only: `worker:dev:oauth` runs `cf dev` under
+		// varlock, which puts the Hevy OAuth app credentials from 1Password in
+		// the process environment. Declared secrets take their local values from
+		// there (or from `.dev.vars`, which wins when present). Deployed Workers
+		// get them as Worker secrets instead; see `worker:oauth-secrets:push`.
+		if (
+			environment === "development" &&
+			process.env.HEVY_OAUTH_CLIENT_ID?.trim() &&
+			process.env.HEVY_OAUTH_CLIENT_SECRET?.trim()
+		) {
+			env.HEVY_OAUTH_CLIENT_ID = bindings.secret();
+			env.HEVY_OAUTH_CLIENT_SECRET = bindings.secret();
+		}
 		if (environment === "preview")
 			env.MCP_DISABLE_ORIGIN_CHECK = bindings.text("true");
 		return {

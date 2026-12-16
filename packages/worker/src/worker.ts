@@ -16,6 +16,7 @@ import {
 	createHevyOAuthProvider,
 	hasOAuthAccessTokenFormat,
 	type HevyApiKeyValidation,
+	type HevyCredential,
 	type HevyOAuthWorker,
 	WORKER_INVOCATION_TIMEOUT_MS,
 } from "./worker-oauth.js";
@@ -191,9 +192,10 @@ function requireExecutionContext(
 interface WorkerDependencies {
 	createValidationClient?: (apiKey: string, baseUrl: string) => HevyClient;
 	createRequestClient?: (
-		apiKey: string,
+		credential: string,
 		baseUrl: string,
 		onLog: HevyClientFactoryContext["onLog"],
+		credentialKind?: HevyCredential["kind"],
 	) => HevyClient;
 	createServer?: (
 		createClient: CreateHevyMcpServerOptions["createClient"],
@@ -209,6 +211,8 @@ interface WorkerDependencies {
 	createFeedbackRecorder?: (
 		env: WorkerEnv,
 	) => CreateHevyMcpServerOptions["feedbackRecorder"];
+	/** Fetch for Hevy's OAuth token endpoint (code exchange and refresh). */
+	fetchHevyToken?: typeof globalThis.fetch;
 }
 
 type ResolvedWorkerDependencies = Required<WorkerDependencies>;
@@ -259,11 +263,14 @@ function createDefaultValidationClient(
 }
 
 function createDefaultRequestClient(
-	apiKey: string,
+	credential: string,
 	baseUrl: string,
 	onLog: HevyClientFactoryContext["onLog"],
+	credentialKind: HevyCredential["kind"] = "api-key",
 ): HevyClient {
-	return createHevyClient({ apiKey, baseUrl, onLog });
+	return credentialKind === "oauth"
+		? createHevyClient({ accessToken: credential, baseUrl, onLog })
+		: createHevyClient({ apiKey: credential, baseUrl, onLog });
 }
 
 async function createDefaultServer(
@@ -359,12 +366,15 @@ function resolveWorkerDependencies(
 					fetch,
 					env.HEVY_MCP_TELEMETRY !== "0",
 				)),
+		fetchHevyToken:
+			dependencies.fetchHevyToken ??
+			((input, init) => globalThis.fetch(input, init)),
 	};
 }
 
 async function serveMcpRequest(
 	request: Request,
-	apiKey: string,
+	credential: HevyCredential,
 	hevyApiBaseUrl: string,
 	dependencies: ResolvedWorkerDependencies,
 	deadline: number,
@@ -376,7 +386,10 @@ async function serveMcpRequest(
 		if (!feedbackOnly) {
 			const geography = getCloudflareGeography(request);
 			observer = dependencies.createObserver({
-				userHash: await createWorkerUserHash(apiKey),
+				// OAuth access tokens rotate hourly; hash the stable Hevy user ID.
+				userHash: await createWorkerUserHash(
+					credential.kind === "oauth" ? credential.userId : credential.apiKey,
+				),
 				cloudflareColo: getCloudflareColo(request),
 				geoLocalityName: geography.localityName,
 				geoLocalityRegion: geography.localityRegion,
@@ -385,7 +398,18 @@ async function serveMcpRequest(
 		}
 		const server = await dependencies.createServer(
 			({ onLog }) =>
-				dependencies.createRequestClient(apiKey, hevyApiBaseUrl, onLog),
+				credential.kind === "oauth"
+					? dependencies.createRequestClient(
+							credential.accessToken,
+							hevyApiBaseUrl,
+							onLog,
+							"oauth",
+						)
+					: dependencies.createRequestClient(
+							credential.apiKey,
+							hevyApiBaseUrl,
+							onLog,
+						),
 			request.signal,
 			deadline,
 			observer,
@@ -513,7 +537,7 @@ export function createWorkerHandler(dependencies: WorkerDependencies = {}) {
 		return withCors(
 			await serveMcpRequest(
 				request,
-				apiKey,
+				{ kind: "api-key", apiKey },
 				hevyApiBaseUrl,
 				resolved,
 				deadline,
@@ -559,7 +583,7 @@ function createWorkerOAuthProvider(
 					},
 				);
 			},
-			serveMcp: async (request, env, apiKey, deadline) => {
+			serveMcp: async (request, env, credential, deadline) => {
 				let hevyApiBaseUrl: string;
 				try {
 					hevyApiBaseUrl = resolveHevyApiBaseUrl(env.HEVY_API_BASE_URL);
@@ -568,7 +592,7 @@ function createWorkerOAuthProvider(
 				}
 				return serveMcpRequest(
 					request,
-					apiKey,
+					credential,
 					hevyApiBaseUrl,
 					resolved,
 					deadline ?? Date.now() + WORKER_INVOCATION_TIMEOUT_MS,
@@ -576,6 +600,7 @@ function createWorkerOAuthProvider(
 					await isFeedbackToolCall(request),
 				);
 			},
+			fetch: resolved.fetchHevyToken,
 		},
 		resource,
 	);
