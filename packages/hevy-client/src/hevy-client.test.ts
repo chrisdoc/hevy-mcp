@@ -105,6 +105,44 @@ describe("@hevy-mcp/hevy-client", () => {
 		expect(fetchMock).toHaveBeenCalledOnce();
 	});
 
+	it("sends an OAuth access token as a bearer header without the api-key header", async () => {
+		const fetchMock = vi.fn((_input: RequestInfo | URL, init?: RequestInit) => {
+			const headers = new Headers(init?.headers);
+			expect(headers.get("authorization")).toBe("Bearer oauth-access-token");
+			expect(headers.has("api-key")).toBe(false);
+			return Promise.resolve(response({ page: 1 }));
+		});
+
+		const client = createHevyClient({
+			accessToken: "oauth-access-token",
+			fetch: fetchMock,
+			maxGetRetries: 0,
+		});
+
+		await expect(client.getWorkouts({ page: 1, pageSize: 5 })).resolves.toEqual(
+			{ page: 1 },
+		);
+		expect(fetchMock).toHaveBeenCalledOnce();
+	});
+
+	it("redacts an OAuth access token from HTTP error diagnostics", async () => {
+		const client = createHevyClient({
+			accessToken: "oauth-access-token-secret",
+			fetch: () =>
+				Promise.resolve(
+					response({ error: "oauth-access-token-secret rejected" }, 401),
+				),
+			maxGetRetries: 0,
+		});
+
+		const error = await client.getWorkouts({ page: 1, pageSize: 5 }).then(
+			() => undefined,
+			(cause: unknown) => cause,
+		);
+		expect(error).toBeDefined();
+		expect(JSON.stringify(error)).not.toContain("oauth-access-token-secret");
+	});
+
 	it("sanitizes caller-supplied HevyHttpError endpoint identities", async () => {
 		const observations: string[] = [];
 		const apiKey = "fixture-api-key";

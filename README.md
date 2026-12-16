@@ -103,7 +103,8 @@ In Claude, open **Settings → Connectors → Add custom connector** and enter:
 https://mcp.hevy-mcp.dev/mcp
 ```
 
-Complete the OAuth flow and enter the Hevy API key when prompted. The same
+Complete the OAuth flow: approve the connection, then sign in on hevy.com and
+allow access. No API key is needed. The same
 remote endpoint can be used by Claude Desktop and other clients that support
 remote MCP connectors.
 
@@ -516,8 +517,12 @@ following the `OAUTH_KV` setup in [CONTRIBUTING.md](./CONTRIBUTING.md):
 - RFC 8414 / RFC 9728 discovery metadata under `/.well-known/`
 - Client ID Metadata Documents (CIMD), with dynamic client registration
   (`/register`) as a fallback, and PKCE token exchange (`/token`)
-- An `/authorize` page where you paste your Hevy API key once; the key is
-  validated with Hevy and stored encrypted inside the OAuth grant
+- An `/authorize` consent page that sends you to hevy.com to sign in with
+  [Hevy OAuth](https://developers.hevy.com/authentication). The Worker
+  exchanges Hevy's code at `/oauth/callback` and stores the Hevy tokens
+  encrypted inside the OAuth grant. Workers without a Hevy OAuth app
+  (`HEVY_OAUTH_CLIENT_ID` and `HEVY_OAUTH_CLIENT_SECRET`) ask for a Hevy API
+  key on this page instead
 
 Add the Worker URL ending in `/mcp` as a Claude.ai custom connector and
 complete the authorization flow in the browser. Direct
@@ -526,9 +531,11 @@ OAuth layer is purely additive. Revoking or rotating your Hevy key prevents
 subsequent Hevy API access with that key; it does not itself delete stored
 grants or immediately clear cached validation.
 
-OAuth access tokens last seven days and refresh tokens last 30 days. This
-reduces KV writes from frequent hourly refreshes while preserving automatic
-refresh for supported clients.
+With Hevy OAuth, MCP access tokens expire two minutes before the one-hour Hevy
+access token they carry; each client refresh rotates the Hevy tokens. Revoke
+access by disconnecting the app in Hevy: the next refresh fails and the grant
+is revoked. Grants created with a Hevy API key keep seven-day access tokens.
+Refresh tokens last 30 days.
 
 The endpoint does not expose legacy SSE or a `GET` event stream. Without the
 opt-in OAuth layer, clients that require OAuth discovery, dynamic
@@ -653,8 +660,9 @@ metadata, and unnormalized endpoint paths remain prohibited.
 - Local clients provide the key through the child process environment.
 - Direct hosted clients send the Hevy key only in the `Authorization: Bearer`
   header; successful validation is cached, but the raw key is not persisted.
-  OAuth grants store the key encrypted. Both paths send it to Hevy only as the
-  `api-key` header.
+  API-key OAuth grants store the key encrypted. Both paths send it to Hevy only
+  as the `api-key` header. Hevy OAuth grants store Hevy access and refresh
+  tokens encrypted and send the access token as `Authorization: Bearer`.
 - Browser MCP requests must be same-origin or match an exact allowlisted
   origin. The default allowlist includes Claude.ai, ChatGPT, VS Code for the
   Web, and github.dev; self-hosted deployments can override it with

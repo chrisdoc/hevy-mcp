@@ -12,13 +12,14 @@ runs them and do not send data to the hosted service unless configured to do so.
 The hosted service processes the following information to provide MCP tools:
 
 - A user's Hevy API key, supplied in an authorization header or through the
-  OAuth authorization page.
+  OAuth authorization page, or Hevy OAuth tokens issued when the user signs in
+  with Hevy, together with their Hevy user ID.
 - The user's Hevy data needed to answer a tool request, including workouts,
   routines, exercise templates, and body measurements.
 - Operational request metadata such as the request path, client origin,
   authentication mode, response status, and duration.
 - Hosted MCP activity spans may contain a short HMAC-based pseudonym derived
-  from the API key, the Cloudflare colo that processed the request, and bounded
+  from the API key or Hevy user ID, the Cloudflare colo that processed the request, and bounded
   approximate Cloudflare IP-geolocation fields such as city, region, and
   country. The pseudonym is not the API key, and these fields are not exact
   user geography.
@@ -41,9 +42,12 @@ transiently to produce the MCP response.
 
 For Claude and other OAuth clients, the OAuth layer stores the authorization
 grant in encrypted Cloudflare KV storage so that the client can refresh its
-access. OAuth access tokens expire after seven days and refresh tokens expire
-after thirty days. Rotating the Hevy API key invalidates grants created with
-that key.
+access. When the user signs in with Hevy, the grant holds the Hevy access and
+refresh tokens; access tokens expire after about an hour and are renewed on
+refresh, and disconnecting the app in Hevy revokes the grant at its next
+refresh. Grants created with a Hevy API key use access tokens that expire after
+seven days. Refresh tokens expire after thirty days. Rotating the Hevy API key
+invalidates grants created with that key.
 
 Hosted activity spans containing `span.user.hash`,
 `span.cloudflare.colo`, or approximate geography fields are retained for 30

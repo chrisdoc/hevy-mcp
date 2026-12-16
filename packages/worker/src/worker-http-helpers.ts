@@ -1,5 +1,6 @@
 /// <reference types="@cloudflare/workers-types" />
 
+import type { HevyOAuthAppEnv } from "./worker-hevy-oauth.js";
 import { z } from "zod";
 
 function isObjectLike<T>(value: T): value is T & object {
@@ -52,7 +53,7 @@ export const CORS_ALLOWED_HEADERS =
 	"Authorization, Content-Type, Accept, MCP-Protocol-Version";
 export const CORS_ALLOWED_METHODS = "POST, OPTIONS";
 
-export interface WorkerEnv {
+export interface WorkerEnv extends HevyOAuthAppEnv {
 	// Trusted deployment/test binding; invalid values fail closed before auth.
 	HEVY_API_BASE_URL?: string;
 	// Optional comma-separated exact-origin override. When omitted, the known
@@ -68,6 +69,9 @@ export interface WorkerEnv {
 	// Optional canonical MCP resource URL, including /mcp. Defaults to this
 	// repository's production URL; set it for a fork's deployment.
 	OAUTH_RESOURCE?: string;
+	// Preview-only: set to "true" to use `<request origin>/mcp` as the OAuth
+	// resource, because PR previews are served from per-PR alias hostnames.
+	OAUTH_RESOURCE_FROM_ORIGIN?: string;
 	// Optional comma-separated retry delay sequence (ms) for validation backoff.
 	// Defaults to 300,600.
 	HEVY_VALIDATION_RETRY_DELAYS_MS?: string;

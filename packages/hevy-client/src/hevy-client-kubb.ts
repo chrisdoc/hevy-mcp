@@ -148,6 +148,27 @@ export interface HevyClientOptions {
 	timeoutMs?: number;
 }
 
+/**
+ * How the credential is sent to Hevy: a personal API key in the `api-key`
+ * header, or an OAuth access token as an `Authorization: Bearer` header.
+ */
+export type HevyAuthScheme = "api-key" | "bearer";
+
+/** Client options that also select the credential's auth scheme. */
+export interface HevyCredentialClientOptions extends HevyClientOptions {
+	authScheme?: HevyAuthScheme;
+}
+
+/** Build the Hevy authentication header for one credential. */
+function hevyAuthHeaders(
+	credential: string,
+	authScheme: HevyAuthScheme = "api-key",
+): Headers {
+	return authScheme === "bearer"
+		? new Headers({ authorization: `Bearer ${credential}` })
+		: new Headers({ "api-key": credential });
+}
+
 // Hevy's larger collection endpoints can take longer than the usual HTTP
 // request window, especially when returning exercise templates or workouts.
 export const DEFAULT_API_TIMEOUT_MS = 60_000;
@@ -520,6 +541,7 @@ function requestOptions(
 
 interface RequestAttemptExecutionOptions {
 	apiKey: string;
+	authScheme: HevyAuthScheme | undefined;
 	fetchImplementation: typeof globalThis.fetch;
 	normalized: RequestConfig<unknown> & InternalRequestControl;
 	url: URL;
@@ -566,7 +588,7 @@ async function executeRequestAttempt<TData>(
 			options.observationScope,
 			async () => {
 				const payload = options.normalized.body ?? options.normalized.data;
-				const headers = new Headers({ "api-key": options.apiKey });
+				const headers = hevyAuthHeaders(options.apiKey, options.authScheme);
 				if (payload !== undefined && !(payload instanceof FormData)) {
 					headers.set("content-type", "application/json");
 				}
@@ -864,7 +886,7 @@ function emitTerminalFailureLog(
 export function createNativeClient(
 	apiKey: string,
 	baseUrl: string,
-	options: HevyClientOptions,
+	options: HevyCredentialClientOptions,
 ): KubbClient {
 	const fetchImplementation = options.fetch ?? globalThis.fetch;
 	const maxGetRetries = normalizeMaxGetRetries(options.maxGetRetries);
@@ -1000,6 +1022,7 @@ export function createNativeClient(
 						});
 						return executeRequestAttempt<TData>({
 							apiKey,
+							authScheme: options.authScheme,
 							fetchImplementation,
 							normalized,
 							url,
@@ -1413,7 +1436,7 @@ function withoutReadOnlyMeasurementFields(
 export function createClient(
 	apiKey: string,
 	baseUrl = "https://api.hevyapp.com",
-	options: HevyClientOptions = {},
+	options: HevyCredentialClientOptions = {},
 ) {
 	const client = createNativeClient(apiKey, baseUrl, options);
 	// Kubb only calls this native transport and reads the result's data/status;
