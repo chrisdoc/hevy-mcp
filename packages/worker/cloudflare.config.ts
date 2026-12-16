@@ -79,8 +79,11 @@ export default defineConfig({
 			env.HEVY_OAUTH_CLIENT_ID = bindings.secret();
 			env.HEVY_OAUTH_CLIENT_SECRET = bindings.secret();
 		}
-		if (environment === "preview")
+		if (environment === "preview") {
 			env.MCP_DISABLE_ORIGIN_CHECK = bindings.text("true");
+			// Each PR alias hostname is its own OAuth resource.
+			env.OAUTH_RESOURCE_FROM_ORIGIN = bindings.text("true");
+		}
 		return {
 			name: workerName,
 			entrypoint:

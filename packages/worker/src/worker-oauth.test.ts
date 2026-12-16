@@ -611,6 +611,25 @@ describe("OAuth-enabled Worker fetch handler", () => {
 		return tokens;
 	}
 
+	it("derives the OAuth resource from each preview alias origin", async () => {
+		const { handler, env } = createHandlerWithEnv();
+		const previewEnv = { ...env, OAUTH_RESOURCE_FROM_ORIGIN: "true" };
+		for (const origin of [
+			"https://pr-1-preview.example.workers.dev",
+			"https://pr-2-preview.example.workers.dev",
+		]) {
+			const metadata = await handler(
+				new Request(`${origin}/.well-known/oauth-protected-resource/mcp`),
+				previewEnv,
+				testExecutionContext,
+			);
+			expect(metadata.status).toBe(200);
+			expect(await metadata.json()).toMatchObject({
+				resource: `${origin}/mcp`,
+			});
+		}
+	});
+
 	it("serves OAuth discovery metadata when OAUTH_KV is bound", async () => {
 		const { handler, env } = createHandlerWithEnv();
 		const authServer = await handler(

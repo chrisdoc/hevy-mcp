@@ -620,15 +620,26 @@ export function createWorkerFetchHandler(
 ) {
 	const resolved = resolveWorkerDependencies(dependencies);
 	const legacyHandler = createWorkerHandler(dependencies);
-	let oauthProvider: HevyOAuthWorker<WorkerEnv> | undefined;
-	const getOAuthProvider = (env: WorkerEnv): HevyOAuthWorker<WorkerEnv> => {
-		// Runtime bindings are available on fetch; the deployment value is stable
-		// for the isolate, so keep one provider instance.
-		oauthProvider ??= createWorkerOAuthProvider(
-			resolved,
-			env.OAUTH_RESOURCE?.trim() || undefined,
-		);
-		return oauthProvider;
+	const oauthProviders = new Map<string, HevyOAuthWorker<WorkerEnv>>();
+	const getOAuthProvider = (
+		env: WorkerEnv,
+		request: Request,
+	): HevyOAuthWorker<WorkerEnv> => {
+		// PR previews share one Worker under per-PR alias hostnames, and token
+		// audiences must match the resource exactly, so a preview derives its
+		// resource from the request origin. Everywhere else the deployment value
+		// is stable for the isolate.
+		const resource =
+			env.OAUTH_RESOURCE_FROM_ORIGIN === "true"
+				? new URL(MCP_PATH, request.url).href
+				: env.OAUTH_RESOURCE?.trim() || undefined;
+		const key = resource ?? "";
+		let provider = oauthProviders.get(key);
+		if (!provider) {
+			provider = createWorkerOAuthProvider(resolved, resource);
+			oauthProviders.set(key, provider);
+		}
+		return provider;
 	};
 
 	return async function handleWorkerFetch(
@@ -679,7 +690,7 @@ export function createWorkerFetchHandler(
 					responseStatus = legacyResponse.status;
 					return legacyResponse;
 				}
-				const providerResponse = await getOAuthProvider(env).fetch(
+				const providerResponse = await getOAuthProvider(env, request).fetch(
 					request,
 					env,
 					requireExecutionContext(ctx),
@@ -688,7 +699,7 @@ export function createWorkerFetchHandler(
 				logOAuthResponse(logContext, responseStatus);
 				return withCors(providerResponse, origin);
 			}
-			const providerResponse = await getOAuthProvider(env).fetch(
+			const providerResponse = await getOAuthProvider(env, request).fetch(
 				request,
 				env,
 				requireExecutionContext(ctx),

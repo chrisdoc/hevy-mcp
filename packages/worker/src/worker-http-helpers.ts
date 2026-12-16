@@ -69,6 +69,9 @@ export interface WorkerEnv extends HevyOAuthAppEnv {
 	// Optional canonical MCP resource URL, including /mcp. Defaults to this
 	// repository's production URL; set it for a fork's deployment.
 	OAUTH_RESOURCE?: string;
+	// Preview-only: set to "true" to use `<request origin>/mcp` as the OAuth
+	// resource, because PR previews are served from per-PR alias hostnames.
+	OAUTH_RESOURCE_FROM_ORIGIN?: string;
 	// Optional comma-separated retry delay sequence (ms) for validation backoff.
 	// Defaults to 300,600.
 	HEVY_VALIDATION_RETRY_DELAYS_MS?: string;
