@@ -1,0 +1,153 @@
+i wanna improve hevy-mcp and move away from the api key authentication towards using oauth especially on the hosted worker have a read at https://developers.hevy.com/authentication
+
+if we don;t yet use varlock setup varlock and use "op://Private/HevyMCP - Oauth App/client-id" and "op://Private/HevyMCP - Oauth App/client-secret"
+
+---
+
+Commit and open PR
+
+---
+
+set the hevy oauth client id and secret as github sercets
+
+---
+
+Update the workflow
+
+---
+
+<pasted_content id="4065">
+Redirect URIs
+Edit
+
+* `https://mcp.hevy-mcp.dev/oauth/callback`
+</pasted_content id="4065">
+
+<pasted_content id="4065">
+Scopes
+
+* `read-workout`
+Read workouts and exercise history
+* `modify-workout`
+Read, log and edit workouts
+* `read-routine`
+Read routines and routine folders
+* `modify-routine`
+Read, create and edit routines and routine folders
+* `modify-exercise`
+Read exercises, create custom ones, and create, edit and delete pinned notes
+* `read-profile`
+Read the profile
+* `modify-body-measurement`
+Read, log and edit body measurements
+* `read-body-measurement`
+Read body measurements
+* `read-exercise`
+Read exercises and pinned notes
+</pasted_content id="4065">
+
+<pasted_content id="4065">
+Endpoints
+Authorization URL
+https://hevy.com/oauth/authorize
+
+Token URL
+https://hevy.com/api/token
+</pasted_content id="4065">
+
+<pasted_content id="4065">
+OAuth
+For apps other Hevy users connect to their accounts. You need an [OAuth app](https://developers.hevy.com/apps) first for its client ID and secret.
+
+1. Send the user to Hevy
+`redirect_uri` must match one of your app's redirect URIs. Make `state` a random string and check it when the user comes back.
+
+```
+https://hevy.com/oauth/authorize?client_id=YOUR_CLIENT_ID&redirect_uri=https://yourapp.com/oauth/callback&state=RANDOM_STRING
+```
+
+2. Hevy sends them back with a code
+If they decline, you get `error=access_denied` instead. A code works once and expires after 10 minutes.
+
+```
+https://yourapp.com/oauth/callback?code=AUTH_CODE&state=RANDOM_STRING
+```
+
+3. Exchange the code for tokens
+Do this from your server, so the client secret never reaches a browser or app. Store `user_id` with the tokens: app webhooks identify the user by it. The response also has the user's `username` and `profile_pic` (a thumbnail URL, or `null` if they have none), whatever your scopes. Refreshes don't return them.
+
+```
+curl -X POST https://hevy.com/api/token \
+  -d grant_type=authorization_code \
+  -d code=AUTH_CODE \
+  -d client_id=YOUR_CLIENT_ID \
+  -d client_secret=YOUR_CLIENT_SECRET
+```
+
+
+```
+{
+  "access_token": "…",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "refresh_token": "…",
+  "user_id": "5c3a9b8e-1f2d-4e6a-9b7c-0d1e2f3a4b5c",
+  "username": "jane_lifts",
+  "profile_pic": "https://d2l9nsnmtah87f.cloudfront.net/profile-images/jane_lifts-thumbnail.jpg"
+}
+```
+
+4. Call the API
+Send the access token as a bearer token. It's valid for one hour.
+
+```
+curl "https://api.hevyapp.com/v1/workouts?page=1&pageSize=5" \
+  -H "Authorization: Bearer REDACTED"
+```
+
+5. Refresh when it expires
+Each refresh token works once: the response has a new one and the old one stops working, so save it before you use the new access token. Don't refresh the same token from two places at once.
+
+```
+curl -X POST https://hevy.com/api/token \
+  -d grant_type=refresh_token \
+  -d refresh_token=REDACTED \
+  -d client_id=YOUR_CLIENT_ID \
+  -d client_secret=YOUR_CLIENT_SECRET
+```
+
+Scopes
+You choose your app's scopes when you create it, and people see them before they connect. Every app also gets the user's username and profile picture, and the consent screen says so.
+
+* `read-workout`
+Read workouts and exercise history
+GET /v1/workouts, /v1/workouts/count, /v1/workouts/events, /v1/workouts/{workoutId}, /v1/exercise_history/{exerciseTemplateId}
+* `modify-workout`
+Read, log and edit workouts
+POST /v1/workouts, PUT /v1/workouts/{workoutId}, POST /v1/workouts/{workoutId}/images, plus everything read-workout allows
+* `read-routine`
+Read routines and routine folders
+GET /v1/routines, /v1/routines/{routineId}, /v1/routine_folders, /v1/routine_folders/{folderId}
+* `modify-routine`
+Read, create and edit routines and routine folders
+POST /v1/routines, PUT /v1/routines/{routineId}, POST /v1/routine_folders, plus everything read-routine allows
+* `read-exercise`
+Read exercises and pinned notes
+GET /v1/exercise_templates, /v1/exercise_templates/{exerciseTemplateId}, /v1/pinned_notes
+* `modify-exercise`
+Read exercises, create custom ones, and create, edit and delete pinned notes
+POST /v1/exercise_templates, /v1/pinned_notes, PUT /v1/pinned_notes/{noteId}, DELETE /v1/pinned_notes/{noteId}, plus everything read-exercise allows
+* `read-body-measurement`
+Read body measurements
+GET /v1/body_measurements, /v1/body_measurements/{date}
+* `modify-body-measurement`
+Read, log and edit body measurements
+POST /v1/body_measurements, PUT /v1/body_measurements/{date}, /v1/body_measurements/{date}/image, plus everything read-body-measurement allows
+* `read-profile`
+Read the profile
+GET /v1/user/info
+</pasted_content id="4065">
+
+---
+
+can we try it with the preview worker first?
