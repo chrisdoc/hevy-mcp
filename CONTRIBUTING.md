@@ -432,11 +432,15 @@ secrets, so put the OAuth values there too or remove the file while using this
 script. Register `http://127.0.0.1:8787/oauth/callback` in the Hevy app for
 local sign-in.
 
-`worker:oauth-secrets:push` uploads both secrets to the Worker named by
-`CLOUDFLARE_WORKER_NAME` with `cf workers secrets bulk-edit`, through a private
-temporary file rather than command-line arguments. It changes a live Worker.
-Forks can set the secrets any other way, for example in the Cloudflare
-dashboard.
+Production deploys upload both secrets from the `production` GitHub
+Environment secrets `HEVY_OAUTH_CLIENT_ID` and `HEVY_OAUTH_CLIENT_SECRET`
+(see the release workflow). With neither set, the deploy skips the step and
+`/authorize` keeps the API-key form; with only one set, the deploy fails.
+
+`worker:oauth-secrets:push` uploads both secrets by hand to the Worker named by
+`CLOUDFLARE_WORKER_NAME` with `cf workers secrets update`, passing each value
+on stdin rather than as a command-line argument. It changes a live Worker.
+Forks can also set the secrets in the Cloudflare dashboard.
 
 Cross-origin MCP browser requests must send an exact origin from the Worker's
 allowlist; same-origin requests and requests without `Origin` are accepted.

@@ -242,6 +242,40 @@ jobs:
           ' | pnpm --dir packages/worker exec cf workers secrets update OTEL_COLLECTOR_TOKEN \
             --worker "${CLOUDFLARE_WORKER_NAME:-hevy-mcp}" --body @/dev/stdin
 
+      - name: Configure Hevy OAuth app secrets
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_WORKER_NAME: ${{ vars.CLOUDFLARE_WORKER_NAME }}
+          CLOUDFLARE_WORKER_ROUTE: ${{ vars.CLOUDFLARE_WORKER_ROUTE }}
+          CLOUDFLARE_OTEL_LOGS_DESTINATIONS: ${{ vars.CLOUDFLARE_OTEL_LOGS_DESTINATIONS }}
+          CLOUDFLARE_OTEL_TRACES_DESTINATIONS: ${{ vars.CLOUDFLARE_OTEL_TRACES_DESTINATIONS }}
+          CLOUDFLARE_OAUTH_KV_NAMESPACE_ID: ${{ secrets.CLOUDFLARE_OAUTH_KV_NAMESPACE_ID }}
+          CLOUDFLARE_OAUTH_RESOURCE: ${{ vars.CLOUDFLARE_OAUTH_RESOURCE }}
+          HEVY_OAUTH_CLIENT_ID: ${{ secrets.HEVY_OAUTH_CLIENT_ID }}
+          HEVY_OAUTH_CLIENT_SECRET: ${{ secrets.HEVY_OAUTH_CLIENT_SECRET }}
+        run: |
+          if [[ -z "$HEVY_OAUTH_CLIENT_ID" && -z "$HEVY_OAUTH_CLIENT_SECRET" ]]; then
+            echo "Hevy OAuth app secrets are not configured; /authorize keeps the Hevy API-key form." >&2
+            exit 0
+          fi
+          if [[ -z "$HEVY_OAUTH_CLIENT_ID" || -z "$HEVY_OAUTH_CLIENT_SECRET" ]]; then
+            echo "::error::Set both HEVY_OAUTH_CLIENT_ID and HEVY_OAUTH_CLIENT_SECRET in the production environment, or neither."
+            exit 1
+          fi
+
+          # Values reach cf on stdin, never in command-line arguments.
+          for name in HEVY_OAUTH_CLIENT_ID HEVY_OAUTH_CLIENT_SECRET; do
+            SECRET_NAME="$name" node -e '
+              process.stdout.write(JSON.stringify({
+                name: process.env.SECRET_NAME,
+                type: "secret_text",
+                text: process.env[process.env.SECRET_NAME],
+              }));
+            ' | pnpm --dir packages/worker exec cf workers secrets update "$name" \
+              --worker "${CLOUDFLARE_WORKER_NAME:-hevy-mcp}" --body @/dev/stdin
+          done
+
       - name: Deploy published version
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

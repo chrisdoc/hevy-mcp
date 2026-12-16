@@ -6,14 +6,11 @@
 // script from packages/worker. The Worker name comes from
 // CLOUDFLARE_WORKER_NAME, or the first argument.
 //
-// Secret values never appear in command-line arguments: they are written to
-// a private temporary file that `cf workers secrets bulk-edit` reads, and the
-// file is removed afterwards. This changes a live Worker.
+// Secret values never appear in command-line arguments: each request body
+// reaches `cf workers secrets update` on stdin, the same way the production
+// release workflow uploads them. This changes a live Worker.
 
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import path from "node:path";
 
 const SECRET_NAMES = ["HEVY_OAUTH_CLIENT_ID", "HEVY_OAUTH_CLIENT_SECRET"];
 
@@ -29,36 +26,34 @@ if (!workerName) {
 	process.exit(1);
 }
 
-const secrets = {};
 for (const name of SECRET_NAMES) {
-	const value = process.env[name]?.trim();
-	if (!value) {
+	if (!process.env[name]?.trim()) {
 		console.error(`${name} is empty; run this script through varlock.`);
 		process.exit(1);
 	}
-	secrets[name] = { type: "secret_text", text: value };
 }
 
-const directory = mkdtempSync(path.join(tmpdir(), "hevy-mcp-secrets-"));
-const secretsFile = path.join(directory, "secrets.json");
-try {
-	writeFileSync(secretsFile, JSON.stringify(secrets), { mode: 0o600 });
+for (const name of SECRET_NAMES) {
+	const body = JSON.stringify({
+		name,
+		type: "secret_text",
+		text: process.env[name].trim(),
+	});
 	const result = spawnSync(
 		"cf",
 		[
 			"workers",
 			"secrets",
-			"bulk-edit",
+			"update",
+			name,
 			"--worker",
 			workerName,
-			"--secrets",
-			`@${secretsFile}`,
+			"--body",
+			"@/dev/stdin",
 		],
-		{ stdio: "inherit" },
+		{ input: body, stdio: ["pipe", "inherit", "inherit"] },
 	);
 	if (result.error) throw result.error;
 	if (result.status !== 0) process.exit(result.status ?? 1);
-	console.log(`Updated ${SECRET_NAMES.join(", ")} on Worker ${workerName}.`);
-} finally {
-	rmSync(directory, { recursive: true, force: true });
 }
+console.log(`Updated ${SECRET_NAMES.join(", ")} on Worker ${workerName}.`);
