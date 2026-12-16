@@ -1,0 +1,44 @@
+{
+  "cli_version": "0.12.2",
+  "checkpoint_id": "01M9ZZ8MNT3KMJDEE4V9B2QMYD",
+  "session_id": "59458474-d7c3-474b-ab59-9009f95afffc",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-16T17:44:10.872796Z",
+  "branch": "feat/hevy-oauth",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [
+    "packages/hevy-client/src/hevy-client.test.ts",
+    "packages/worker/src/worker-hevy-oauth.test.ts",
+    "packages/worker/src/worker-hevy-oauth.ts",
+    "scripts/worker-push-oauth-secrets.mjs"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "6bbfd8ffa0fa",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 172,
+    "cache_creation_tokens": 312018,
+    "cache_read_tokens": 19832688,
+    "output_tokens": 88009,
+    "api_call_count": 86
+  },
+  "redaction": {
+    "replacements": 148,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 57,
+      "credentialed_uri": 0,
+      "entropy": 89,
+      "key_context": 2,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 1
+  }
+}

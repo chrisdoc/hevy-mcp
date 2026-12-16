@@ -1,0 +1,7 @@
+i wanna improve hevy-mcp and move away from the api key authentication towards using oauth especially on the hosted worker have a read at https://developers.hevy.com/authentication
+
+if we don;t yet use varlock setup varlock and use "op://Private/HevyMCP - Oauth App/client-id" and "op://Private/HevyMCP - Oauth App/client-secret"
+
+---
+
+Commit and open PR
