@@ -36,7 +36,7 @@
 	"dependencies": {
 		"@effect/opentelemetry": "4.2.1",
 		"@modelcontextprotocol/node": "2.1.2",
-		"@modelcontextprotocol/server": "2.4.0",
+		"@modelcontextprotocol/server": "2.5.0",
 		"@opentelemetry/api": "1.10.0",
 		"@opentelemetry/context-async-hooks": "^3.1.2",
 		"@opentelemetry/exporter-metrics-otlp-http": "^0.302.0",
@@ -44,7 +44,7 @@
 		"@opentelemetry/resources": "^3.1.2",
 		"@opentelemetry/sdk-metrics": "^3.1.2",
 		"@opentelemetry/sdk-trace": "^3.1.2",
-		"@sentry/node": "^11.23.0",
+		"@sentry/node": "^11.27.0",
 		"effect": "^4.2.1",
 		"semver": "^7.8.6",
 		"zod": "^4.6.7"
