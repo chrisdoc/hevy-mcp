@@ -1,0 +1,21 @@
+help me get all open PRs merged
+
+---
+
+<task-notification>
+<task-id>bfxw352lz</task-id>
+<tool-use-id>toolu_017SJNTo4VTX4jfCN8wyhW3e</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-chrisdoc-fun-hevy-mcp/14baaf37-1cad-46c9-90b8-620e40c6296c/tasks/bfxw352lz.output</output-file>
+<status>completed</status>
+<summary>Background command "Run the type check on the failing PR" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+<task-notification>
+<task-id>bgbf0lsoq</task-id>
+<tool-use-id>toolu_01KpKX1oCekzbpLcxpdDdZfP</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-chrisdoc-fun-hevy-mcp/14baaf37-1cad-46c9-90b8-620e40c6296c/tasks/bgbf0lsoq.output</output-file>
+<status>completed</status>
+<summary>Background command "Run the repository check on the failing PR" completed (exit code 0)</summary>
+</task-notification>
