@@ -12,20 +12,23 @@ export const putRoutinesRequestBodySchema = z.object({
       title: z
         .string()
         .optional()
-        .describe("The title of the routine.")
-        .meta({ examples: ["April Leg Day 🔥"] }),
+        .meta({
+          description: "The title of the routine.",
+          examples: ["April Leg Day 🔥"],
+        }),
       folder_id: z.coerce
         .number()
         .nullish()
-        .describe(
-          'The folder id the routine should be added to. Pass null to insert the routine into default "My Routines" folder',
-        )
-        .meta({ examples: [null] }),
+        .meta({
+          description:
+            'The folder id the routine should be added to. Pass null to insert the routine into default "My Routines" folder',
+          examples: [null],
+        }),
       notes: z
         .string()
         .nullish()
-        .describe("Additional notes for the routine.")
         .meta({
+          description: "Additional notes for the routine.",
           examples: ["Focus on form over weight. Remember to stretch."],
         }),
       exercises: z.array(putRoutinesRequestExerciseSchema).optional(),

@@ -425,11 +425,15 @@ export async function checkGeneratedClient() {
 			[...kubb.args, "generate", "--config", "./kubb.config.ts"],
 			fixture.client,
 		);
-		await runCommand(
-			oxfmt.command,
-			[...oxfmt.args, "--write", generatedRelative],
-			fixture.client,
-		);
+		// One oxfmt pass is not stable for some generated `.meta()` chains, so
+		// format twice, as `build:client` does.
+		for (let pass = 0; pass < 2; pass += 1) {
+			await runCommand(
+				oxfmt.command,
+				[...oxfmt.args, "--write", generatedRelative],
+				fixture.client,
+			);
+		}
 
 		const failures = [];
 		if (normalizationDrift) {

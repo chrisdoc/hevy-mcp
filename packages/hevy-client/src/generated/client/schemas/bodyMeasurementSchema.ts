@@ -78,10 +78,9 @@ export const bodyMeasurementSchema = z.object({
   picture_url: z
     .string()
     .nullish()
-    .describe(
-      "URL of the progress picture. Upload one with PUT /v1/body_measurements/{date}/image.",
-    )
     .meta({
+      description:
+        "URL of the progress picture. Upload one with PUT /v1/body_measurements/{date}/image.",
       examples: [
         "https://d2l9nsnmtah87f.cloudfront.net/profile-images/username-0b9f4d6e-6a0f-4c8e-9f5d-2a1b3c4d5e6f.jpg",
       ],

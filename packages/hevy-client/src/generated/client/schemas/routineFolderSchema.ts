@@ -9,28 +9,34 @@ export const routineFolderSchema = z.object({
   id: z.coerce
     .number()
     .optional()
-    .describe("The routine folder ID.")
-    .meta({ examples: [42] }),
+    .meta({ description: "The routine folder ID.", examples: [42] }),
   index: z.coerce
     .number()
     .optional()
-    .describe(
-      "The routine folder index. Describes the order of the folder in the list.",
-    )
-    .meta({ examples: [1] }),
+    .meta({
+      description:
+        "The routine folder index. Describes the order of the folder in the list.",
+      examples: [1],
+    }),
   title: z
     .string()
     .optional()
-    .describe("The routine folder title.")
-    .meta({ examples: ["Push Pull 🏋️‍♂️"] }),
+    .meta({
+      description: "The routine folder title.",
+      examples: ["Push Pull 🏋️‍♂️"],
+    }),
   updated_at: z
     .string()
     .optional()
-    .describe("ISO 8601 timestamp of when the folder was last updated.")
-    .meta({ examples: ["2021-09-14T12:00:00Z"] }),
+    .meta({
+      description: "ISO 8601 timestamp of when the folder was last updated.",
+      examples: ["2021-09-14T12:00:00Z"],
+    }),
   created_at: z
     .string()
     .optional()
-    .describe("ISO 8601 timestamp of when the folder was created.")
-    .meta({ examples: ["2021-09-14T12:00:00Z"] }),
+    .meta({
+      description: "ISO 8601 timestamp of when the folder was created.",
+      examples: ["2021-09-14T12:00:00Z"],
+    }),
 });

@@ -9,68 +9,69 @@ export const exerciseHistoryEntrySchema = z.object({
   workout_id: z
     .string()
     .optional()
-    .describe("The workout ID")
-    .meta({ examples: ["b459cba5-cd6d-463c-abd6-54f8eafcadcb"] }),
+    .meta({
+      description: "The workout ID",
+      examples: ["b459cba5-cd6d-463c-abd6-54f8eafcadcb"],
+    }),
   workout_title: z
     .string()
     .optional()
-    .describe("The workout title")
-    .meta({ examples: ["Morning Workout 💪"] }),
+    .meta({
+      description: "The workout title",
+      examples: ["Morning Workout 💪"],
+    }),
   workout_start_time: z
     .string()
     .optional()
-    .describe(
-      "ISO 8601 timestamp of when the workout was recorded to have started.",
-    )
-    .meta({ examples: ["2024-01-01T12:00:00Z"] }),
+    .meta({
+      description:
+        "ISO 8601 timestamp of when the workout was recorded to have started.",
+      examples: ["2024-01-01T12:00:00Z"],
+    }),
   workout_end_time: z
     .string()
     .optional()
-    .describe(
-      "ISO 8601 timestamp of when the workout was recorded to have ended.",
-    )
-    .meta({ examples: ["2024-01-01T13:00:00Z"] }),
+    .meta({
+      description:
+        "ISO 8601 timestamp of when the workout was recorded to have ended.",
+      examples: ["2024-01-01T13:00:00Z"],
+    }),
   exercise_template_id: z
     .string()
     .optional()
-    .describe("The exercise template ID")
-    .meta({ examples: ["D04AC939"] }),
+    .meta({ description: "The exercise template ID", examples: ["D04AC939"] }),
   weight_kg: z.coerce
     .number()
     .nullish()
-    .describe("The weight in kilograms")
-    .meta({ examples: [100] }),
+    .meta({ description: "The weight in kilograms", examples: [100] }),
   reps: z.coerce
     .number()
     .int()
     .nullish()
-    .describe("The number of repetitions")
-    .meta({ examples: [10] }),
+    .meta({ description: "The number of repetitions", examples: [10] }),
   distance_meters: z.coerce
     .number()
     .int()
     .nullish()
-    .describe("The distance in meters")
-    .meta({ examples: [null] }),
+    .meta({ description: "The distance in meters", examples: [null] }),
   duration_seconds: z.coerce
     .number()
     .int()
     .nullish()
-    .describe("The duration in seconds")
-    .meta({ examples: [null] }),
+    .meta({ description: "The duration in seconds", examples: [null] }),
   rpe: z.coerce
     .number()
     .nullish()
-    .describe("The Rating of Perceived Exertion")
-    .meta({ examples: [8.5] }),
+    .meta({ description: "The Rating of Perceived Exertion", examples: [8.5] }),
   custom_metric: z.coerce
     .number()
     .nullish()
-    .describe("A custom metric for the set")
-    .meta({ examples: [null] }),
+    .meta({ description: "A custom metric for the set", examples: [null] }),
   set_type: z
     .string()
     .optional()
-    .describe("The type of set (warmup, normal, failure, dropset)")
-    .meta({ examples: ["normal"] }),
+    .meta({
+      description: "The type of set (warmup, normal, failure, dropset)",
+      examples: ["normal"],
+    }),
 });

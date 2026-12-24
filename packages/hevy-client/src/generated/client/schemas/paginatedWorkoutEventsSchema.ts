@@ -11,13 +11,14 @@ export const paginatedWorkoutEventsSchema = z.object({
   page: z.coerce
     .number()
     .int()
-    .describe("The current page number")
-    .meta({ examples: [1] }),
+    .meta({ description: "The current page number", examples: [1] }),
   page_count: z.coerce
     .number()
     .int()
-    .describe("The total number of pages available")
-    .meta({ examples: [5] }),
+    .meta({
+      description: "The total number of pages available",
+      examples: [5],
+    }),
   events: z
     .array(
       z.union([updatedWorkoutSchema.strict(), deletedWorkoutSchema.strict()]),

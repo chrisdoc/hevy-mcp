@@ -10,24 +10,26 @@ export const postRoutinesRequestExerciseSchema = z.object({
   exercise_template_id: z
     .string()
     .optional()
-    .describe("The ID of the exercise template.")
-    .meta({ examples: ["D04AC939"] }),
+    .meta({
+      description: "The ID of the exercise template.",
+      examples: ["D04AC939"],
+    }),
   superset_id: z.coerce
     .number()
     .int()
     .nullish()
-    .describe("The ID of the superset.")
-    .meta({ examples: [null] }),
+    .meta({ description: "The ID of the superset.", examples: [null] }),
   rest_seconds: z.coerce
     .number()
     .int()
     .nullish()
-    .describe("The rest time in seconds.")
-    .meta({ examples: [90] }),
+    .meta({ description: "The rest time in seconds.", examples: [90] }),
   notes: z
     .string()
     .nullish()
-    .describe("Additional notes for the exercise.")
-    .meta({ examples: ["Stay slow and controlled."] }),
+    .meta({
+      description: "Additional notes for the exercise.",
+      examples: ["Stay slow and controlled."],
+    }),
   sets: z.array(postRoutinesRequestSetSchema).optional(),
 });

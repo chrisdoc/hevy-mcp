@@ -5,7 +5,6 @@
 
 export type BodyMeasurement = {
   /**
-   * @description
    * Format: `date`
    * @example 2024-08-14
    */

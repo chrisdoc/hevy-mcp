@@ -8,31 +8,34 @@ import { postWorkoutsRequestExerciseSchema } from "./postWorkoutsRequestExercise
 
 export const postWorkoutsRequestBodySchema = z.object({
   workout: z.object({
-    title: z
-      .string()
-      .describe("The title of the workout.")
-      .meta({ examples: ["Friday Leg Day 🔥"] }),
+    title: z.string().meta({
+      description: "The title of the workout.",
+      examples: ["Friday Leg Day 🔥"],
+    }),
     description: z
       .string()
       .nullish()
-      .describe("A description for the workout workout.")
-      .meta({ examples: ["Medium intensity leg day focusing on quads."] }),
-    start_time: z
-      .string()
-      .describe("The time the workout started.")
-      .meta({ examples: ["2024-08-14T12:00:00Z"] }),
-    end_time: z
-      .string()
-      .describe("The time the workout ended.")
-      .meta({ examples: ["2024-08-14T12:30:00Z"] }),
+      .meta({
+        description: "A description for the workout workout.",
+        examples: ["Medium intensity leg day focusing on quads."],
+      }),
+    start_time: z.string().meta({
+      description: "The time the workout started.",
+      examples: ["2024-08-14T12:00:00Z"],
+    }),
+    end_time: z.string().meta({
+      description: "The time the workout ended.",
+      examples: ["2024-08-14T12:30:00Z"],
+    }),
     is_private: z
       .boolean()
       .optional()
       .default(false)
-      .describe(
-        "A boolean indicating if the workout is private. Optional - defaults to false when omitted.",
-      )
-      .meta({ examples: [false] }),
+      .meta({
+        description:
+          "A boolean indicating if the workout is private. Optional - defaults to false when omitted.",
+        examples: [false],
+      }),
     exercises: z.array(postWorkoutsRequestExerciseSchema),
   }),
 });

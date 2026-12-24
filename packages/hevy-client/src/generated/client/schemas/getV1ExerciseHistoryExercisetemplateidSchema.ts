@@ -6,15 +6,9 @@
 import * as z from "zod";
 import { exerciseHistoryEntrySchema } from "./exerciseHistoryEntrySchema";
 
-/**
- * The id of the exercise template
- */
 export const getV1ExerciseHistoryExercisetemplateidPathExerciseTemplateIdSchema =
   z.string().describe("The id of the exercise template");
 
-/**
- * Optional start date for filtering exercise history (ISO 8601 format)
- */
 export const getV1ExerciseHistoryExercisetemplateidQueryStartDateSchema = z.iso
   .datetime()
   .optional()
@@ -22,9 +16,6 @@ export const getV1ExerciseHistoryExercisetemplateidQueryStartDateSchema = z.iso
     "Optional start date for filtering exercise history (ISO 8601 format)",
   );
 
-/**
- * Optional end date for filtering exercise history (ISO 8601 format)
- */
 export const getV1ExerciseHistoryExercisetemplateidQueryEndDateSchema = z.iso
   .datetime()
   .optional()

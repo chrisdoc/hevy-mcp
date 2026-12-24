@@ -6,9 +6,6 @@
 import * as z from "zod";
 import { paginatedWorkoutEventsSchema } from "./paginatedWorkoutEventsSchema";
 
-/**
- * Page number (Must be 1 or greater)
- */
 export const getV1WorkoutsEventsQueryPageSchema = z.coerce
   .number()
   .int()
@@ -16,9 +13,6 @@ export const getV1WorkoutsEventsQueryPageSchema = z.coerce
   .default(1)
   .describe("Page number (Must be 1 or greater)");
 
-/**
- * Number of items on the requested page (Max 10)
- */
 export const getV1WorkoutsEventsQueryPageSizeSchema = z.coerce
   .number()
   .int()

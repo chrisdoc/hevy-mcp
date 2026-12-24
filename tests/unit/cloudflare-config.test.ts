@@ -5,12 +5,11 @@ import { afterEach, expect, it, vi } from "vitest";
 const configPath = resolve("packages/worker/cloudflare.config.ts");
 
 async function workerConfig(mode?: string) {
-	const { result } = await loadAndParseConfig(configPath, {
+	const { config } = await loadAndParseConfig(configPath, {
 		mode,
 		isPreview: false,
 	});
-	if (!result.success) throw result.error;
-	return result.data.worker;
+	return config.worker;
 }
 
 afterEach(() => vi.unstubAllEnvs());

@@ -20,10 +20,10 @@
 		"zod": "^4.6.7"
 	},
 	"devDependencies": {
-		"@cloudflare/config": "0.32.1",
-		"@cloudflare/vite-plugin": "2.0.0-rc.10",
+		"@cloudflare/config": "1.1.1",
+		"@cloudflare/vite-plugin": "2.0.3",
 		"@hevy-mcp/core": "workspace:*",
 		"@hevy-mcp/hevy-client": "workspace:*",
-		"vite": "8.4.1"
+		"vite": "8.4.2"
 	}
 }

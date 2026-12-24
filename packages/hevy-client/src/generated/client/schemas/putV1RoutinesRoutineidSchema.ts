@@ -7,9 +7,6 @@ import * as z from "zod";
 import { putRoutinesRequestBodySchema } from "./putRoutinesRequestBodySchema";
 import { routineSchema } from "./routineSchema";
 
-/**
- * The id of the routine
- */
 export const putV1RoutinesRoutineidPathRoutineIdSchema = z
   .string()
   .describe("The id of the routine");

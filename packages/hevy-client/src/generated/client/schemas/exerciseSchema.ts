@@ -10,31 +10,39 @@ export const exerciseSchema = z.object({
   index: z.coerce
     .number()
     .optional()
-    .describe("Index indicating the order of the exercise in the workout.")
-    .meta({ examples: [0] }),
+    .meta({
+      description: "Index indicating the order of the exercise in the workout.",
+      examples: [0],
+    }),
   title: z
     .string()
     .optional()
-    .describe("Title of the exercise")
-    .meta({ examples: ["Bench Press (Barbell)"] }),
+    .meta({
+      description: "Title of the exercise",
+      examples: ["Bench Press (Barbell)"],
+    }),
   notes: z
     .string()
     .optional()
-    .describe("Notes on the exercise")
-    .meta({ examples: ["Paid closer attention to form today. Felt great!"] }),
+    .meta({
+      description: "Notes on the exercise",
+      examples: ["Paid closer attention to form today. Felt great!"],
+    }),
   exercise_template_id: z
     .string()
     .optional()
-    .describe(
-      "The id of the exercise template. This can be used to fetch the exercise template.",
-    )
-    .meta({ examples: ["05293BCA"] }),
+    .meta({
+      description:
+        "The id of the exercise template. This can be used to fetch the exercise template.",
+      examples: ["05293BCA"],
+    }),
   superset_id: z.coerce
     .number()
     .nullish()
-    .describe(
-      "The id of the superset that the exercise belongs to. A value of null indicates the exercise is not part of a superset.",
-    )
-    .meta({ examples: [0] }),
+    .meta({
+      description:
+        "The id of the superset that the exercise belongs to. A value of null indicates the exercise is not part of a superset.",
+      examples: [0],
+    }),
   sets: z.array(setSchema).optional(),
 });

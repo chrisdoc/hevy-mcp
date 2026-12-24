@@ -13,23 +13,25 @@ export const createCustomExerciseRequestBodySchema = z.object({
     title: z
       .string()
       .optional()
-      .describe("The title of the exercise template.")
-      .meta({ examples: ["Bench Press"] }),
-    exercise_type: customExerciseTypeSchema
-      .optional()
-      .meta({ examples: ["weight_reps"] }),
-    equipment_category: equipmentCategorySchema
-      .optional()
-      .describe("The equipment category of the exercise template.")
-      .meta({ examples: ["barbell"] }),
-    muscle_group: muscleGroupSchema
-      .optional()
-      .describe("The muscle group of the exercise template.")
-      .meta({ examples: ["chest"] }),
+      .meta({
+        description: "The title of the exercise template.",
+        examples: ["Bench Press"],
+      }),
+    exercise_type: customExerciseTypeSchema.optional(),
+    equipment_category: equipmentCategorySchema.optional().meta({
+      description: "The equipment category of the exercise template.",
+      examples: ["barbell"],
+    }),
+    muscle_group: muscleGroupSchema.optional().meta({
+      description: "The muscle group of the exercise template.",
+      examples: ["chest"],
+    }),
     other_muscles: z
       .array(muscleGroupSchema)
       .optional()
-      .describe("The other muscles of the exercise template.")
-      .meta({ examples: [["biceps", "triceps"]] }),
+      .meta({
+        description: "The other muscles of the exercise template.",
+        examples: [["biceps", "triceps"]],
+      }),
   }),
 });
