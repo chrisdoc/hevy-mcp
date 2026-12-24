@@ -10,18 +10,21 @@ export const postWorkoutsRequestExerciseSchema = z.object({
   exercise_template_id: z
     .string()
     .optional()
-    .describe("The ID of the exercise template.")
-    .meta({ examples: ["D04AC939"] }),
+    .meta({
+      description: "The ID of the exercise template.",
+      examples: ["D04AC939"],
+    }),
   superset_id: z.coerce
     .number()
     .int()
     .nullish()
-    .describe("The ID of the superset.")
-    .meta({ examples: [null] }),
+    .meta({ description: "The ID of the superset.", examples: [null] }),
   notes: z
     .string()
     .nullish()
-    .describe("Additional notes for the exercise.")
-    .meta({ examples: ["Felt good today. Form was on point."] }),
+    .meta({
+      description: "Additional notes for the exercise.",
+      examples: ["Felt good today. Form was on point."],
+    }),
   sets: z.array(postWorkoutsRequestSetSchema).optional(),
 });

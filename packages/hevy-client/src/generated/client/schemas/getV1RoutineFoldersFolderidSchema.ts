@@ -6,9 +6,6 @@
 import * as z from "zod";
 import { routineFolderSchema } from "./routineFolderSchema";
 
-/**
- * The id of the routine folder
- */
 export const getV1RoutineFoldersFolderidPathFolderIdSchema = z
   .string()
   .describe("The id of the routine folder");

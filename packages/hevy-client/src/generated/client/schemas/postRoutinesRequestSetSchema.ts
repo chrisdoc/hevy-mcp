@@ -9,50 +9,50 @@ export const postRoutinesRequestSetSchema = z.object({
   type: z
     .enum(["warmup", "normal", "failure", "dropset"])
     .optional()
-    .describe("The type of the set.")
-    .meta({ examples: ["normal"] }),
+    .meta({ description: "The type of the set.", examples: ["normal"] }),
   weight_kg: z.coerce
     .number()
     .nullish()
-    .describe("The weight in kilograms.")
-    .meta({ examples: [100] }),
+    .meta({ description: "The weight in kilograms.", examples: [100] }),
   reps: z.coerce
     .number()
     .int()
     .nullish()
-    .describe("The number of repetitions.")
-    .meta({ examples: [10] }),
+    .meta({ description: "The number of repetitions.", examples: [10] }),
   distance_meters: z.coerce
     .number()
     .int()
     .nullish()
-    .describe("The distance in meters.")
-    .meta({ examples: [null] }),
+    .meta({ description: "The distance in meters.", examples: [null] }),
   duration_seconds: z.coerce
     .number()
     .int()
     .nullish()
-    .describe("The duration in seconds.")
-    .meta({ examples: [null] }),
+    .meta({ description: "The duration in seconds.", examples: [null] }),
   custom_metric: z.coerce
     .number()
     .nullish()
-    .describe(
-      "A custom metric for the set. Currently used for steps and floors.",
-    )
-    .meta({ examples: [null] }),
+    .meta({
+      description:
+        "A custom metric for the set. Currently used for steps and floors.",
+      examples: [null],
+    }),
   rep_range: z
     .object({
       start: z.coerce
         .number()
         .optional()
-        .describe("Starting rep count for the range")
-        .meta({ examples: [8] }),
+        .meta({
+          description: "Starting rep count for the range",
+          examples: [8],
+        }),
       end: z.coerce
         .number()
         .optional()
-        .describe("Ending rep count for the range")
-        .meta({ examples: [12] }),
+        .meta({
+          description: "Ending rep count for the range",
+          examples: [12],
+        }),
     })
     .nullish()
     .describe("Range of reps for the set, if applicable"),

@@ -7,19 +7,17 @@ import * as z from "zod";
 
 export const workoutMediaSchema = z.object({
   type: z.enum(["image", "video"]).meta({ examples: ["image"] }),
-  url: z
-    .string()
-    .describe("URL of the image or video.")
-    .meta({
-      examples: [
-        "https://d2l9nsnmtah87f.cloudfront.net/profile-images/username-0b9f4d6e-6a0f-4c8e-9f5d-2a1b3c4d5e6f.jpg",
-      ],
-    }),
+  url: z.string().meta({
+    description: "URL of the image or video.",
+    examples: [
+      "https://d2l9nsnmtah87f.cloudfront.net/profile-images/username-0b9f4d6e-6a0f-4c8e-9f5d-2a1b3c4d5e6f.jpg",
+    ],
+  }),
   thumbnail_url: z
     .string()
     .optional()
-    .describe("URL of the video thumbnail. Only present for videos.")
     .meta({
+      description: "URL of the video thumbnail. Only present for videos.",
       examples: [
         "https://d2l9nsnmtah87f.cloudfront.net/workout-videos/username-0b9f4d6e-6a0f-4c8e-9f5d-2a1b3c4d5e6f.jpg",
       ],

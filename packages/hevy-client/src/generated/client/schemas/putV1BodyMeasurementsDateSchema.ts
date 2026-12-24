@@ -6,13 +6,10 @@
 import * as z from "zod";
 import { putBodyMeasurementSchema } from "./putBodyMeasurementSchema";
 
-/**
- * The date of the measurement to update (YYYY-MM-DD)
- */
-export const putV1BodyMeasurementsDatePathDateSchema = z.iso
-  .date()
-  .describe("The date of the measurement to update (YYYY-MM-DD)")
-  .meta({ examples: ["2024-01-15"] });
+export const putV1BodyMeasurementsDatePathDateSchema = z.iso.date().meta({
+  description: "The date of the measurement to update (YYYY-MM-DD)",
+  examples: ["2024-01-15"],
+});
 
 export const putV1BodyMeasurementsDateStatus200Schema = z.unknown();
 

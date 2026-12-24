@@ -10,47 +10,61 @@ export const workoutSchema = z.object({
   id: z
     .string()
     .optional()
-    .describe("The workout ID.")
-    .meta({ examples: ["b459cba5-cd6d-463c-abd6-54f8eafcadcb"] }),
+    .meta({
+      description: "The workout ID.",
+      examples: ["b459cba5-cd6d-463c-abd6-54f8eafcadcb"],
+    }),
   title: z
     .string()
     .optional()
-    .describe("The workout title.")
-    .meta({ examples: ["Morning Workout 💪"] }),
+    .meta({
+      description: "The workout title.",
+      examples: ["Morning Workout 💪"],
+    }),
   routine_id: z
     .string()
     .nullish()
-    .describe("The ID of the routine that this workout belongs to.")
-    .meta({ examples: ["b459cba5-cd6d-463c-abd6-54f8eafcadcb"] }),
+    .meta({
+      description: "The ID of the routine that this workout belongs to.",
+      examples: ["b459cba5-cd6d-463c-abd6-54f8eafcadcb"],
+    }),
   description: z
     .string()
     .nullish()
-    .describe("The workout description.")
-    .meta({ examples: ["Pushed myself to the limit today!"] }),
+    .meta({
+      description: "The workout description.",
+      examples: ["Pushed myself to the limit today!"],
+    }),
   start_time: z
     .string()
     .optional()
-    .describe(
-      "ISO 8601 timestamp of when the workout was recorded to have started.",
-    )
-    .meta({ examples: ["2021-09-14T12:00:00Z"] }),
+    .meta({
+      description:
+        "ISO 8601 timestamp of when the workout was recorded to have started.",
+      examples: ["2021-09-14T12:00:00Z"],
+    }),
   end_time: z
     .string()
     .optional()
-    .describe(
-      "ISO 8601 timestamp of when the workout was recorded to have ended.",
-    )
-    .meta({ examples: ["2021-09-14T12:00:00Z"] }),
+    .meta({
+      description:
+        "ISO 8601 timestamp of when the workout was recorded to have ended.",
+      examples: ["2021-09-14T12:00:00Z"],
+    }),
   updated_at: z
     .string()
     .optional()
-    .describe("ISO 8601 timestamp of when the workout was last updated.")
-    .meta({ examples: ["2021-09-14T12:00:00Z"] }),
+    .meta({
+      description: "ISO 8601 timestamp of when the workout was last updated.",
+      examples: ["2021-09-14T12:00:00Z"],
+    }),
   created_at: z
     .string()
     .optional()
-    .describe("ISO 8601 timestamp of when the workout was created.")
-    .meta({ examples: ["2021-09-14T12:00:00Z"] }),
+    .meta({
+      description: "ISO 8601 timestamp of when the workout was created.",
+      examples: ["2021-09-14T12:00:00Z"],
+    }),
   media: z
     .array(workoutMediaSchema)
     .optional()
@@ -61,87 +75,104 @@ export const workoutSchema = z.object({
         index: z.coerce
           .number()
           .optional()
-          .describe(
-            "Index indicating the order of the exercise in the workout.",
-          )
-          .meta({ examples: [0] }),
+          .meta({
+            description:
+              "Index indicating the order of the exercise in the workout.",
+            examples: [0],
+          }),
         title: z
           .string()
           .optional()
-          .describe("Title of the exercise")
-          .meta({ examples: ["Bench Press (Barbell)"] }),
+          .meta({
+            description: "Title of the exercise",
+            examples: ["Bench Press (Barbell)"],
+          }),
         notes: z
           .string()
           .nullish()
-          .describe("Notes on the exercise")
           .meta({
+            description: "Notes on the exercise",
             examples: ["Paid closer attention to form today. Felt great!"],
           }),
         exercise_template_id: z
           .string()
           .optional()
-          .describe(
-            "The id of the exercise template. This can be used to fetch the exercise template.",
-          )
-          .meta({ examples: ["05293BCA"] }),
+          .meta({
+            description:
+              "The id of the exercise template. This can be used to fetch the exercise template.",
+            examples: ["05293BCA"],
+          }),
         superset_id: z.coerce
           .number()
           .nullish()
-          .describe(
-            "The id of the superset that the exercise belongs to. A value of null indicates the exercise is not part of a superset.",
-          )
-          .meta({ examples: [0] }),
+          .meta({
+            description:
+              "The id of the superset that the exercise belongs to. A value of null indicates the exercise is not part of a superset.",
+            examples: [0],
+          }),
         sets: z
           .array(
             z.object({
               index: z.coerce
                 .number()
                 .optional()
-                .describe(
-                  "Index indicating the order of the set in the workout.",
-                )
-                .meta({ examples: [0] }),
+                .meta({
+                  description:
+                    "Index indicating the order of the set in the workout.",
+                  examples: [0],
+                }),
               type: z
                 .string()
                 .optional()
-                .describe(
-                  "The type of set. This can be one of 'normal', 'warmup', 'dropset', 'failure'",
-                )
-                .meta({ examples: ["normal"] }),
+                .meta({
+                  description:
+                    "The type of set. This can be one of 'normal', 'warmup', 'dropset', 'failure'",
+                  examples: ["normal"],
+                }),
               weight_kg: z.coerce
                 .number()
                 .nullish()
-                .describe("Weight lifted in kilograms.")
-                .meta({ examples: [100] }),
+                .meta({
+                  description: "Weight lifted in kilograms.",
+                  examples: [100],
+                }),
               reps: z.coerce
                 .number()
                 .nullish()
-                .describe("Number of reps logged for the set")
-                .meta({ examples: [10] }),
+                .meta({
+                  description: "Number of reps logged for the set",
+                  examples: [10],
+                }),
               distance_meters: z.coerce
                 .number()
                 .nullish()
-                .describe("Number of meters logged for the set")
-                .meta({ examples: [null] }),
+                .meta({
+                  description: "Number of meters logged for the set",
+                  examples: [null],
+                }),
               duration_seconds: z.coerce
                 .number()
                 .nullish()
-                .describe("Number of seconds logged for the set")
-                .meta({ examples: [null] }),
+                .meta({
+                  description: "Number of seconds logged for the set",
+                  examples: [null],
+                }),
               rpe: z.coerce
                 .number()
                 .nullish()
-                .describe(
-                  "RPE (Relative perceived exertion) value logged for the set",
-                )
-                .meta({ examples: [9.5] }),
+                .meta({
+                  description:
+                    "RPE (Relative perceived exertion) value logged for the set",
+                  examples: [9.5],
+                }),
               custom_metric: z.coerce
                 .number()
                 .nullish()
-                .describe(
-                  "Custom metric logged for the set (Currently only used to log floors or steps for stair machine exercises)",
-                )
-                .meta({ examples: [50] }),
+                .meta({
+                  description:
+                    "Custom metric logged for the set (Currently only used to log floors or steps for stair machine exercises)",
+                  examples: [50],
+                }),
             }),
           )
           .optional(),

@@ -11,8 +11,10 @@ export const postRoutineFolderRequestBodySchema = z.object({
       title: z
         .string()
         .optional()
-        .describe("The title of the routine folder.")
-        .meta({ examples: ["Push Pull 🏋️‍♂️"] }),
+        .meta({
+          description: "The title of the routine folder.",
+          examples: ["Push Pull 🏋️‍♂️"],
+        }),
     })
     .optional(),
 });

@@ -6,13 +6,10 @@
 import * as z from "zod";
 import { bodyMeasurementSchema } from "./bodyMeasurementSchema";
 
-/**
- * The date of the body measurement (YYYY-MM-DD)
- */
-export const putV1BodyMeasurementsDateImagePathDateSchema = z.iso
-  .date()
-  .describe("The date of the body measurement (YYYY-MM-DD)")
-  .meta({ examples: ["2024-01-15"] });
+export const putV1BodyMeasurementsDateImagePathDateSchema = z.iso.date().meta({
+  description: "The date of the body measurement (YYYY-MM-DD)",
+  examples: ["2024-01-15"],
+});
 
 export const putV1BodyMeasurementsDateImageStatus200Schema =
   bodyMeasurementSchema;
@@ -37,27 +34,18 @@ export const putV1BodyMeasurementsDateImageErrorSchema = z.union([
   putV1BodyMeasurementsDateImageStatus415Schema,
 ]);
 
-/**
- * The image file as the raw request body, up to 10 MB and 50 megapixels. It is converted to JPEG and resized to fit within 900x1200 pixels.
- */
 export const putV1BodyMeasurementsDateImageBodySchemaJpeg = z
   .instanceof(Blob)
   .describe(
     "The image file as the raw request body, up to 10 MB and 50 megapixels. It is converted to JPEG and resized to fit within 900x1200 pixels.",
   );
 
-/**
- * The image file as the raw request body, up to 10 MB and 50 megapixels. It is converted to JPEG and resized to fit within 900x1200 pixels.
- */
 export const putV1BodyMeasurementsDateImageBodySchemaPng = z
   .instanceof(Blob)
   .describe(
     "The image file as the raw request body, up to 10 MB and 50 megapixels. It is converted to JPEG and resized to fit within 900x1200 pixels.",
   );
 
-/**
- * The image file as the raw request body, up to 10 MB and 50 megapixels. It is converted to JPEG and resized to fit within 900x1200 pixels.
- */
 export const putV1BodyMeasurementsDateImageBodySchemaWebp = z
   .instanceof(Blob)
   .describe(

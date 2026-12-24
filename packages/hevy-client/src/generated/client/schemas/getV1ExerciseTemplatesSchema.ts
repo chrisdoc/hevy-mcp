@@ -6,9 +6,6 @@
 import * as z from "zod";
 import { exerciseTemplateSchema } from "./exerciseTemplateSchema";
 
-/**
- * Page number (Must be 1 or greater)
- */
 export const getV1ExerciseTemplatesQueryPageSchema = z.coerce
   .number()
   .int()
@@ -16,9 +13,6 @@ export const getV1ExerciseTemplatesQueryPageSchema = z.coerce
   .default(1)
   .describe("Page number (Must be 1 or greater)");
 
-/**
- * Number of items on the requested page (Max 100)
- */
 export const getV1ExerciseTemplatesQueryPageSizeSchema = z.coerce
   .number()
   .int()

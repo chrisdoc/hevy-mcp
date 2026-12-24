@@ -10,38 +10,47 @@ export const exerciseTemplateSchema = z.object({
   id: z
     .string()
     .optional()
-    .describe("The exercise template ID.")
-    .meta({ examples: ["b459cba5-cd6d-463c-abd6-54f8eafcadcb"] }),
+    .meta({
+      description: "The exercise template ID.",
+      examples: ["b459cba5-cd6d-463c-abd6-54f8eafcadcb"],
+    }),
   title: z
     .string()
     .optional()
-    .describe("The exercise title.")
-    .meta({ examples: ["Bench Press (Barbell)"] }),
+    .meta({
+      description: "The exercise title.",
+      examples: ["Bench Press (Barbell)"],
+    }),
   type: z
     .string()
     .optional()
-    .describe("The exercise type.")
-    .meta({ examples: ["weight_reps"] }),
+    .meta({ description: "The exercise type.", examples: ["weight_reps"] }),
   primary_muscle_group: z
     .string()
     .optional()
-    .describe("The primary muscle group of the exercise.")
-    .meta({ examples: ["chest"] }),
+    .meta({
+      description: "The primary muscle group of the exercise.",
+      examples: ["chest"],
+    }),
   secondary_muscle_groups: z
     .array(z.string())
     .optional()
     .describe("The secondary muscle groups of the exercise."),
-  equipment: equipmentCategorySchema.optional().meta({ examples: ["barbell"] }),
+  equipment: equipmentCategorySchema.optional(),
   is_custom: z
     .boolean()
     .optional()
-    .describe("A boolean indicating whether the exercise is a custom exercise.")
-    .meta({ examples: [false] }),
+    .meta({
+      description:
+        "A boolean indicating whether the exercise is a custom exercise.",
+      examples: [false],
+    }),
   thumbnail_url: z
     .string()
     .nullish()
-    .describe(
-      "URL of the exercise's thumbnail image, or null if the exercise has none.",
-    )
-    .meta({ examples: [null] }),
+    .meta({
+      description:
+        "URL of the exercise's thumbnail image, or null if the exercise has none.",
+      examples: [null],
+    }),
 });

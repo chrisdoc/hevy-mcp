@@ -52,6 +52,8 @@ export default defineConfig({
 		pluginZod({
 			output: { path: "./client/schemas", barrel: { type: "named" } },
 			coercion: { numbers: true },
+			// Keep descriptions and examples on the runtime schemas; the default is JSDoc only.
+			meta: "schema",
 		}),
 	],
 });

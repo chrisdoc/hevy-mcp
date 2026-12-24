@@ -9,38 +9,45 @@ export const userInfoSchema = z.object({
   id: z
     .string()
     .optional()
-    .describe("The user ID.")
-    .meta({ examples: ["9c465af3-de7d-42bc-9c7c-f0170396358b"] }),
+    .meta({
+      description: "The user ID.",
+      examples: ["9c465af3-de7d-42bc-9c7c-f0170396358b"],
+    }),
   username: z
     .string()
     .optional()
-    .describe("The user's username.")
-    .meta({ examples: ["jhon"] }),
+    .meta({ description: "The user's username.", examples: ["jhon"] }),
   name: z
     .string()
     .optional()
-    .describe("The user's display name.")
-    .meta({ examples: ["John doe"] }),
+    .meta({ description: "The user's display name.", examples: ["John doe"] }),
   url: z
     .string()
     .optional()
-    .describe("The user's public profile URL.")
-    .meta({ examples: ["https://hevy.com/user/jhon"] }),
+    .meta({
+      description: "The user's public profile URL.",
+      examples: ["https://hevy.com/user/jhon"],
+    }),
   weight_unit: z
     .enum(["kg", "lbs"])
     .optional()
-    .describe("The user's preferred weight unit. Defaults to kg if unset.")
-    .meta({ examples: ["kg"] }),
+    .meta({
+      description: "The user's preferred weight unit. Defaults to kg if unset.",
+      examples: ["kg"],
+    }),
   distance_unit: z
     .enum(["kilometers", "miles"])
     .optional()
-    .describe(
-      "The user's preferred distance unit. Defaults to kilometers if unset.",
-    )
-    .meta({ examples: ["kilometers"] }),
+    .meta({
+      description:
+        "The user's preferred distance unit. Defaults to kilometers if unset.",
+      examples: ["kilometers"],
+    }),
   is_pro: z
     .boolean()
     .optional()
-    .describe("Whether the user has an active Hevy Pro subscription.")
-    .meta({ examples: [true] }),
+    .meta({
+      description: "Whether the user has an active Hevy Pro subscription.",
+      examples: [true],
+    }),
 });

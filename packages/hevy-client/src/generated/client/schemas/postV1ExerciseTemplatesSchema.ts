@@ -11,29 +11,29 @@ export const postV1ExerciseTemplatesStatus200Schema = z.object({
     .number()
     .int()
     .optional()
-    .describe("The ID of the exercise template")
-    .meta({ examples: [123] }),
+    .meta({ description: "The ID of the exercise template", examples: [123] }),
 });
 
 export const postV1ExerciseTemplatesStatus400Schema = z.object({
   error: z
     .string()
     .optional()
-    .describe("Error message")
-    .meta({ examples: ["Invalid request body"] }),
+    .meta({ description: "Error message", examples: ["Invalid request body"] }),
 });
 
 export const postV1ExerciseTemplatesStatus403Schema = z.object({
   error: z
     .string()
     .optional()
-    .describe("Error code")
-    .meta({ examples: ["exceeds-custom-exercise-limit"] }),
+    .meta({
+      description: "Error code",
+      examples: ["exceeds-custom-exercise-limit"],
+    }),
   message: z
     .string()
     .optional()
-    .describe("Human-readable explanation")
     .meta({
+      description: "Human-readable explanation",
       examples: [
         "Free accounts are limited to 7 custom exercises. Upgrade to Hevy Pro (https://hevy.com/plans) to create more.",
       ],

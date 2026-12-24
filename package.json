@@ -62,7 +62,7 @@
 		"openapi": "node ./scripts/codegen/openapi-spec.js",
 		"check:openapi": "node ./scripts/codegen/check-openapi-spec.js",
 		"build": "pnpm --filter hevy-mcp run build",
-		"build:client": "pnpm --filter @hevy-mcp/hevy-client run build:client && oxfmt --write packages/hevy-client/src/generated",
+		"build:client": "pnpm --filter @hevy-mcp/hevy-client run build:client && oxfmt --write packages/hevy-client/src/generated && oxfmt --write packages/hevy-client/src/generated",
 		"prepack": "pnpm run check:server-manifest && pnpm run build",
 		"start": "node --env-file .env packages/node/dist/cli.mjs",
 		"dev": "tsx watch --env-file .env --clear-screen=false packages/node/src/cli.ts",

@@ -6,9 +6,6 @@
 import * as z from "zod";
 import { bodyMeasurementSchema } from "./bodyMeasurementSchema";
 
-/**
- * Page number (Must be 1 or greater)
- */
 export const getV1BodyMeasurementsQueryPageSchema = z.coerce
   .number()
   .int()
@@ -16,9 +13,6 @@ export const getV1BodyMeasurementsQueryPageSchema = z.coerce
   .default(1)
   .describe("Page number (Must be 1 or greater)");
 
-/**
- * Number of items per page (Max 10)
- */
 export const getV1BodyMeasurementsQueryPageSizeSchema = z.coerce
   .number()
   .int()

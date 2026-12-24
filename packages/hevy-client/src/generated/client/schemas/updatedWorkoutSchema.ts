@@ -7,9 +7,9 @@ import * as z from "zod";
 import { workoutSchema } from "./workoutSchema";
 
 export const updatedWorkoutSchema = z.object({
-  type: z
-    .string()
-    .describe("Indicates the type of the event (updated)")
-    .meta({ examples: ["updated"] }),
+  type: z.string().meta({
+    description: "Indicates the type of the event (updated)",
+    examples: ["updated"],
+  }),
   workout: workoutSchema,
 });

@@ -6,9 +6,6 @@
 import * as z from "zod";
 import { workoutSchema } from "./workoutSchema";
 
-/**
- * Page number (Must be 1 or greater)
- */
 export const getV1WorkoutsQueryPageSchema = z.coerce
   .number()
   .int()
@@ -16,9 +13,6 @@ export const getV1WorkoutsQueryPageSchema = z.coerce
   .default(1)
   .describe("Page number (Must be 1 or greater)");
 
-/**
- * Number of items on the requested page (Max 10)
- */
 export const getV1WorkoutsQueryPageSizeSchema = z.coerce
   .number()
   .int()
@@ -32,14 +26,12 @@ export const getV1WorkoutsStatus200Schema = z.object({
     .number()
     .int()
     .optional()
-    .describe("Current page number")
-    .meta({ examples: [1] }),
+    .meta({ description: "Current page number", examples: [1] }),
   page_count: z.coerce
     .number()
     .int()
     .optional()
-    .describe("Total number of pages")
-    .meta({ examples: [5] }),
+    .meta({ description: "Total number of pages", examples: [5] }),
   workouts: z.array(workoutSchema).optional(),
 });
 

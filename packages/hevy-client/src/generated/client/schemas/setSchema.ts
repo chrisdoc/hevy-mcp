@@ -9,45 +9,53 @@ export const setSchema = z.object({
   index: z.coerce
     .number()
     .optional()
-    .describe("Index indicating the order of the set in the workout.")
-    .meta({ examples: [0] }),
+    .meta({
+      description: "Index indicating the order of the set in the workout.",
+      examples: [0],
+    }),
   type: z
     .string()
     .optional()
-    .describe(
-      "The type of set. This can be one of 'normal', 'warmup', 'dropset', 'failure'",
-    )
-    .meta({ examples: ["normal"] }),
+    .meta({
+      description:
+        "The type of set. This can be one of 'normal', 'warmup', 'dropset', 'failure'",
+      examples: ["normal"],
+    }),
   weight_kg: z.coerce
     .number()
     .nullish()
-    .describe("Weight lifted in kilograms.")
-    .meta({ examples: [100] }),
+    .meta({ description: "Weight lifted in kilograms.", examples: [100] }),
   reps: z.coerce
     .number()
     .nullish()
-    .describe("Number of reps logged for the set")
-    .meta({ examples: [10] }),
+    .meta({ description: "Number of reps logged for the set", examples: [10] }),
   distance_meters: z.coerce
     .number()
     .nullish()
-    .describe("Number of meters logged for the set")
-    .meta({ examples: [null] }),
+    .meta({
+      description: "Number of meters logged for the set",
+      examples: [null],
+    }),
   duration_seconds: z.coerce
     .number()
     .nullish()
-    .describe("Number of seconds logged for the set")
-    .meta({ examples: [null] }),
+    .meta({
+      description: "Number of seconds logged for the set",
+      examples: [null],
+    }),
   rpe: z.coerce
     .number()
     .nullish()
-    .describe("RPE (Relative perceived exertion) value logged for the set")
-    .meta({ examples: [9.5] }),
+    .meta({
+      description: "RPE (Relative perceived exertion) value logged for the set",
+      examples: [9.5],
+    }),
   custom_metric: z.coerce
     .number()
     .nullish()
-    .describe(
-      "Custom metric logged for the set (Currently only used to log floors or steps for stair machine exercises)",
-    )
-    .meta({ examples: [50] }),
+    .meta({
+      description:
+        "Custom metric logged for the set (Currently only used to log floors or steps for stair machine exercises)",
+      examples: [50],
+    }),
 });

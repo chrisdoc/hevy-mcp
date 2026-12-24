@@ -9,127 +9,156 @@ export const routineSchema = z.object({
   id: z
     .string()
     .optional()
-    .describe("The routine ID.")
-    .meta({ examples: ["b459cba5-cd6d-463c-abd6-54f8eafcadcb"] }),
+    .meta({
+      description: "The routine ID.",
+      examples: ["b459cba5-cd6d-463c-abd6-54f8eafcadcb"],
+    }),
   title: z
     .string()
     .optional()
-    .describe("The routine title.")
-    .meta({ examples: ["Upper Body 💪"] }),
+    .meta({ description: "The routine title.", examples: ["Upper Body 💪"] }),
   folder_id: z.coerce
     .number()
     .nullish()
-    .describe("The routine folder ID.")
-    .meta({ examples: [42] }),
+    .meta({ description: "The routine folder ID.", examples: [42] }),
   updated_at: z
     .string()
     .optional()
-    .describe("ISO 8601 timestamp of when the routine was last updated.")
-    .meta({ examples: ["2021-09-14T12:00:00Z"] }),
+    .meta({
+      description: "ISO 8601 timestamp of when the routine was last updated.",
+      examples: ["2021-09-14T12:00:00Z"],
+    }),
   created_at: z
     .string()
     .optional()
-    .describe("ISO 8601 timestamp of when the routine was created.")
-    .meta({ examples: ["2021-09-14T12:00:00Z"] }),
+    .meta({
+      description: "ISO 8601 timestamp of when the routine was created.",
+      examples: ["2021-09-14T12:00:00Z"],
+    }),
   exercises: z
     .array(
       z.object({
         index: z.coerce
           .number()
           .optional()
-          .describe(
-            "Index indicating the order of the exercise in the routine.",
-          )
-          .meta({ examples: [0] }),
+          .meta({
+            description:
+              "Index indicating the order of the exercise in the routine.",
+            examples: [0],
+          }),
         title: z
           .string()
           .optional()
-          .describe("Title of the exercise")
-          .meta({ examples: ["Bench Press (Barbell)"] }),
+          .meta({
+            description: "Title of the exercise",
+            examples: ["Bench Press (Barbell)"],
+          }),
         rest_seconds: z.coerce
           .number()
           .int()
           .nullish()
-          .describe("The rest time in seconds between sets of the exercise")
-          .meta({ examples: [60] }),
+          .meta({
+            description:
+              "The rest time in seconds between sets of the exercise",
+            examples: [60],
+          }),
         notes: z
           .string()
           .nullish()
-          .describe("Routine notes on the exercise")
-          .meta({ examples: ["Focus on form. Go down to 90 degrees."] }),
+          .meta({
+            description: "Routine notes on the exercise",
+            examples: ["Focus on form. Go down to 90 degrees."],
+          }),
         exercise_template_id: z
           .string()
           .optional()
-          .describe(
-            "The id of the exercise template. This can be used to fetch the exercise template.",
-          )
-          .meta({ examples: ["05293BCA"] }),
+          .meta({
+            description:
+              "The id of the exercise template. This can be used to fetch the exercise template.",
+            examples: ["05293BCA"],
+          }),
         superset_id: z.coerce
           .number()
           .nullish()
-          .describe(
-            "The id of the superset that the exercise belongs to. A value of null indicates the exercise is not part of a superset.",
-          )
-          .meta({ examples: [0] }),
+          .meta({
+            description:
+              "The id of the superset that the exercise belongs to. A value of null indicates the exercise is not part of a superset.",
+            examples: [0],
+          }),
         sets: z
           .array(
             z.object({
               index: z.coerce
                 .number()
                 .optional()
-                .describe(
-                  "Index indicating the order of the set in the routine.",
-                )
-                .meta({ examples: [0] }),
+                .meta({
+                  description:
+                    "Index indicating the order of the set in the routine.",
+                  examples: [0],
+                }),
               type: z
                 .string()
                 .optional()
-                .describe(
-                  "The type of set. This can be one of 'normal', 'warmup', 'dropset', 'failure'",
-                )
-                .meta({ examples: ["normal"] }),
+                .meta({
+                  description:
+                    "The type of set. This can be one of 'normal', 'warmup', 'dropset', 'failure'",
+                  examples: ["normal"],
+                }),
               weight_kg: z.coerce
                 .number()
                 .nullish()
-                .describe("Weight lifted in kilograms.")
-                .meta({ examples: [100] }),
+                .meta({
+                  description: "Weight lifted in kilograms.",
+                  examples: [100],
+                }),
               reps: z.coerce
                 .number()
                 .nullish()
-                .describe("Number of reps logged for the set")
-                .meta({ examples: [10] }),
+                .meta({
+                  description: "Number of reps logged for the set",
+                  examples: [10],
+                }),
               rep_range: z
                 .object({
                   start: z.coerce
                     .number()
                     .nullish()
-                    .describe("Starting rep count for the range")
-                    .meta({ examples: [8] }),
+                    .meta({
+                      description: "Starting rep count for the range",
+                      examples: [8],
+                    }),
                   end: z.coerce
                     .number()
                     .nullish()
-                    .describe("Ending rep count for the range")
-                    .meta({ examples: [12] }),
+                    .meta({
+                      description: "Ending rep count for the range",
+                      examples: [12],
+                    }),
                 })
                 .nullish()
                 .describe("Range of reps for the set, if applicable"),
               distance_meters: z.coerce
                 .number()
                 .nullish()
-                .describe("Number of meters logged for the set")
-                .meta({ examples: [null] }),
+                .meta({
+                  description: "Number of meters logged for the set",
+                  examples: [null],
+                }),
               duration_seconds: z.coerce
                 .number()
                 .nullish()
-                .describe("Number of seconds logged for the set")
-                .meta({ examples: [null] }),
+                .meta({
+                  description: "Number of seconds logged for the set",
+                  examples: [null],
+                }),
               custom_metric: z.coerce
                 .number()
                 .nullish()
-                .describe(
-                  "Custom metric logged for the set (Currently only used to log floors or steps for stair machine exercises)",
-                )
-                .meta({ examples: [50] }),
+                .meta({
+                  description:
+                    "Custom metric logged for the set (Currently only used to log floors or steps for stair machine exercises)",
+                  examples: [50],
+                }),
             }),
           )
           .optional(),
