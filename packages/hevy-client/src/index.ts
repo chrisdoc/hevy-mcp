@@ -21,6 +21,7 @@ export {
 export {
 	createHevyClient,
 	type CreateHevyClientOptions,
+	type HevyAuthScheme,
 	type HevyClient,
 	type HevyClientOptions,
 	type HevyRequestOptions,

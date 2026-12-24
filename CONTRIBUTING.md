@@ -398,6 +398,50 @@ fork configuration:
   account. For the maintainer environment, set these to `otel-logs` and
   `otel`; self-hosters can omit or replace them.
 
+### Hevy OAuth app
+
+With `OAUTH_KV` bound, the Worker signs users in with
+[Hevy OAuth](https://developers.hevy.com/authentication) when both Worker
+secrets are set:
+
+- `HEVY_OAUTH_CLIENT_ID` and `HEVY_OAUTH_CLIENT_SECRET`: the client ID and
+  secret of a Hevy OAuth app from [developers.hevy.com/apps](https://developers.hevy.com/apps).
+  Register `<worker origin>/oauth/callback` as a redirect URI, for example
+  `https://mcp.hevy-mcp.dev/oauth/callback`. Hevy fixes scopes per app; the
+  MCP tools need `modify-workout`, `modify-routine`, `modify-exercise`,
+  `modify-body-measurement`, and `read-profile`.
+
+Without them, `/authorize` keeps asking for a Hevy API key. Setting only one
+fails closed with a configuration error. PR preview URLs change per PR, so
+Hevy OAuth works on a preview only when its callback URL is registered.
+
+The maintainer's credentials live in 1Password and load through
+[varlock](https://varlock.dev) from
+[packages/worker/.env.schema](./packages/worker/.env.schema). Only these two
+scripts load that schema, so other commands, tests, and CI need no 1Password:
+
+```bash
+MISE_AUTO_INSTALL=false mise exec -- pnpm run worker:dev:oauth
+MISE_AUTO_INSTALL=false mise exec -- pnpm run worker:oauth-secrets:push
+```
+
+`worker:dev:oauth` runs `cf dev` with the credentials in its environment; the
+development config then declares them as Worker secrets. A
+`packages/worker/.dev.vars` file takes precedence over the environment for
+secrets, so put the OAuth values there too or remove the file while using this
+script. Register `http://127.0.0.1:8787/oauth/callback` in the Hevy app for
+local sign-in.
+
+Production deploys upload both secrets from the `production` GitHub
+Environment secrets `HEVY_OAUTH_CLIENT_ID` and `HEVY_OAUTH_CLIENT_SECRET`
+(see the release workflow). With neither set, the deploy skips the step and
+`/authorize` keeps the API-key form; with only one set, the deploy fails.
+
+`worker:oauth-secrets:push` uploads both secrets by hand to the Worker named by
+`CLOUDFLARE_WORKER_NAME` with `cf workers secrets update`, passing each value
+on stdin rather than as a command-line argument. It changes a live Worker.
+Forks can also set the secrets in the Cloudflare dashboard.
+
 Cross-origin MCP browser requests must send an exact origin from the Worker's
 allowlist; same-origin requests and requests without `Origin` are accepted.
 [`DEFAULT_ALLOWED_ORIGINS` and `validateOrigin` in worker-http-helpers.ts](./packages/worker/src/worker-http-helpers.ts)

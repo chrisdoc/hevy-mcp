@@ -24,6 +24,8 @@
 		"@cloudflare/vite-plugin": "2.0.0-rc.10",
 		"@hevy-mcp/core": "workspace:*",
 		"@hevy-mcp/hevy-client": "workspace:*",
+		"@varlock/1password-plugin": "2.0.7",
+		"varlock": "1.26.0",
 		"vite": "8.4.1"
 	}
 }

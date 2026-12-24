@@ -38,10 +38,14 @@ For client JSON and Codex commands, see
 ### OAuth
 
 With a valid `OAUTH_KV` binding, the Worker also exposes discovery metadata,
-`/register`, `/authorize`, and `/token`. The authorization form validates a
-Hevy key and stores it encrypted in the OAuth grant. This is distinct from the
-non-persisting direct bearer path. Access tokens last seven days; refresh tokens
-last 30 days. PKCE uses S256.
+`/register`, `/authorize`, and `/token`. With a Hevy OAuth app configured
+(`HEVY_OAUTH_CLIENT_ID` and `HEVY_OAUTH_CLIENT_SECRET`), `/authorize` shows a
+consent page, then sends the user to hevy.com; `/oauth/callback` exchanges
+Hevy's code and stores the Hevy access and refresh tokens encrypted in the
+OAuth grant. MCP access tokens expire just before the one-hour Hevy token, and
+each refresh rotates the Hevy tokens. Without a Hevy OAuth app, the
+authorization form validates a Hevy key and stores it encrypted in the grant,
+with seven-day access tokens. Refresh tokens last 30 days. PKCE uses S256.
 
 OAuth is useful for any remote MCP client that cannot attach a fixed header,
 not only browser clients. Direct Hevy-key bearer requests remain supported.

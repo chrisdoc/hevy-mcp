@@ -78,6 +78,8 @@
 		"check:server-manifest": "node scripts/server-manifest.mjs check",
 		"version": "node scripts/server-manifest.mjs sync && git add server.json packages/node/server.json",
 		"worker:dev": "pnpm --dir packages/worker exec cf dev",
+		"worker:dev:oauth": "pnpm --dir packages/worker exec varlock run -- cf dev",
+		"worker:oauth-secrets:push": "pnpm --dir packages/worker exec varlock run -- node ../../scripts/worker-push-oauth-secrets.mjs",
 		"worker:dry-run": "pnpm --dir packages/worker exec cf build && pnpm --dir packages/worker exec cf deploy --dry-run --prebuilt && node scripts/check-worker-bundle.mjs",
 		"fix": "oxlint --fix . --type-aware --type-check --ignore-pattern 'packages/hevy-client/kubb.config.ts' && oxfmt . --write"
 	},

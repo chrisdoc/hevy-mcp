@@ -3,3 +3,9 @@ MCP_DISABLE_ORIGIN_CHECK=true
 
 # Optional: enables Worker feedback submission through the OTLP collector.
 # OTEL_COLLECTOR_TOKEN=replace-with-collector-token
+
+# Optional: Hevy OAuth app credentials for local sign-in with hevy.com.
+# `pnpm run worker:dev:oauth` loads them from 1Password instead; values in
+# this file take precedence over that environment.
+# HEVY_OAUTH_CLIENT_ID=replace-with-client-id
+# HEVY_OAUTH_CLIENT_SECRET=replace-with-client-secret

@@ -4,6 +4,7 @@ import {
 	type AuthRequest,
 	AuthorizationError,
 	CimdFetchError,
+	type ConsentDescription,
 	OAuthProvider,
 	type OAuthHelpers,
 } from "@cloudflare/workers-oauth-provider";
@@ -15,9 +16,41 @@ import {
 import { DEFAULT_API_TIMEOUT_MS } from "@hevy-mcp/hevy-client";
 import { executionOutcome, executionResponse } from "./execution-response.js";
 import { CORS_ALLOWED_METHODS, response } from "./worker-http-helpers.js";
+import {
+	HEVY_OAUTH_CALLBACK_PATH,
+	type HevyOAuthAppEnv,
+	parseHevyOAuthGrantProps,
+	resolveHevyOAuthApp,
+} from "./worker-hevy-oauth.js";
+import {
+	handleHevyAuthorizePost,
+	handleHevyOAuthCallback,
+	type HevyTokenFetchDependency,
+	hevyTokenExchangeCallback,
+} from "./worker-hevy-oauth-flow.js";
+import {
+	AUTHORIZE_PATH,
+	authorizeErrorResponse,
+	htmlResponse,
+	isString,
+	renderAuthorizePage,
+	renderHevyConsentPage,
+	WORKER_CONFIGURATION_ERROR,
+} from "./worker-oauth-pages.js";
+
+export {
+	type AuthorizePageOptions,
+	type HevyConsentPageOptions,
+	renderAuthorizePage,
+	renderHevyConsentPage,
+} from "./worker-oauth-pages.js";
+export {
+	handleHevyAuthorizePost,
+	handleHevyOAuthCallback,
+	hevyTokenExchangeCallback,
+} from "./worker-hevy-oauth-flow.js";
 
 const MCP_PATH = "/mcp";
-const AUTHORIZE_PATH = "/authorize";
 const TOKEN_PATH = "/token";
 const REGISTER_PATH = "/register";
 
@@ -28,7 +61,8 @@ export const WORKER_INVOCATION_TIMEOUT_MS = DEFAULT_API_TIMEOUT_MS;
 // clients to refresh several times per day, and every refresh writes both the
 // grant and a new access token. Keep refresh tokens enabled for client UX, but
 // make normal sessions long-lived enough to stay well below KV's free-plan
-// write quota.
+// write quota. Grants backed by Hevy OAuth override the access-token TTL so it
+// ends just before the one-hour Hevy access token it carries.
 export const OAUTH_ACCESS_TOKEN_TTL_SECONDS = 7 * 24 * 60 * 60;
 export const OAUTH_REFRESH_TOKEN_TTL_SECONDS = 30 * 24 * 60 * 60;
 
@@ -36,7 +70,6 @@ export const OAUTH_REFRESH_TOKEN_TTL_SECONDS = 30 * 24 * 60 * 60;
 export type HevyApiKeyValidation = "valid" | "invalid";
 type HevyOAuthValidation = HevyApiKeyValidation | "config-error";
 
-const WORKER_CONFIGURATION_ERROR = "Worker configuration error";
 const EXPIRED_OR_UNKNOWN_CLIENT_MESSAGE =
 	"Unknown or expired OAuth client registration. Remove and re-add the " +
 	"Hevy MCP connector in your client to re-register, then try again.";
@@ -55,12 +88,23 @@ export interface HevyOAuthDependencies<Env> {
 	serveMcp(
 		request: Request,
 		env: Env,
-		apiKey: string,
+		credential: HevyCredential,
 		deadline?: number,
 	): Promise<Response>;
+	/** Fetch used for Hevy's token endpoint; defaults to the global fetch. */
+	fetch?: HevyTokenFetchDependency["fetch"];
 }
 
-/** Grant props stored (encrypted) by the OAuth provider for each grant. */
+/** The Hevy credential an MCP request runs with. */
+export type HevyCredential =
+	| { kind: "api-key"; apiKey: string }
+	| { kind: "oauth"; accessToken: string; userId: string };
+
+/**
+ * Grant props stored (encrypted) for a grant authorized with a Hevy API key
+ * on the consent page. Grants authorized through Hevy OAuth store
+ * `HevyOAuthGrantProps` instead.
+ */
 export interface HevyGrantProps {
 	hevyApiKey: string;
 	[key: string]: unknown;
@@ -82,10 +126,6 @@ export interface HevyOAuthWorker<Env> {
  */
 export function hasOAuthAccessTokenFormat(token: string): boolean {
 	return /^[^:]+:[^:]+:[^:]+$/.test(token);
-}
-
-function isString<T>(value: T): value is T & string {
-	return z.string().safeParse(value).success;
 }
 
 async function deriveUserId(apiKey: string): Promise<string> {
@@ -144,143 +184,6 @@ export function decodeAuthRequest(encoded: string): AuthRequest | null {
 		return null;
 	}
 	return validateAuthRequest(parsed);
-}
-
-function escapeHtml(value: string): string {
-	return value
-		.replaceAll("&", "&amp;")
-		.replaceAll("<", "&lt;")
-		.replaceAll(">", "&gt;")
-		.replaceAll('"', "&quot;")
-		.replaceAll("'", "&#39;");
-}
-
-interface HtmlResponseHeaders {
-	readonly [key: string]: string;
-}
-
-const HTML_RESPONSE_HEADERS: HtmlResponseHeaders = {
-	"Content-Type": "text/html; charset=utf-8",
-	"Cache-Control": "no-store",
-	"X-Frame-Options": "DENY",
-	"Referrer-Policy": "no-referrer",
-	// No form-action directive: Chrome applies it to the redirect that
-	// follows the form submission, which would block the 302 back to the
-	// OAuth client's redirect_uri (e.g. claude.ai) after approval.
-	"Content-Security-Policy":
-		"default-src 'none'; style-src 'unsafe-inline'; " +
-		"frame-ancestors 'none'; base-uri 'none'",
-};
-
-function htmlResponse(body: string, status = 200): Response {
-	return new Response(body, { status, headers: HTML_RESPONSE_HEADERS });
-}
-
-const AUTHORIZE_PAGE_STYLES = `
-	:root { color-scheme: light dark; }
-	body {
-		font-family: system-ui, -apple-system, sans-serif;
-		background: #f4f4f5; color: #18181b;
-		display: flex; justify-content: center;
-		margin: 0; padding: 2rem 1rem; min-height: 100vh;
-		box-sizing: border-box;
-	}
-	main {
-		background: #ffffff; border: 1px solid #e4e4e7; border-radius: 12px;
-		padding: 2rem; max-width: 26rem; width: 100%;
-		height: fit-content; box-sizing: border-box;
-	}
-	h1 { font-size: 1.25rem; margin: 0 0 1rem; }
-	p { line-height: 1.5; margin: 0 0 1rem; }
-	label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
-	input[type="password"] {
-		width: 100%; box-sizing: border-box; font-size: 1rem;
-		padding: 0.6rem 0.75rem; margin-bottom: 1rem;
-		border: 1px solid #d4d4d8; border-radius: 8px;
-		background: inherit; color: inherit;
-	}
-	button {
-		width: 100%; font-size: 1rem; font-weight: 600;
-		padding: 0.7rem; border: none; border-radius: 8px;
-		background: #2563eb; color: #ffffff; cursor: pointer;
-	}
-	.error {
-		background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c;
-		border-radius: 8px; padding: 0.75rem; margin-bottom: 1rem;
-	}
-	.hint { font-size: 0.875rem; color: #52525b; }
-	a { color: #2563eb; }
-	@media (prefers-color-scheme: dark) {
-		body { background: #18181b; color: #fafafa; }
-		main { background: #27272a; border-color: #3f3f46; }
-		input[type="password"] { border-color: #52525b; }
-		.error { background: #450a0a; border-color: #7f1d1d; color: #fca5a5; }
-		.hint { color: #a1a1aa; }
-	}
-`;
-
-export interface AuthorizePageOptions {
-	clientName: string;
-	redirectUri: string;
-	encodedRequest: string;
-	error?: string;
-}
-
-function describeRedirectHost(redirectUri: string): string {
-	try {
-		return new URL(redirectUri).host || redirectUri;
-	} catch {
-		return redirectUri;
-	}
-}
-
-export function renderAuthorizePage(options: AuthorizePageOptions): string {
-	const clientName = escapeHtml(options.clientName);
-	const redirectHost = escapeHtml(describeRedirectHost(options.redirectUri));
-	const encodedRequest = escapeHtml(options.encodedRequest);
-	const errorBanner = options.error
-		? `<div class="error">${escapeHtml(options.error)}</div>`
-		: "";
-	return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connect ${clientName} to Hevy</title>
-<style>${AUTHORIZE_PAGE_STYLES}</style>
-</head>
-<body>
-<main>
-<h1>Connect to Hevy</h1>
-<p>An app calling itself <strong>${clientName}</strong> is requesting access
-to your Hevy account through the hevy-mcp server.</p>
-<p>You will be redirected to <strong>${redirectHost}</strong>. Continue only
-if you trust that site.</p>
-${errorBanner}
-<form method="post" action="${AUTHORIZE_PATH}">
-<input type="hidden" name="oauth_request" value="${encodedRequest}">
-<label for="hevy_api_key">Hevy API key</label>
-<input type="password" id="hevy_api_key" name="hevy_api_key"
-	autocomplete="off" required>
-<button type="submit">Connect</button>
-</form>
-<p class="hint">Find your API key at
-<a href="https://hevy.com/settings?developer" rel="noreferrer">
-hevy.com/settings &rarr; Developer</a> (requires Hevy Pro). The key is
-validated with Hevy and stored encrypted for this connection only. Rotating
-the key in Hevy revokes access.</p>
-</main>
-</body>
-</html>`;
-}
-
-function authorizeErrorResponse(message: string, status: number): Response {
-	return htmlResponse(
-		`<!doctype html><html lang="en"><head><meta charset="utf-8">` +
-			`<title>Authorization error</title></head>` +
-			`<body><p>${escapeHtml(message)}</p></body></html>`,
-		status,
-	);
 }
 
 interface ValidationFailure {
@@ -438,10 +341,11 @@ function logOAuthAuthorizeRejection<T>(
 	console.warn(base);
 }
 
-export async function handleAuthorizeGet(
+/** Parse, require PKCE, and confirm the client exists; or the error page. */
+async function parseAuthorizeRequest(
 	request: Request,
 	helpers: OAuthHelpers,
-): Promise<Response> {
+): Promise<{ authRequest: AuthRequest; clientName: string } | Response> {
 	let parsedRequest: AuthRequest;
 	try {
 		parsedRequest = await helpers.parseAuthRequest(request);
@@ -466,12 +370,51 @@ export async function handleAuthorizeGet(
 		});
 		return authorizeErrorResponse(EXPIRED_OR_UNKNOWN_CLIENT_MESSAGE, 400);
 	}
+	return {
+		authRequest,
+		clientName: client.clientName?.trim() || client.clientId,
+	};
+}
+
+export async function handleAuthorizeGet(
+	request: Request,
+	helpers: OAuthHelpers,
+): Promise<Response> {
+	const parsed = await parseAuthorizeRequest(request, helpers);
+	if (parsed instanceof Response) return parsed;
 	return htmlResponse(
 		renderAuthorizePage({
-			clientName: client.clientName?.trim() || client.clientId,
-			redirectUri: authRequest.redirectUri,
-			encodedRequest: encodeAuthRequest(authRequest),
+			clientName: parsed.clientName,
+			redirectUri: parsed.authRequest.redirectUri,
+			encodedRequest: encodeAuthRequest(parsed.authRequest),
 		}),
+	);
+}
+
+/** GET /authorize with Hevy OAuth: the consent page before the redirect. */
+export async function handleHevyAuthorizeGet(
+	request: Request,
+	helpers: OAuthHelpers,
+): Promise<Response> {
+	const parsed = await parseAuthorizeRequest(request, helpers);
+	if (parsed instanceof Response) return parsed;
+	let consent: ConsentDescription;
+	try {
+		consent = await helpers.describeConsent(parsed.authRequest);
+	} catch (error) {
+		const rejection = classifyAuthorizeParseError(error);
+		logOAuthAuthorizeRejection(
+			"oauth-authorize-client-lookup",
+			rejection,
+			error,
+		);
+		return authorizeErrorResponse(rejection.message, 400);
+	}
+	const transaction = await helpers.beginConsent(parsed.authRequest);
+	return htmlResponse(
+		renderHevyConsentPage({ consent, handle: transaction.handle }),
+		200,
+		transaction.headers,
 	);
 }
 
@@ -572,7 +515,10 @@ export async function handleAuthorizePost<Env>(
 	}
 }
 
-function oauthUnauthorizedResponse(request: Request): Response {
+function oauthUnauthorizedResponse(
+	request: Request,
+	description = "The Hevy API key behind this grant is no longer valid",
+): Response {
 	const url = new URL(request.url);
 	const resourceMetadataUrl =
 		`${url.origin}/.well-known/oauth-protected-resource` + url.pathname;
@@ -581,8 +527,7 @@ function oauthUnauthorizedResponse(request: Request): Response {
 		headers: {
 			"WWW-Authenticate":
 				'Bearer error="invalid_token", ' +
-				'error_description="The Hevy API key behind this grant is no ' +
-				'longer valid", ' +
+				`error_description="${description}", ` +
 				`resource_metadata="${resourceMetadataUrl}"`,
 		},
 	});
@@ -605,6 +550,27 @@ async function handleAuthorizedMcpRequest<Env>(
 	const deadline = Date.now() + WORKER_INVOCATION_TIMEOUT_MS;
 	const props = (ctx as { props?: Partial<HevyGrantProps> } | null | undefined)
 		?.props;
+	const oauthProps = parseHevyOAuthGrantProps(props);
+	if (oauthProps) {
+		// Hevy checks the token itself; the access-token TTL already ends
+		// before it does, so this only catches clock skew or a stale token.
+		if (oauthProps.hevyAccessTokenExpiresAt <= Date.now()) {
+			return oauthUnauthorizedResponse(
+				request,
+				"The Hevy access token behind this grant expired",
+			);
+		}
+		return dependencies.serveMcp(
+			request,
+			env,
+			{
+				kind: "oauth",
+				accessToken: oauthProps.hevyAccessToken,
+				userId: oauthProps.hevyUserId,
+			},
+			deadline,
+		);
+	}
 	const apiKey = isString(props?.hevyApiKey) ? props.hevyApiKey : null;
 	if (!apiKey) return oauthUnauthorizedResponse(request);
 
@@ -623,7 +589,12 @@ async function handleAuthorizedMcpRequest<Env>(
 		return jsonConfigErrorResponse();
 	}
 	if (validation === "invalid") return oauthUnauthorizedResponse(request);
-	return dependencies.serveMcp(request, env, apiKey, deadline);
+	return dependencies.serveMcp(
+		request,
+		env,
+		{ kind: "api-key", apiKey },
+		deadline,
+	);
 }
 
 /**
@@ -632,7 +603,7 @@ async function handleAuthorizedMcpRequest<Env>(
  * PKCE, CIMD client metadata with DCR fallback, and RFC 8414 / RFC 9728
  * discovery metadata for remote MCP clients including ChatGPT.
  */
-export function createHevyOAuthProvider<Env extends object>(
+export function createHevyOAuthProvider<Env extends HevyOAuthAppEnv>(
 	dependencies: HevyOAuthDependencies<Env>,
 	resource = "https://mcp.hevy-mcp.dev/mcp",
 ): HevyOAuthWorker<Env> {
@@ -645,11 +616,44 @@ export function createHevyOAuthProvider<Env extends object>(
 		defaultHandler: {
 			fetch: async (request: Request, env: Env & OAuthProviderEnv) => {
 				const url = new URL(request.url);
-				if (url.pathname !== AUTHORIZE_PATH) {
+				if (
+					url.pathname !== AUTHORIZE_PATH &&
+					url.pathname !== HEVY_OAUTH_CALLBACK_PATH
+				) {
 					return new Response("Not found", { status: 404 });
 				}
+				// With a Hevy OAuth app configured, users sign in on hevy.com;
+				// without one, the consent page asks for a Hevy API key.
+				const app = resolveHevyOAuthApp(env);
+				if (app === "config-error") {
+					logOAuthValidationFailure(
+						"oauth-hevy-app-config",
+						new TypeError("Hevy OAuth app is partially configured"),
+					);
+					return authorizeErrorResponse(WORKER_CONFIGURATION_ERROR, 500);
+				}
+				if (url.pathname === HEVY_OAUTH_CALLBACK_PATH) {
+					if (!app) return new Response("Not found", { status: 404 });
+					if (request.method !== "GET") {
+						return new Response("Method not allowed", {
+							status: 405,
+							headers: { Allow: "GET" },
+						});
+					}
+					return handleHevyOAuthCallback(
+						request,
+						app,
+						env.OAUTH_PROVIDER,
+						dependencies,
+					);
+				}
 				if (request.method === "GET") {
-					return handleAuthorizeGet(request, env.OAUTH_PROVIDER);
+					return app
+						? handleHevyAuthorizeGet(request, env.OAUTH_PROVIDER)
+						: handleAuthorizeGet(request, env.OAUTH_PROVIDER);
+				}
+				if (request.method === "POST" && app) {
+					return handleHevyAuthorizePost(request, app, env.OAUTH_PROVIDER);
 				}
 				if (request.method === "POST") {
 					return handleAuthorizePost(
@@ -671,6 +675,8 @@ export function createHevyOAuthProvider<Env extends object>(
 		scopesSupported: ["mcp"],
 		accessTokenTTL: OAUTH_ACCESS_TOKEN_TTL_SECONDS,
 		refreshTokenTTL: OAUTH_REFRESH_TOKEN_TTL_SECONDS,
+		tokenExchangeCallback: (options) =>
+			hevyTokenExchangeCallback(options, dependencies),
 		clientIdMetadataDocumentEnabled: true,
 		resourceMetadata: {
 			resource,
